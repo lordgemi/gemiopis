@@ -2,7 +2,7 @@
 import os, sys, re, json, math, subprocess
 import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cv2
+import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
 import draw as D, voice, act, views as V, world as G
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
@@ -408,17 +408,20 @@ def build(ep, cast_file, out, stills=None):
             if not os.environ.get("MUTE_VOICES"): add(l["audio"]/(np.sqrt((l["audio"]**2).mean())+1e-6)*(.15 if l.get("call") else .11), l["t0"])
             if l.get("sfx"): add(sfx(l["sfx"]), l["t1"]-.05 if l["sfx"] == "thud" else l["t1"]+.1 if s["set"] == "interview" else max(0, l["t0"]-.35))
     add(sting(), total+(.55 if scenes[-1].get('cliff') else 0)); wav = out+".wav"; sf.write(wav, np.clip(mixb[:int(n/FPS*SR)], -.98, .98), SR)
-    procs = []; N = os.cpu_count() or 2; cuts = [round(n*i/N) for i in range(N+1)]; parts = []
-    for i in range(N):
-        part = f"{out}.{i}.mp4"; parts.append(part); pid = os.fork()
-        if pid == 0:
-            try:
-                p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", part], stdin=subprocess.PIPE)
-                for f in range(cuts[i], cuts[i+1]): p.stdin.write(bytes(R.frame(f/FPS).get_data()))
-                p.stdin.close(); os._exit(p.wait())
-            except BaseException as e: print(e, file=sys.stderr); os._exit(1)
-        procs.append(pid)
-    if any(os.waitpid(p, 0)[1] for p in procs): raise RuntimeError("render failed")
+    N = os.cpu_count() or 2; cuts = [round(n*i/N) for i in range(N+1)]; parts = [f"{out}.{i}.mp4" for i in range(N)]
+    def work(i):
+        pid = os.fork()
+        if pid: return pid
+        try:
+            p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", parts[i]], stdin=subprocess.PIPE)
+            for f in range(cuts[i], cuts[i+1]): p.stdin.write(bytes(R.frame(f/FPS).get_data()))
+            p.stdin.close(); os._exit(p.wait())
+        except BaseException:
+            import traceback; traceback.print_exc(); sys.stderr.flush(); os._exit(1)
+    pids = {i: work(i) for i in range(N)}; bad = [i for i, p in pids.items() if (st := os.waitpid(p, 0)[1]) and (print(f"part {i} stopped with status {st}, retrying", flush=True) or True)]
+    for i in bad:   # once more, one at a time
+        st = os.waitpid(work(i), 0)[1]
+        if st: raise RuntimeError(f"render failed, status {st}")
     lst = out+".txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts)); tmp = out+".tmp.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", tmp], check=True)
     os.replace(tmp, out); [os.remove(p) for p in parts+[lst, wav]]; return n/FPS
