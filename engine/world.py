@@ -163,6 +163,7 @@ def desk(S,c,x,z,who=None,i=0,stand=False):
     """person sits at (x,z) facing -z; desk in front of them"""
     y=.72 if not stand else 1.05; dz=z-.56; S.shadow(c,x,dz-.05,.95,.5)
     S.box(c,x-.66,0,dz,.05,y,.6,"#C9CEDA"); S.box(c,x+.66,0,dz,.05,y,.6,"#C9CEDA"); S.box(c,x,.12,dz-.24,1.30,y-.12,.03,"#9DB4CF" if i%2==0 else "#8FB5AE"); S.box(c,x,y,dz,1.5,.045,.68,"#D29A62")
+    if S.cam.p[1]>y+.1: [S.poly(c,[(x-.74+a*.21,y+.046,dz-.33+b),(x-.42+a*.19,y+.046,dz-.33+b),(x-.42+a*.19,y+.046,dz-.322+b),(x-.74+a*.21,y+.046,dz-.322+b)],"#B47F4C",(0,1,0),0) for a,b in((0,.08),(3,.05),(5,.13),(1,.22),(4,.27),(2,.36),(5,.42),(0,.48),(3,.55),(1,.62))]
     if who: S.label(c,(x,y-.26,dz-.262),(1,0,0),(0,1,0),(0,0,-1),.5,.13,lambda q:(D.rr(q,-500,-130,1000,260,40),D.fill(q,"#ffffff" if S.light!="night" else "#A9B3D6",18),D.text(q,{"dan":"KUYA DAN","rico":"SIR RICO"}.get(who,who.upper()),0,62,175,"#33303D")))
 def deskstuff(S,c,x,z,who=None,i=0,stand=False):
     y=.765 if not stand else 1.095; dz=z-.56; glow=S.light=="night" and who

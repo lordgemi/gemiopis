@@ -117,12 +117,12 @@ def person(c,k,sx,sy,sc,t,F,relh,relb,camp,m=0.,wide=.5,talk=0.,look=(0,0),pit=0
     """k at screen point sx,sy (head centre); relh / relb = head and body turn seen from this camera, radians"""
     s=SPEC[k]; amp={"rico":1.7,"bea":1.1,"jopay":1.2,"migs":.7,"dan":.55}[k]; br=math.sin(t*2.1+seed)*4
     ah,ab=abs(relh),abs(relb); sg=1 if relh>=0 else -1; sb=1 if relb>=0 else -1; vh="f" if ah<1.02 else "s" if ah<2.2 else "b"; vb="f" if ab<.80 else "s" if ab<2.25 else "b"
-    c.save(); c.translate(sx,sy); c.rotate(roll); c.scale(sc,sc); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.save(); c.translate(sx,sy); c.rotate(roll); c.scale(sc,sc); c.translate(0,520); c.scale(1-.045*pop,1+.06*pop); c.translate(0,-520); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
     if vh=="f" and vb=="f":
         if standing: legs(c,k,False)
         c.scale(1-.10*min(1,ab/.8),1); act.character(c,k,0,s["up"],1,t,F,m,wide,talk,look,relh/.86,pit,blink,pop,ges,g,seed=seed); standing or lap(c,k,"f"); c.restore(); return
     bob=talk*math.sin(t*7.3+seed)*7*amp-m*8*amp-pop*26+F["sh"]*.5; tilt=talk*math.sin(t*3.7+seed)*.045*amp+math.sin(t*.9+seed)*.012
-    if vh!="b" and k=="bea" and vh=="f": c.save(); c.translate(0,bob); D.hair_back(c,k); c.restore()
+    if k in("bea","jopay") and vh=="f": c.save(); c.translate(0,bob); D.hair_back(c,k); c.restore()
     if standing: legs(c,k,vb=="s")
     c.save(); c.translate(0,br*.6+F["sh"]-pop*10)
     if vb=="s": c.scale(sb,1); torso_side(c,k,s,60+(30 if talk>.05 else 0)*amp,(150*talk*amp+math.sin(t*6)*20*talk) if k!="dan" else 40)

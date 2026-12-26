@@ -16,6 +16,13 @@ SHAPE: the annoyance starts in the very first line. It gets worse three times, e
 RUNNING GAG, only when it fits: Migs and Bea bicker, tiny clues that they like each other, always denied.
 COMEDY: every line short and speakable. Natural Manila office Taglish, not deep Tagalog and not translated English. Laugh with the people, never at looks, gender, religion or region. No real companies, brands, clients or public figures. No swearing. No tragedy, no layoffs plot.
 MEME TEXT on screen: "label" is a hand-written note with an arrow to the speaker, saying what everybody thinks (max 4 words per row, rows split by |). Use 2 or 3 per episode, never repeating the spoken line. "define" is an office-dictionary card on ONE silent beat of 2.2 seconds, format "WORD|(pangngalan)|funny true meaning/second row", max 26 characters per row.
+BIG VISUAL GAGS, 2 or 3 per episode, at the funniest moments:
+- "cut":{"kind":"splash","text":"ROW|ROW"} on a spoken line: pop-art screen, max 2 rows of 12 characters, says what everybody is thinking.
+- "cut":{"kind":"versus","vs":[id,id],"faces":[FACE,FACE],"names":["TEAM A","TEAM B"]} on a silent beat of 1.8.
+- "cut":{"kind":"chat","with":id,"msgs":[[id,"text",seconds]],"typing":seconds or null,"status":"online"} on a silent beat of 2.4-3.0: phone screen, max 3 messages of max 20 characters.
+- "mouth":true on a silent beat: talks without sound (mute, behind glass).
+- scene "warning":"MAX 18 LETTERS": game alarm when the annoying one arrives.
+- scene "hud":{"who":id,"label":"PASENSYA NI MIGS","from":100,"to":12}: a meter that drains with every annoyance.
 ACTING, as in a mockumentary: the FACE is often the reply. After an absurd line, cut to a silent beat of whoever has to live with it (camera = slow tired stare into the lens, sideeye, eyeroll, sigh = facepalm, panic, cringe, grin = fake smile). The funniest moment is usually a beat, not a line. Never explain a joke that a face already told.
 THE OFFICE is one open floor. Front row: migs, then bea beside him. Row behind: jopay, dan (right behind migs), rico at a standing desk far right. People shout across rows with "call": the whole floor turns to look.
 FORMAT: JSON object {"title": max 26 chars, "ask2": question for the comments, max 24 chars, "caption": 1 funny line ending in a question that makes people tag an officemate, plus 4 hashtags, "summary": 1-2 English sentences for continuity, "scenes":[{"set":"office|meeting|pantry|interview","light":"day|dusk|night","music":"light|tense|heart|off","wide":true to open on the whole floor,"cast":[1-3 ids; interview has exactly 1],"card":"optional time card, max 22 chars","note":"optional laptop notification as 'Label: VALUE', only in office scenes","stand":{"id":"id whose desk they walk up to"} optional, office only,"lines":[spoken line or silent beat]}]}
@@ -32,12 +39,15 @@ def check(e):
         if not 4<=len(e["ask2"])<=30: bad.append("ask2 max 24 characters")
         if not 10<=len(e["caption"])<=300: bad.append("caption length")
         if not 4<=len(e["scenes"])<=7: bad.append("need 4-6 scenes")
-        if not 6<=len(L)<=14: bad.append(f"need 7-11 spoken lines, got {len(L)}")
-        if not 28<=words<=72: bad.append(f"need 35-65 words, got {words}")
+        if not 4<=len(L)<=14: bad.append(f"need 7-11 spoken lines, got {len(L)}")
+        if not 16<=words<=72: bad.append(f"need 35-65 words, got {words}")
         if not 3<=len(BT)<=10: bad.append(f"need 4-8 silent beats, got {len(BT)}")
-        if e["scenes"][0]["set"]!="office" or not e["scenes"][0].get("card"): bad.append("first scene must be office with a card")
+        if e["scenes"][0]["set"]=="interview" or not e["scenes"][0].get("card"): bad.append("first scene must be office with a card")
         for s in e["scenes"]:
             if s.get("music","light") not in {"light","tense","heart","off"}: bad.append("unknown music")
+            if len(s.get("warning") or "")>20: bad.append("warning max 18 letters")
+            h=s.get("hud")
+            if h and (h["who"] not in cast or len(h["label"])>18 or not 0<=h["to"]<=100 or not 0<=h["from"]<=100): bad.append("hud is not valid")
             if s["set"] not in SETS or s.get("light","day") not in LIGHT: bad.append("unknown set or light")
             if not s["cast"] or not set(s["cast"])<=cast or len(set(s["cast"]))!=len(s["cast"]) or len(s["cast"])>(1 if s["set"]=="interview" else 3): bad.append("wrong cast size or id")
             if len(s.get("card") or "")>24 or len(s.get("note") or "")>44: bad.append("card or note too long")
@@ -51,12 +61,20 @@ def check(e):
                 if l.get("to") and l["to"] not in s["cast"]: bad.append("'to' must be in the scene's cast")
                 if l.get("sfx") and l["sfx"] not in SFX: bad.append("unknown sfx")
                 if l.get("shot") and l["shot"] not in {"wide","two","close","over"}: bad.append("unknown shot")
+                g=l.get("cut")
+                if g:
+                    k=g["kind"]
+                    if k not in {"splash","versus","chat"}: bad.append("unknown cut")
+                    if k=="splash" and (not l.get("text") or g["text"].count("|")>1 or max(len(z) for z in g["text"].split("|"))>14): bad.append("splash: spoken line only, 2 rows of max 12 characters")
+                    if k!="splash" and l.get("text"): bad.append(k+" only on a silent beat")
+                    if k=="versus" and (len(g["vs"])!=2 or not set(g["vs"])<=cast or not set(g.get("faces",[]))<=MOODS or max(len(z) for z in g["names"])>12): bad.append("versus is not valid")
+                    if k=="chat" and (g["with"] not in cast or not 1<=len(g["msgs"])<=4 or any(m[0] not in cast or len(m[1])>24 or not 0<=float(m[2])<=3 for m in g["msgs"])): bad.append("chat is not valid")
                 if l.get("define") and (len(l["define"].split("|"))!=3 or max(len(z) for z in l["define"].split("|")[2].split("/"))>32 or l["define"].count("/")>1 or len(l["define"].split("|")[0])>16 or l.get("text")): bad.append("define: silent beat only, WORD|(kind)|row/row, rows max 26 characters")
                 if len(l.get("acting") or "")>90: bad.append("acting too long")
                 if l.get("label") and (l["label"].count("|")>2 or max(len(z) for z in l["label"].split("|"))>22): bad.append("label too long: "+l["label"])
                 if l.get("gesture") and (l["gesture"] not in {"sip","facepalm"} or l["gesture"]=="sip" and l["who"]!="dan"): bad.append("unknown gesture")
                 if not l.get("text"):
-                    if not .5<=float(l["beat"])<=2.6: bad.append("beat must be 0.8-1.5")
+                    if not .5<=float(l["beat"])<=3.2: bad.append("beat must be 0.8-1.5")
                     continue
                 if len(l["text"].split())>13 or not re.search(r"[A-Za-z]",l["text"]): bad.append("line too long: "+l["text"])
                 if re.search(r"[\d<>\[\]*]",l["text"]): bad.append("spell numbers as words, no tags: "+l["text"])

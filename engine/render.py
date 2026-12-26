@@ -3,7 +3,7 @@ import os, sys, re, json, math, subprocess
 import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
-import draw as D, voice, act, views as V, world as G, props as P
+import draw as D, voice, act, views as V, world as G, props as P, gags
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
 def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
@@ -11,6 +11,9 @@ def sfx(kind):
     n = int(SR*.9); t = np.arange(n)/SR
     if kind == "thud": return (np.sin(2*np.pi*(48*t+18*(1-np.exp(-t*14))))*np.exp(-t*5)*.75).astype(np.float32)
     if kind == "ding": return ((np.sin(2*np.pi*1175*t)+.6*np.sin(2*np.pi*1760*np.maximum(t-.09, 0)))*np.exp(-t*7)*.17).astype(np.float32)
+    if kind == "alarm": return (np.sign(np.sin(2*np.pi*(620 if True else 0)*t))*np.exp(-t*16)*.07+np.sin(2*np.pi*930*t)*np.exp(-t*14)*.08).astype(np.float32)
+    if kind == "pop": return (np.sin(2*np.pi*(520*t+900*t*t))*np.exp(-t*34)*.22).astype(np.float32)
+    if kind == "pow": return (np.random.RandomState(6).randn(n)*np.exp(-t*26)*.16+np.sin(2*np.pi*(90*t+20*(1-np.exp(-t*20))))*np.exp(-t*9)*.5).astype(np.float32)
     if kind == "whoosh":
         x = np.random.RandomState(1).randn(n); x = np.convolve(x, np.ones(12)/12, "same"); return (x*np.sin(np.pi*np.clip(t/.28, 0, 1))*.22).astype(np.float32)
 def sting():
@@ -77,7 +80,7 @@ def plan(ep, cast, clips):
         s0 = t; t += (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
         for l in sc["lines"]:
             if is_beat(l):
-                d = float(l.get("beat", 1.1)); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.zeros(2), zc=np.zeros(2), audio=None)); t += d; continue
+                d = float(l.get("beat", 1.1)); f = int(d*FPS)+2; q = np.arange(f)/FPS; mv = bool(l.get("mouth")); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.abs(np.sin(q*13)*np.sin(q*5+1))*mv, zc=.2+.2*np.sin(q*9), audio=None)); t += d; continue
             a = clips[i]; i += 1; d = len(a)/SR; f = int(d*FPS)+2; cut = lambda j: a[int(j*SR/FPS):int((j+1)*SR/FPS)+2]
             env = np.array([np.sqrt((cut(j)**2).mean()) if len(cut(j)) > 2 else 0 for j in range(f)]); env = env/(np.percentile(env, 92)+1e-6)
             zc = np.array([np.mean(np.abs(np.diff(np.sign(cut(j))))) if len(cut(j)) > 2 else 0 for j in range(f)])
@@ -254,7 +257,7 @@ class Renderer:
         for l in sc["lines"]:
             if l["who"] != who or not l["t0"]-.35 <= t < l["t1"]+.35: continue
             env = min(1, (t-l["t0"]+.35)/.3, (l["t1"]+.35-t)/.3)
-            if l["t0"] <= t < l["t1"] and not is_beat(l): j = int((t-l["t0"])*FPS); m = float(l["env"][min(j, len(l["env"])-1)]); m = 0 if m < .12 else m*(1.2 if l.get("call") or face_of(l) in ("angry", "excited", "shocked") else 1); wide = min(1, float(l["zc"][min(j, len(l["zc"])-1)])*3); tk = max(0, min(1, (t-l["t0"])/.15, (l["t1"]-t)/.15))
+            if l["t0"] <= t < l["t1"] and (not is_beat(l) or l.get("mouth")): j = int((t-l["t0"])*FPS); m = float(l["env"][min(j, len(l["env"])-1)]); m = 0 if m < .12 else m*(1.2 if l.get("call") or face_of(l) in ("angry", "excited", "shocked") else 1); wide = min(1, float(l["zc"][min(j, len(l["zc"])-1)])*3); tk = max(0, min(1, (t-l["t0"])/.15, (l["t1"]-t)/.15))
             gn = l.get("gesture") or ("call" if l.get("call") else GEST.get(face_of(l)))
             if gn: ges, g = gn, max(g, env)
         sd = sum(map(ord, who)); ph = (t+sd*.37) % 3.1; blink = 1 if ph < .1 and face not in ("camera", "shocked") or face == "camera" and 1.0 < u < 1.12 else 0
@@ -351,10 +354,19 @@ class Renderer:
     def frame(s, t):
         im = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(im); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
         if t >= s.total: s.end(c, t-s.total); return im
-        k = next(i for i, x in enumerate(s.sc) if t < x["t1"]); sc = s.sc[k]; cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
+        k = next(i for i, x in enumerate(s.sc) if t < x["t1"]); sc = s.sc[k]; line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); cut = line and line.get("cut")
+        if cut and cut["kind"] in ("splash", "versus"):
+            u = t-line["t0"]
+            if cut["kind"] == "versus": gags.versus(c, cut, u, t)
+            else:
+                j = min(int(u*FPS), len(line["env"])-1); m = float(line["env"][j]) if t < line["t1"] else 0; F = dict(act.FACE[face_of(line)]); gags.splash(c, cut, line, u, t, F, 0 if m < .12 else m, min(1, u/.15) if t < line["t1"] else 0)
+            s.overlay(c, sc, line, t, t-sc["t0"], k, True); return im
+        cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
         if abs(blur) > .1:   # whip-pan streaks
             im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); n = int(abs(blur)*150) | 1; b = cv2.blur(a, (n, 1)); c.save(); c.set_source_surface(cairo.ImageSurface(cairo.FORMAT_RGB24, W, H, data=bytearray(b.tobytes()), stride=W*4)); c.paint(); c.restore()
-        s.grade(im); line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); s.fx(c, sc, line, t); s.overlay(c, sc, line, t, t-sc["t0"], k)
+        s.grade(im); line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); sc["set"] in ("office", "interview", "pantry") and gags.air(c, t, light if (light := sc.get("light", "day")) != "night" or sc["set"] != "interview" else "dusk"); s.fx(c, sc, line, t)
+        if cut and cut["kind"] == "chat": gags.chat(c, cut, s.cast, t-line["t0"], t)
+        s.overlay(c, sc, line, t, t-sc["t0"], k)
         if os.environ.get("MUTE_VOICES"): D.text(c, "VISUAL TEST: WALA PANG BOSES", 540, 1880, 30, "#ffffff", outline=8)
         return im
     LUT = np.clip(255*(lambda x: x+.15*(x-.5)*(1-(2*x-1)**2)+.012)(np.arange(256)/255.), 0, 255).astype(np.uint8)
@@ -421,7 +433,14 @@ class Renderer:
         for i in range(n):
             a = (i+rn.uniform(-.35, .35))/n*2*math.pi; r1 = r0*rn.uniform(1.0, 1.35); wd = rn.uniform(.012, .034); c.move_to(x+math.cos(a)*r1, y+math.sin(a)*r1); c.line_to(x+math.cos(a-wd)*2300, y+math.sin(a-wd)*2300); c.line_to(x+math.cos(a+wd)*2300, y+math.sin(a+wd)*2300); c.close_path()
         c.set_source_rgba(*D.rgb(col), al); c.fill()
-    def overlay(s, c, sc, line, t, lt, k):
+    def overlay(s, c, sc, line, t, lt, k, cut=False):
+        if sc.get("warning"): gags.warning(c, sc["warning"], lt, max(.7, sc["lines"][0]["t0"]-sc["t0"]))
+        h = sc.get("hud")
+        if h and not cut and not (line and line.get("cut")) and not (k == 0 and t < 2.6) and not (sc.get("card") and lt < 2):
+            pts = [l["t0"] for l in sc["lines"] if l["who"] != h["who"] or is_beat(l)]; n = len(pts); a, b = h["from"], h["to"]; v = float(a); hurt = 0
+            for i, p in enumerate(pts):
+                if t >= p: x0, x1 = a+(b-a)*i/n, a+(b-a)*(i+1)/n; v = x0+(x1-x0)*ease((t-p)/.35); hurt = max(0, 1-(t-p)/.45)
+            gags.meter(c, h, v, hurt)
         if k == 0 and t < 2.6:  # hook title
             e = ease(t/.2) if t < 2.3 else 1-ease((t-2.3)/.25); c.save(); c.translate(540, 235); c.scale(e+1e-3, e+1e-3); c.rotate(-.025)
             q = s.ep["title"].upper(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(66); w = c.text_extents(q)[4]; f = min(1, 860/w)
@@ -433,7 +452,7 @@ class Renderer:
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
             D.poly(c, (170, 406), (185, 423), (212, 387), close=False); D.stroke(c, 10, "#ffffff"); a, _, b = sc["note"].partition(": ")
             D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54); D.text(c, b, 256, 450, 54*min(1, 680/c.text_extents(b)[4]), "#22192B", anchor="l"); c.restore()
-        if sc["set"] == "interview":
+        if sc["set"] == "interview" and not cut:
             p = s.cast[sc["cast"][0]]; e = ease((lt-.1)/.3); c.save(); c.translate((1-e)*-700, 0); D.rr(c, -30, 1330, 520, 128, 20); D.fill(c, p["color"], 7)
             D.text(c, p["name"], 60, 1392, 56, "#ffffff", anchor="l", outline=8); D.text(c, p["role"], 60, 1438, 36, "#ffffff", anchor="l", outline=6); c.restore()
         if line and line.get('text'):
@@ -484,6 +503,11 @@ def build(ep, cast_file, out, stills=None):
     if scenes[-1].get("cliff"): add(riser(), total-1.5); add(sfx("thud")*1.25, total)
     for i, s in enumerate(scenes):
         if i and not s.get("cliff"): add(sfx("whoosh")*.6, s["t0"]-.05)
+        if s.get("warning"): [add(sfx("alarm"), s["t0"]+.02+q*.26) for q in range(3)]
+        for l in s["lines"]:
+            g = l.get("cut") or {}
+            if g.get("kind") in ("splash", "versus"): add(sfx("pow"), l["t0"]-.03)
+            for q in g.get("msgs", []): add(sfx("pop"), l["t0"]+q[2])
         if s.get("note"): add(sfx("ding"), s["t0"]+.5)
         for l in s["lines"]:
             if is_beat(l):

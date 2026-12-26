@@ -1,0 +1,190 @@
+{
+ "id": "005",
+ "title": "Hi.",
+ "ask2": "Sino'ng ganito sa'yo?",
+ "caption": "\"Hi.\" Tapos wala na. 💀 I-tag mo kung sino. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "face": "suspicious",
+     "beat": 2.6,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "Hi Migs",
+        0.4
+       ]
+      ],
+      "typing": 1.1,
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Hi, ano?",
+     "face": "suspicious",
+     "acting": "wary, bracing himself",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.2,
+     "define": "HI|(pandiwa)|Bitag./Huwag sasagot."
+    }
+   ],
+   "card": "10:00 AM",
+   "hud": {
+    "who": "migs",
+    "label": "PASENSYA NI MIGS",
+    "from": 100,
+    "to": 60
+   }
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "Hi Migs",
+        0.1
+       ],
+       [
+        "migs",
+        "Hi, ano?",
+        0.2
+       ],
+       [
+        "bea",
+        "Busy ka?",
+        0.9
+       ]
+      ],
+      "typing": 1.5,
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Naka-tatlong kape na ako. Tuldok pa lang.",
+     "face": "deadpan",
+     "acting": "dead inside",
+     "shot": "close",
+     "label": "binabantayan|ang typing"
+    }
+   ],
+   "card": "10:45 AM"
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Bea! Magkatabi lang tayo!",
+     "face": "angry",
+     "acting": "finally exploding",
+     "call": true,
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "KATABI LANG|KITA"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 0.8
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Ayoko naman siyang maistorbo.",
+     "face": "shy",
+     "acting": "genuinely innocent",
+     "label": "considerate|daw"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 0.8
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 3.0,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "Hi Migs",
+        0.3
+       ],
+       [
+        "bea",
+        "Small change lang",
+        1.4
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "sigh",
+     "beat": 1.2
+    }
+   ],
+   "card": "5:59 PM"
+  }
+ ]
+}

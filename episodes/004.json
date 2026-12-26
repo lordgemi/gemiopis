@@ -1,0 +1,154 @@
+{
+ "id": "004",
+ "title": "Sayaw ng bagong hire",
+ "ask2": "Napasayaw ka rin ba?",
+ "caption": "Bagong hire = bagong dancer. 💃 I-tag ang newbie n'yo. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Jopay! Bagong hire ka, 'di ba?",
+     "face": "excited",
+     "acting": "calling out like a game show host",
+     "call": true,
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Opo?",
+     "face": "worried",
+     "acting": "tiny, scared voice"
+    },
+    {
+     "who": "rico",
+     "text": "Ikaw ang sasayaw sa Christmas party!",
+     "face": "excited",
+     "acting": "announcing a grand prize",
+     "cut": {
+      "kind": "splash",
+      "text": "HINDI ITO|TANONG"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "panic",
+     "beat": 2.2,
+     "define": "VOLUNTARY|(pang-uri)|Sapilitan,/pero nakangiti."
+    }
+   ],
+   "card": "DAY 5",
+   "wide": true
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "SAP po ang in-apply-an ko. Hindi dance group.",
+     "face": "deadpan",
+     "acting": "flat, still in shock",
+     "label": "may degree|sa accounting"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 0.9
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "pantry",
+   "light": "day",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya, sumayaw rin po ba kayo noon?",
+     "face": "worried",
+     "acting": "hoping for comfort"
+    },
+    {
+     "who": "dan",
+     "text": "Oo. Buti na lang, wala pang video noon.",
+     "face": "deadpan",
+     "acting": "dark, haunted by a memory"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.0,
+     "gesture": "sip"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Tradition 'yan. Pampa-bonding!",
+     "face": "proud",
+     "acting": "salesy, convinced"
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 0.7
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "jopay",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sir, dagdag po sa tradition. Kasama na ang managers.",
+     "face": "smug",
+     "acting": "sweet and deadly",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "text": "Ha? Ako?!",
+     "face": "panic",
+     "acting": "voice cracking, terrified",
+     "cut": {
+      "kind": "splash",
+      "text": "KARMA|IS REAL"
+     }
+    },
+    {
+     "who": "jopay",
+     "text": "Pampa-bonding po.",
+     "face": "happy",
+     "acting": "innocent, victorious"
+    }
+   ],
+   "card": "NEXT DAY"
+  }
+ ]
+}

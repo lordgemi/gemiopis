@@ -1,0 +1,153 @@
+{
+ "id": "009",
+ "title": "Naka-mute",
+ "ask2": "Gaano katagal ka nang mute?",
+ "caption": "\"Sir, naka-mute po kayo.\" Pang-ilang beses na ngayong araw? 🔇 #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "meeting",
+   "light": "day",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "face": "excited",
+     "beat": 2.4,
+     "mouth": true,
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 0.9,
+     "to": "bea"
+    },
+    {
+     "who": "rico",
+     "face": "proud",
+     "beat": 1.6,
+     "mouth": true,
+     "shot": "close",
+     "label": "20 minutes na"
+    },
+    {
+     "who": "migs",
+     "text": "Sir, naka-mute po kayo.",
+     "face": "deadpan",
+     "acting": "flat, zero energy"
+    }
+   ],
+   "card": "WEEKLY CALL"
+  },
+  {
+   "set": "meeting",
+   "light": "day",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Ha? Ano'ng narinig n'yo?",
+     "face": "worried",
+     "acting": "confused"
+    },
+    {
+     "who": "bea",
+     "text": "Wala po. Buo.",
+     "face": "smug",
+     "acting": "sweetly savage",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "text": "Okay! Ulitin ko, mula umpisa!",
+     "face": "excited",
+     "acting": "cheerful as ever",
+     "cut": {
+      "kind": "splash",
+      "text": "MULA|UMPISA!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "sigh",
+     "beat": 1.1
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Alam ko na sa simula pa lang.",
+     "face": "smug",
+     "acting": "confessing with pleasure"
+    },
+    {
+     "who": "migs",
+     "text": "Ang tahimik kasi.",
+     "face": "happy",
+     "acting": "blissful, peaceful",
+     "label": "best 20 minutes|ng buhay niya"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "light": "day",
+   "cast": [
+    "rico",
+    "dan",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "face": "happy",
+     "beat": 1.8,
+     "mouth": true,
+     "shot": "close",
+     "label": "may idea sana"
+    },
+    {
+     "who": "dan",
+     "text": "Jopay. Mute.",
+     "face": "deadpan",
+     "acting": "gentle, one word at a time"
+    },
+    {
+     "who": "jopay",
+     "face": "panic",
+     "beat": 0.9
+    },
+    {
+     "who": "jopay",
+     "text": "Ay! Sorry po! Wala na, nakalimutan ko na.",
+     "face": "worried",
+     "acting": "flustered, idea gone"
+    },
+    {
+     "who": "rico",
+     "face": "excited",
+     "beat": 1.8,
+     "mouth": true,
+     "shot": "close",
+     "label": "mute ulit"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "006",
+ "title": "Lahat urgent",
+ "ask2": "Ilan ang urgent mo today?",
+ "caption": "Kung lahat urgent, alin ang urgent? 🔥 I-tag ang PM mong ganito. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs! Urgent 'to!",
+     "face": "excited",
+     "acting": "shouting, alarmed",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Alin po?",
+     "face": "suspicious",
+     "acting": "tired already"
+    },
+    {
+     "who": "rico",
+     "text": "Lahat!",
+     "face": "excited",
+     "acting": "explosive, triumphant",
+     "cut": {
+      "kind": "splash",
+      "text": "PRIORITY 1|LAHAT!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.0
+    }
+   ],
+   "card": "MONDAY, 8:01 AM",
+   "warning": "PARATING ANG PM",
+   "hud": {
+    "who": "migs",
+    "label": "LAKAS NI MIGS",
+    "from": 100,
+    "to": 30
+   }
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "May urgent. May very urgent.",
+     "face": "deadpan",
+     "acting": "listing facts"
+    },
+    {
+     "who": "migs",
+     "text": "May urgent na kahapon pa.",
+     "face": "sad",
+     "acting": "quiet despair",
+     "label": "Lunes|pa lang"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "light": "day",
+   "cast": [
+    "rico",
+    "dan",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Kung lahat urgent, walang urgent.",
+     "face": "deadpan",
+     "acting": "wise, slow, final",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.1
+    },
+    {
+     "who": "rico",
+     "text": "Ang galing! I-email mo 'yan. Urgent!",
+     "face": "excited",
+     "acting": "amazed, missing the point"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.0
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "migs",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Sir, tapos na po 'yung urgent.",
+     "face": "proud",
+     "acting": "exhausted but proud",
+     "to": "rico",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "text": "Ay! Next month pa pala 'yon.",
+     "face": "grin",
+     "acting": "casual, chuckling nervously",
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "URGENT|(pang-uri)|Next month/pa pala."
+    }
+   ],
+   "card": "11:47 PM"
+  }
+ ]
+}

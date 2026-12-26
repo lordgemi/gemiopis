@@ -1,0 +1,154 @@
+{
+ "id": "008",
+ "title": "Isda sa microwave",
+ "ask2": "Ano'ng pinaka-amoy n'yo?",
+ "caption": "May nag-microwave ng isda. Lahat tayo, damay. 🐟 I-tag ang salarin. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "bea",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Ano'ng amoy 'yon?!",
+     "face": "shocked",
+     "acting": "horrified, nose pinched",
+     "shot": "close"
+    },
+    {
+     "who": "jopay",
+     "text": "Parang... dagat po.",
+     "face": "cringe",
+     "acting": "holding her breath"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 0.9
+    }
+   ],
+   "card": "12:01 PM",
+   "warning": "MAY AMOY",
+   "hud": {
+    "who": "bea",
+    "label": "HANGIN",
+    "from": 100,
+    "to": 10
+   }
+  },
+  {
+   "set": "pantry",
+   "light": "day",
+   "cast": [
+    "jopay",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "May nag-microwave ng isda!",
+     "face": "angry",
+     "acting": "detective finding the crime scene",
+     "cut": {
+      "kind": "splash",
+      "text": "CRIME|SCENE"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 2.2,
+     "define": "MICROWAVE|(pangngalan)|Dito nagsisimula/ang away."
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Sino 'yon?! May client dito!",
+     "face": "panic",
+     "acting": "hissing and shouting at once",
+     "call": true,
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.2,
+     "label": "walang alam|daw"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Hindi ako.",
+     "face": "deadpan",
+     "acting": "too calm"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.0
+    },
+    {
+     "who": "dan",
+     "text": "Galunggong 'yon. Luto ni Misis.",
+     "face": "proud",
+     "acting": "melting with pride",
+     "label": "umamin din"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "pantry",
+   "light": "day",
+   "cast": [
+    "bea",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Kuya.",
+     "face": "suspicious",
+     "acting": "stern, like a boss",
+     "shot": "close"
+    },
+    {
+     "who": "bea",
+     "text": "Pahingi.",
+     "face": "shy",
+     "acting": "weak, defeated by hunger",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "May kanin din.",
+     "face": "happy",
+     "acting": "warm, generous"
+    }
+   ],
+   "music": "heart",
+   "card": "12:15 PM"
+  }
+ ]
+}

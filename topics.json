@@ -2,9 +2,54 @@
  "note": "One workplace annoyance per episode. Add your own anywhere: the first unused one is next. 'who' is the person who is guilty of it.",
  "topics": [
   {
+   "topic": "Bagong hire na pinasasayaw sa Christmas party",
+   "who": "rico",
+   "used": "004"
+  },
+  {
    "topic": "Quick call na umaabot ng tatlong oras",
    "who": "rico",
    "used": "003"
+  },
+  {
+   "topic": "\"Hi\" sa chat tapos walang kasunod",
+   "who": "bea",
+   "used": "005"
+  },
+  {
+   "topic": "Naka-mute habang nagsasalita nang limang minuto",
+   "who": "rico",
+   "used": "009"
+  },
+  {
+   "topic": "ASAP lahat, pati ang hindi ASAP",
+   "who": "rico",
+   "used": "006"
+  },
+  {
+   "topic": "Isda sa microwave",
+   "who": "dan",
+   "used": "008"
+  },
+  {
+   "topic": "Giyera ng aircon: giniginaw laban sa naiinitan",
+   "who": "dan",
+   "used": "010"
+  },
+  {
+   "topic": "\"Pamilya tayo dito\" kapag may overtime",
+   "who": "rico",
+   "used": "007"
+  },
+  {
+   "topic": "Pizza kapalit ng overtime pay",
+   "who": "rico",
+   "used": "007"
+  },
+  {
+   "topic": "Kailan ka mag-aasawa? Tumaba ka ah! ng titang officemate",
+   "who": "bea",
+   "used": null
   },
   {
    "topic": "Meeting na puwede namang email",
@@ -12,13 +57,8 @@
    "used": null
   },
   {
-   "topic": "\"Hi\" sa chat tapos walang kasunod",
-   "who": "bea",
-   "used": null
-  },
-  {
-   "topic": "Naka-mute habang nagsasalita nang limang minuto",
-   "who": "rico",
+   "topic": "Libre naman diyan kapag bagong sweldo, birthday o bagong phone",
+   "who": "dan",
    "used": null
   },
   {
@@ -27,8 +67,8 @@
    "used": null
   },
   {
-   "topic": "ASAP lahat, pati ang hindi ASAP",
-   "who": "rico",
+   "topic": "Pabili naman, kapag nalaman nilang lalabas ka",
+   "who": "bea",
    "used": null
   },
   {
@@ -37,7 +77,17 @@
    "used": null
   },
   {
+   "topic": "Pautang muna hanggang sweldo, tapos naka-post sa beach",
+   "who": "rico",
+   "used": null
+  },
+  {
    "topic": "Naka-CC ang boss para matakot ka",
+   "who": "bea",
+   "used": null
+  },
+  {
+   "topic": "Marites ng opisina: \"huwag mong sasabihin kahit kanino\"",
    "who": "bea",
    "used": null
   },
@@ -47,8 +97,8 @@
    "used": null
   },
   {
-   "topic": "Isda sa microwave",
-   "who": "dan",
+   "topic": "Sipsip kay boss: \"Ang galing n'yo po, Sir!\"",
+   "who": "rico",
    "used": null
   },
   {
@@ -57,8 +107,8 @@
    "used": null
   },
   {
-   "topic": "Giyera ng aircon: giniginaw laban sa naiinitan",
-   "who": "dan",
+   "topic": "Filipino time: nine AM meeting, nine forty-five nagsisimula",
+   "who": "rico",
    "used": null
   },
   {
@@ -67,13 +117,8 @@
    "used": null
   },
   {
-   "topic": "\"Pamilya tayo dito\" kapag may overtime",
-   "who": "rico",
-   "used": null
-  },
-  {
-   "topic": "Pizza kapalit ng overtime pay",
-   "who": "rico",
+   "topic": "\"On the way na\" pero kagigising lang",
+   "who": "migs",
    "used": null
   },
   {
@@ -82,8 +127,18 @@
    "used": null
   },
   {
+   "topic": "Commute nang tatlong oras para mag-online meeting sa opisina",
+   "who": "rico",
+   "used": null
+  },
+  {
    "topic": "\"Busy ka ba?\" at ang maling sagot na \"hindi\"",
    "who": "bea",
+   "used": null
+  },
+  {
+   "topic": "Pila sa elevator, late kahit maaga",
+   "who": "migs",
    "used": null
   },
   {
@@ -92,8 +147,18 @@
    "used": null
   },
   {
+   "topic": "Magre-resign na raw, sampung taon na niyang sinasabi",
+   "who": "dan",
+   "used": null
+  },
+  {
    "topic": "Expired ang password sa araw ng deadline",
    "who": "jopay",
+   "used": null
+  },
+  {
+   "topic": "Raffle sa Christmas party: laging tuwalya ang napapanalunan",
+   "who": "dan",
    "used": null
   },
   {
@@ -102,8 +167,18 @@
    "used": null
   },
   {
+   "topic": "Monito monita: five hundred ang budget, tasa ang natanggap",
+   "who": "bea",
+   "used": null
+  },
+  {
    "topic": "Leave na approved pero tinatawagan ka pa rin",
    "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "13th month pay: dumating nang umaga, wala na sa hapon",
+   "who": "migs",
    "used": null
   },
   {
@@ -112,8 +187,18 @@
    "used": null
   },
   {
+   "topic": "Pasalubong! ang unang tanong kapag galing kang leave",
+   "who": "bea",
+   "used": null
+  },
+  {
    "topic": "\"Saglit lang ito\" sa Friday ng hapon",
    "who": "bea",
+   "used": null
+  },
+  {
+   "topic": "Sick leave, tapos nahuli sa story",
+   "who": "migs",
    "used": null
   },
   {
@@ -122,8 +207,18 @@
    "used": null
   },
   {
+   "topic": "Team lunch na KKB pero order ni boss ang pinakamahal",
+   "who": "rico",
+   "used": null
+  },
+  {
    "topic": "Nagtatanong ng bagay na nasa email na",
    "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "Isang buong shift na nagkakape",
+   "who": "dan",
    "used": null
   },
   {
@@ -132,7 +227,17 @@
    "used": null
   },
   {
+   "topic": "Ubos na ang pasensya, Lunes pa lang",
+   "who": "migs",
+   "used": null
+  },
+  {
    "topic": "Performance review: \"keep it up\" pero walang increase",
+   "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "Bida-bida sa meeting: \"To add to that point...\"",
    "who": "rico",
    "used": null
   },
@@ -142,8 +247,18 @@
    "used": null
   },
   {
+   "topic": "\"Noted po\" pero walang ginawa",
+   "who": "migs",
+   "used": null
+  },
+  {
    "topic": "Kape na laging nauubusan at walang nagtitimpla",
    "who": "dan",
+   "used": null
+  },
+  {
+   "topic": "\"Akala ko ikaw ang gagawa\"",
+   "who": "bea",
    "used": null
   },
   {
@@ -152,8 +267,18 @@
    "used": null
   },
   {
+   "topic": "Hiniram ang ballpen, hindi na isinauli",
+   "who": "dan",
+   "used": null
+  },
+  {
    "topic": "\"Let's take this offline\" at hindi na binalikan",
    "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "Kumakanta sa cubicle nang naka-earphones",
+   "who": "jopay",
    "used": null
   },
   {
@@ -162,7 +287,17 @@
    "used": null
   },
   {
+   "topic": "\"May jowa ka na ba?\" sa unang araw ng trabaho",
+   "who": "dan",
+   "used": null
+  },
+  {
    "topic": "Camera on daw lahat",
+   "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "Nag-reply ng thumbs up sa mahabang report",
    "who": "rico",
    "used": null
   },
@@ -172,8 +307,18 @@
    "used": null
   },
   {
+   "topic": "Bagyo na, may pasok pa rin",
+   "who": "rico",
+   "used": null
+  },
+  {
    "topic": "Biglang may bisita ang client, lahat nagkukunwaring busy",
    "who": "rico",
+   "used": null
+  },
+  {
+   "topic": "\"Quick question\" na may labindalawang attachment",
+   "who": "bea",
    "used": null
   },
   {
@@ -182,8 +327,18 @@
    "used": null
   },
   {
+   "topic": "Ayaw mag-turnover bago mag-leave",
+   "who": "migs",
+   "used": null
+  },
+  {
    "topic": "Test sa production dahil \"maliit lang naman\"",
    "who": "migs",
+   "used": null
+  },
+  {
+   "topic": "Last day ng officemate, bumalik pagkalipas ng isang buwan",
+   "who": "jopay",
    "used": null
   },
   {

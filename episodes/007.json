@@ -1,0 +1,161 @@
+{
+ "id": "007",
+ "title": "Pamilya tayo dito",
+ "ask2": "Pamilya ba kayo sa work?",
+ "caption": "\"Pamilya tayo dito.\" Kaya pala walang OT pay. 🏠 #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "rico",
+    "dan",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team! Pamilya tayo rito!",
+     "face": "excited",
+     "acting": "warm, booming, suspicious cheer",
+     "call": true,
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Naku.",
+     "face": "suspicious",
+     "acting": "low, knowing dread",
+     "shot": "close",
+     "label": "alam na niya|ang kasunod"
+    },
+    {
+     "who": "rico",
+     "text": "Kaya walang uuwi!",
+     "face": "proud",
+     "acting": "delighted, like good news",
+     "cut": {
+      "kind": "splash",
+      "text": "WALANG|UUWI!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 0.9
+    }
+   ],
+   "card": "FRIDAY, 6:00 PM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Kapag sinabing pamilya, may kasunod 'yan.",
+     "face": "deadpan",
+     "acting": "veteran giving a warning"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 0.9,
+     "gesture": "sip"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "light": "night",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Pamilya po? So, may mana po kami?",
+     "face": "happy",
+     "acting": "pure innocence"
+    },
+    {
+     "who": "rico",
+     "face": "panic",
+     "beat": 0.9
+    },
+    {
+     "who": "bea",
+     "text": "At allowance?",
+     "face": "smug",
+     "acting": "raising an eyebrow",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "text": "Uh. May pizza!",
+     "face": "grin",
+     "acting": "desperate"
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 2.2,
+     "define": "PIZZA|(pangngalan)|Bayad sa OT./Isang slice lang."
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sa totoong pamilya po, may ulam.",
+     "face": "deadpan",
+     "acting": "sad little truth",
+     "label": "one slice|per head"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Kumain na ba kayo?",
+     "face": "neutral",
+     "acting": "soft, sincere for once",
+     "to": "migs",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 0.8
+    },
+    {
+     "who": "migs",
+     "text": "Ay. Pamilya nga.",
+     "face": "shy",
+     "acting": "touched, caught off guard"
+    }
+   ],
+   "card": "11:30 PM",
+   "music": "heart"
+  }
+ ]
+}

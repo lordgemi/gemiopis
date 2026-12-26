@@ -1,0 +1,173 @@
+{
+ "id": "010",
+ "title": "Giyera ng aircon",
+ "ask2": "Team lamig o team init?",
+ "caption": "Dalawang uri ng tao sa opisina: team lamig at team init. ❄️🔥 #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya, ang lamig po.",
+     "face": "sad",
+     "acting": "shivering, teeth chattering",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "Ang init nga, e.",
+     "face": "sigh",
+     "acting": "sweating, fanning himself"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.8,
+     "cut": {
+      "kind": "versus",
+      "vs": [
+       "dan",
+       "jopay"
+      ],
+      "faces": [
+       "sigh",
+       "panic"
+      ],
+      "names": [
+       "TEAM INIT",
+       "TEAM LAMIG"
+      ]
+     }
+    }
+   ],
+   "card": "9:00 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "May jacket po ako. May kumot. May medyas.",
+     "face": "deadpan",
+     "acting": "counting her survival gear",
+     "label": "16 degrees|sa pwesto niya"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Dalawa na ang electric fan ko.",
+     "face": "deadpan",
+     "acting": "melting slowly"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 0.9,
+     "gesture": "sip"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "bea",
+    "rico",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Sino'ng nagpatay ng aircon?!",
+     "face": "angry",
+     "acting": "furious, voice across the floor",
+     "call": true,
+     "to": "jopay",
+     "cut": {
+      "kind": "splash",
+      "text": "SINO|'YON?!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "sideeye",
+     "beat": 1.0,
+     "label": "hawak|ang remote"
+    }
+   ],
+   "hud": {
+    "who": "jopay",
+    "label": "TEMPERATURE",
+    "from": 95,
+    "to": 20
+   }
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "dan",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "face": "sad",
+     "beat": 1.0,
+     "shot": "close"
+    },
+    {
+     "who": "jopay",
+     "text": "Kuya, hati na lang po tayo. Twenty-four.",
+     "face": "worried",
+     "acting": "offering peace"
+    },
+    {
+     "who": "dan",
+     "text": "Sige. Twenty-four.",
+     "face": "neutral",
+     "acting": "a treaty is signed"
+    }
+   ],
+   "music": "heart",
+   "card": "PEACE TALKS"
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Brownout. Uwian na!",
+     "face": "excited",
+     "acting": "the happiest man alive",
+     "shot": "close"
+    }
+   ],
+   "card": "5 MINUTES LATER",
+   "music": "light"
+  }
+ ]
+}
