@@ -12,6 +12,8 @@ Writes, voices, animates and posts a Taglish SAP office cartoon every Mon, Wed a
 - On the first run each character gets a Filipino voice, from Google's library or designed for them, saved in `cast.json` and kept. Google deletes designed voices after a year, so renew them before then.
 - Nothing is ever posted while `"live"` is `false`.
 - Faces are in `engine/act.py`, side and back views in `engine/views.py`, the 3D office in `engine/world.py`, camera and editing in `engine/render.py`.
+- Every episode is one workplace annoyance from `topics.json`. Add your own there.
+- `voices/` holds approved recordings, so they are never made again. Fonts are open-licensed (OFL).
 - Episodes 001-003 are ready. From 004 on, scripts are written automatically and `story.json` keeps the continuity.
 - Schedule: the `cron` line in `.github/workflows/episode.yml` (UTC). To stop: Actions > New episode > Disable workflow.
 - The repository is public. Never put real client or project details in it.

@@ -1,61 +1,50 @@
 {
  "id": "002",
- "title": "Kaninong code 'to?",
- "ask": "Aamin ba si Migs?",
- "next": "Episode 3: ang quick call",
- "caption": "May katrabaho ka bang sumalo na ng kasalanan mo? 🥹 I-tag mo siya. #opisnanaman #officelife #corporatelife #taglish #SAP",
+ "title": "Works in DEV",
+ "caption": "Works in DEV naman 🤷 Sino sa team n'yo ang ganito? #SAP #ABAP #developerhumor #officelife #taglish",
  "scenes": [
-  {
-   "set": "office",
-   "light": "night",
-   "cast": [
-    "rico",
-    "jopay"
-   ],
-   "card": "KAGABI...",
-   "music": "tense",
-   "lines": [
-    {
-     "who": "rico",
-     "text": "Opo, Ma'am. Pagka-live, isa po ang tatanggalin.",
-     "face": "sad",
-     "acting": "hushed on the phone, ashamed, heavy heart",
-     "look": "lap",
-     "shot": "close"
-    },
-    {
-     "who": "jopay",
-     "face": "shocked",
-     "beat": 0.6
-    }
-   ]
-  },
   {
    "set": "office",
    "light": "day",
    "cast": [
     "dan",
-    "migs"
+    "migs",
+    "jopay"
    ],
-   "card": "29 DAYS TO GO-LIVE",
-   "music": "light",
+   "card": "MONDAY, 9:01 AM",
    "lines": [
     {
      "who": "dan",
-     "text": "Migs! May dump sa production!",
+     "text": "Migs!",
      "face": "angry",
      "call": true,
      "to": "migs"
     },
     {
      "who": "migs",
-     "text": "Works in DEV naman!",
-     "face": "grin",
-     "acting": "fake confidence, cracking"
+     "face": "panic",
+     "beat": 0.9
+    },
+    {
+     "who": "dan",
+     "text": "Bakit may dump sa production?",
+     "face": "angry",
+     "shot": "over",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Ha? Works in DEV naman.",
+     "face": "grin"
     },
     {
      "who": "dan",
      "face": "sigh",
+     "beat": 1.3
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
      "beat": 0.9
     }
    ]
@@ -68,32 +57,42 @@
     "dan",
     "migs"
    ],
-   "music": "tense",
    "lines": [
     {
      "who": "rico",
-     "text": "Kaninong code 'to?",
-     "face": "suspicious",
-     "acting": "quiet, serious for once"
-    },
-    {
-     "who": "migs",
-     "face": "panic",
-     "beat": 1.0
+     "text": "Okay team, ano ang root cause?",
+     "face": "excited",
+     "shot": "wide"
     },
     {
      "who": "dan",
-     "text": "Akin.",
-     "face": "deadpan",
-     "acting": "calm, final",
-     "shot": "close",
+     "face": "sideeye",
+     "beat": 0.9,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 0.8,
+     "to": "rico"
+    },
+    {
+     "who": "migs",
+     "text": "Baka data issue.",
+     "face": "grin",
+     "to": "rico"
+    },
+    {
+     "who": "dan",
+     "text": "Sinong nag-hardcode ng client number?",
+     "face": "suspicious",
+     "to": "migs",
      "sfx": "thud"
     },
     {
      "who": "migs",
-     "face": "shocked",
-     "beat": 1.0,
-     "to": "dan"
+     "face": "panic",
+     "beat": 1.1
     }
    ]
   },
@@ -102,13 +101,17 @@
    "cast": [
     "migs"
    ],
-   "music": "heart",
    "lines": [
     {
      "who": "migs",
-     "text": "Akin 'yon. Inako niya.",
-     "face": "sad",
-     "acting": "voice breaking, ashamed"
+     "text": "May comment naman 'yon.",
+     "face": "worried"
+    },
+    {
+     "who": "migs",
+     "text": "To do. Remove before go live.",
+     "face": "cringe",
+     "pause": 0.6
     }
    ]
   },
@@ -117,45 +120,49 @@
    "cast": [
     "dan"
    ],
-   "music": "heart",
    "lines": [
     {
      "who": "dan",
-     "text": "Magre-retire na ako. Siya, nagsisimula pa lang.",
-     "face": "neutral",
-     "acting": "warm, quiet, fatherly"
+     "text": "Nakita ko 'yung date ng comment. Twenty nineteen.",
+     "face": "angry"
     },
     {
      "who": "dan",
-     "text": "Kape 'to. Hindi ako umiiyak.",
-     "face": "sad",
-     "acting": "gruff, holding back tears"
+     "face": "sideeye",
+     "beat": 0.9
     },
     {
      "who": "dan",
+     "text": "Ako ang nag-review.",
      "face": "sad",
-     "beat": 0.9,
+     "sfx": "thud"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.2,
      "gesture": "sip"
     }
    ]
   },
   {
-   "set": "office",
-   "light": "night",
+   "set": "interview",
    "cast": [
-    "rico"
+    "jopay"
    ],
-   "note": "Tatanggalin: KUYA DAN",
-   "music": "tense",
-   "cliff": true,
    "lines": [
     {
-     "who": "rico",
-     "face": "sad",
-     "beat": 2.2,
-     "shot": "close"
+     "who": "jopay",
+     "text": "So, normal lang po ba ito?",
+     "face": "worried"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.2
     }
    ]
   }
- ]
+ ],
+ "ask2": "Ilang taon na 'yang code mo?"
 }

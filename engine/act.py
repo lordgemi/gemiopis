@@ -23,18 +23,22 @@ FACE={
  "sigh":X(eo=.06,br=5,bt=-13,mc=-10,mw=.55,mo=.2,sh=20,pit=.4), "sad":X(eo=.78,br=12,bt=-24,ly=.4,mc=-24,mw=.75,sh=14,pit=.25,ll=.2), "proud":X(eo=.42,br=20,ll=.5,mc=26,mw=1.25,pit=-.45,sh=-8,tilt=-.04)}
 def lerp(a,b,e): return {k:a[k]+(b[k]-a[k])*e for k in a}
 
+def shine(c,k):
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for x0,y0,x1,y1,x2,y2,w,q in {"migs":[(-86,-128,-70,-140,-56,-138,9,"#5A5070"),(20,-150,34,-160,44,-150,9,"#5A5070")],"bea":[(-88,-84,-70,-128,-34,-142,10,"#8A5A48")],"dan":[(-70,-104,-40,-126,-4,-130,12,"#E8B98C")],"rico":[(30,-216,70,-222,104,-196,10,"#7A5548")],"jopay":[(-140,-168,-126,-188,-104,-192,9,"#6B4A3E"),(84,-168,96,-186,116,-190,9,"#6B4A3E"),(-60,-108,-20,-126,30,-122,8,"#6B4A3E")]}[k]: c.move_to(x0,y0); c.curve_to(x1,y1,x1,y1,x2,y2); stroke(c,w,q)
+IRIS={"migs":"#4F3A2A","bea":"#6A4A2C","dan":"#43352B","rico":"#4A382A","jopay":"#5E4630"}
 def eyes(c,k,s,F,blink,look,yaw):
     ex={"dan":60,"jopay":58}.get(k,50); ey={"jopay":8}.get(k,-8); R={"migs":27,"bea":29,"dan":25,"rico":28,"jopay":34}[k]; skin=rgb(s["skin"])
     for q,n in((-1,"L"),(1,"R")):
         far=1-.28*max(0,q*yaw); r=R*far; x=q*ex*(1-.1*abs(yaw)); op=F["eo"+n]*(.9 if k=="migs" else 1)*(1-blink)
-        if k=="migs": ell(c,x,ey+29,31*far,17); fill(c,mix(skin,rgb("#6D4A6B"),.45),0)
+        if k=="migs": ell(c,x,ey+29,31*far,17); fill(c,mix(skin,rgb("#4E5678"),.42),0)
         ry=r*1.12*max(op,.05)
         if op<.14:
             c.move_to(x-r,ey+4); c.curve_to(x-r*.4,ey+15,x+r*.4,ey+15,x+r,ey+4); stroke(c,9)
         else:
             ry=min(ry,r*1.6); c.save(); ell(c,x,ey,r*(1+.08*max(0,op-1)),max(ry,r*.55)); c.clip()
             top=ey-ry; ell(c,x,ey,r*(1+.08*max(0,op-1)),max(ry,r*.55)); fill(c,"#ffffff",0)
-            pr=r*F["pu"]; px=x+look[0]*r*.52; py=ey+look[1]*r*.5; ell(c,px,py,pr,pr); fill(c,INK,0); ell(c,px+pr*.35,py-pr*.35,max(3,pr*.3),max(3,pr*.3)); fill(c,"#ffffff",0)
+            pr=r*F["pu"]; px=x+look[0]*r*.52; py=ey+look[1]*r*.5; ell(c,px,py,pr*1.12,pr*1.12); fill(c,INK,0); ell(c,px,py+pr*.08,pr*.92,pr*.92); fill(c,IRIS[k],0); ell(c,px,py,pr*.56,pr*.56); fill(c,INK,0); ell(c,px+pr*.38,py-pr*.40,max(3,pr*.34),max(3,pr*.34)); fill(c,"#ffffff",0); ell(c,px-pr*.36,py+pr*.44,max(2,pr*.17),max(2,pr*.17)); fill(c,"#ffffff",0)
             if op<.95: c.rectangle(x-r*2,ey-r*3,r*4,r*3-r*1.12*op); c.set_source_rgb(*mix(skin,INK,.10)); c.fill()  # upper lid
             if F["ll"]>.03: c.save(); ell(c,x,ey+r*(2.05-F["ll"]*1.15),r*1.7,r*1.15); c.set_source_rgb(*skin); c.fill(); c.restore()
             c.restore(); ell(c,x,ey,r*(1+.08*max(0,op-1)),max(ry,r*.55)); stroke(c,6)
@@ -108,7 +112,7 @@ def _head(c,k,s,t,F,m,wide,look,yaw,pit,blink,dy,tilt):
     c.save(); c.translate(yaw*40,py*1.15); c.move_to(2,22); q=1 if yaw>=0 else -1; c.curve_to(q*20,32,q*18,46,-q*4,44); stroke(c,6,mix(rgb(s["skin"]),INK,.6)); c.restore()
     c.save(); c.translate(yaw*30,py); c.scale(1-.1*abs(yaw),1); mouth(c,k,F,m,wide); c.restore(); c.restore()
     c.save(); c.translate(yaw*33,py*.9); eyes(c,k,s,F,blink,look,yaw); c.restore()
-    c.save(); c.translate(yaw*8,py*.25-max(0,F["brL"]-20)*.25); D.hair_front(c,k); c.restore()
+    c.save(); c.translate(yaw*8,py*.25-max(0,F["brL"]-20)*.25); D.hair_front(c,k); shine(c,k); c.restore()
     if k=="rico":
         for lw,col in((24,INK),(11,rgb("#5B6478"))): c.new_sub_path(); c.arc(-yaw*8,-40,158,math.pi*1.02,math.pi*1.98); stroke(c,lw,col)
         for q in(-1,1): rr(c,q*(140-12*max(0,q*yaw))-26,-48,52,88,22); fill(c,"#5B6478")

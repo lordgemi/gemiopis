@@ -3,7 +3,7 @@ import os, sys, re, json, math, subprocess
 import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
-import draw as D, voice, act, views as V, world as G
+import draw as D, voice, act, views as V, world as G, props as P
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
 def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
@@ -74,7 +74,7 @@ def plan(ep, cast, clips):
     """timeline: every scene, spoken line and silent beat gets a start and an end"""
     t = 0; scenes = []; i = 0
     for si, sc in enumerate(ep["scenes"]):
-        s0 = t; t += (.30 if not si else .6 if not sc.get("wide") else .95) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
+        s0 = t; t += (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
         for l in sc["lines"]:
             if is_beat(l):
                 d = float(l.get("beat", 1.1)); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.zeros(2), zc=np.zeros(2), audio=None)); t += d; continue
@@ -104,6 +104,15 @@ INT = {"migs": (-.9, .42), "bea": (1.2, -.45), "dan": (.3, .38), "rico": (2.5, -
 ang = lambda a, b: math.atan2(b[0]-a[0], -(b[2]-a[2]))
 wrap = lambda a: (a+math.pi) % (2*math.pi)-math.pi
 clip = lambda x, m: max(-m, min(m, x))
+
+def saturate(k): return np.array([[k+(1-k)*w if i == j else (1-k)*w for j, w in enumerate((.114, .587, .299))]+[0] for i in range(3)]+[[0, 0, 0, 1]], np.float32)
+MIX = saturate(1.17)
+def star(c, x, y, r, col):
+    if r < 1: return
+    for i in range(8): a = i*math.pi/4-math.pi/2; q = r if i % 2 == 0 else r*.36; (c.move_to if not i else c.line_to)(x+math.cos(a)*q, y+math.sin(a)*q)
+    c.close_path(); D.fill(c, col, 6)
+def heart(c, x, y, r, al):
+    c.move_to(x, y+r); c.curve_to(x-r*1.7, y-r*.1, x-r*.9, y-r*1.25, x, y-r*.35); c.curve_to(x+r*.9, y-r*1.25, x+r*1.7, y-r*.1, x, y+r); c.close_path(); c.set_source_rgba(.94, .27, .40, al); c.fill_preserve(); c.set_source_rgba(*D.INK, al); c.set_line_width(5); c.stroke()
 
 class Renderer:
     def __init__(s, ep, cast, scenes, total):
@@ -272,12 +281,17 @@ class Renderer:
             c.set_source_rgba(.06, .09, .30, .12 if S.lit else .40); c.paint(); gr = cairo.RadialGradient(0, 330, 20, 0, 200, 430); gr.add_color_stop_rgba(0, .65, .88, 1, .06 if S.lit else .40); gr.add_color_stop_rgba(1, .65, .88, 1, 0); c.set_source(gr); c.paint()
         hz = min(.42, max(0, (v[2]-2.6)*.045))
         if hz: c.set_source_rgba(*S.haze, hz); c.paint()
-        c.pop_group_to_source(); c.set_operator(cairo.OPERATOR_OVER); c.paint(); c.restore()
+        c.set_operator(cairo.OPERATOR_OVER); pat = c.pop_group()
+        if extra is None and v[2] < 3.4:
+            c.set_source_rgb(*D.INK); o = 6.5
+            for dx, dy in ((o, 0), (-o, 0), (0, o), (0, -o), (.7*o, .7*o), (-.7*o, .7*o), (.7*o, -.7*o), (-.7*o, -.7*o)): c.save(); c.translate(dx, dy); c.mask(pat); c.restore()
+        c.set_source(pat); c.paint(); c.restore()
+        if extra is None: s.heads[k] = (x, y, q)
     # ---- one picture
     def stage(s, c, sc, t, cam, shot):
         light = sc.get("light", "day"); real = light; kind = sc["set"]
         if kind == "interview" and light == "night": light = "dusk"
-        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
+        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); S.t = t; s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
         def bystander(w, p, stand, face_to=None):
             sd = sum(map(ord, w)); h = math.sin(t*.4+sd)*.22; pt = .3
             if face_to: h = clip(wrap(ang(p, face_to[0])), 1.9)*face_to[1]+h*(1-face_to[1]); pt = .3*(1-face_to[1])
@@ -317,9 +331,15 @@ class Renderer:
                 S.shadow(q, 6.55, 1.4, .95, 1.75); S.box(q, 6.55, 0, 1.4, .5, .66, 1.9, "#6B432C"); S.box(q, 6.55, .66, 1.4, 1.35, .07, 3.0, "#A06A45")
                 S.box(q, 6.55, .73, 1.6, .30, .05, .22, "#33303D"); [S.poly(q, [(x-.13, .735, z-.18), (x+.13, .735, z-.18), (x+.13, .735, z+.18), (x-.13, .735, z+.18)], "#ffffff", (0, 1, 0), 1.5) for x, z in ((6.15, 1.8), (6.95, 1.3), (6.5, 2.55))]
             tag((6.55, .8, 1.4), table, -.2); [tag((x, .8, z), lambda q, x=x, z=z, cc=cc: G.sprite(S, q, (x, .73, z), lambda k: G.cup(k, cc)), .1) for x, z, cc in ((6.2, 2.25, "#F0544F"), (7.0, 1.75, "#1FA39A"), (6.85, .2, "#ffffff"))]
+            for x, z, fn in ((6.75, 2.35, P.laptopback), (6.1, .75, P.donuts), (6.98, 2.1, P.bottle), (6.12, 1.95, P.bottle), (6.05, 1.15, P.milktea), (7.02, .8, lambda k: P.papers(k, 9)), (7.0, 1.25, lambda k: P.can(k, "#FFD84D", "GISING"))): tag((x, .8, z), lambda q, x=x, z=z, fn=fn: G.sprite(S, q, (x, .73, z), fn), .1)
+            for i in range(9): tag((8.5, .8, -.6+i*.01), lambda q, i=i: S.label(q, (8.56, 1.95-(i//3)*.22, -.05-(i % 3)*.22), (0, 0, -1), (0, 1, 0), (-1, 0, 0), .16, .16, lambda g: (D.rr(g, -500, -500, 1000, 1000, 20), D.fill(g, ("#FFF1A8", "#F7A8C0", "#9ADBF2")[i % 3], 40), [(D.rr(g, -340, -250+j*220, 640-j*120, 70, 10), D.fill(g, "#33303D", 0)) for j in range(3)])), 0)
             for x, z, a in ((6.55, 3.35, 0), (5.5, 1.75, math.pi/2), (7.6, 1.35, -math.pi/2), (5.5, .55, math.pi/2), (7.6, 2.6, -math.pi/2)): tag((x-math.sin(a)*.27, .8, z+math.cos(a)*.27), lambda q, x=x, z=z, a=a: G.chairback(S, q, x, z, a))
         else:
-            shell = lambda q: G.pantry(S, q); tag((-20, .8, -.75), lambda q: G.island(S, q)); [tag((x, .95, -.7), lambda q, x=x, cc=cc: G.sprite(S, q, (x, .95, -.72), lambda k: (G.cup(k, "#ffffff"), k.rectangle(-22, -62, 44, 14), D.fill(k, cc, 0))), .05) for x, cc in ((-19.62, "#F0544F"), (-19.42, "#1FA39A"))]
+            shell = lambda q: G.pantry(S, q); tag((-20, .8, -.75), lambda q: G.island(S, q))
+            def wave(g): D.rr(g, -250, -270, 500, 270, 18); D.fill(g, "#E9EEF4", 10); D.rr(g, -225, -240, 320, 205, 10); D.fill(g, "#FFD98A" if int(t*2) % 2 else "#33303D", 7); D.ell(g, 170, -190, 26, 26); D.fill(g, "#33303D", 0); D.rr(g, -210, -225, 290, 60, 6); D.fill(g, "#FFF1A8", 5); D.text(g, "BAWAL ISDA", -65, -183, 40, "#D63F3C")
+            tag((-20.35, .8, 1.5), lambda q: G.sprite(S, q, (-20.35, .93, 1.5), wave)); tag((-17.95, .8, 1.2), lambda q: G.sprite(S, q, (-17.95, 0, .9), P.dispenser))
+            for x, fn in ((-20.95, P.donuts), (-20.45, P.noodles), (-19.1, P.bottle), (-18.95, P.tissue)): tag((x, .95, -.7), lambda q, x=x, fn=fn: G.sprite(S, q, (x, .95, -.72), fn), .05)
+            [tag((x, .95, -.7), lambda q, x=x, cc=cc: G.sprite(S, q, (x, .95, -.72), lambda k: (G.cup(k, "#ffffff"), k.rectangle(-22, -62, 44, 14), D.fill(k, cc, 0))), .05) for x, cc in ((-19.62, "#F0544F"), (-19.42, "#1FA39A"))]
         for w in sc["cast"]:
             p = s.pos(sc, w, t)[0]; tag((p[0], .8, p[2]), lambda q, w=w: s.actor(S, q, sc, w, t), .06)
         S.render(c, shell)
@@ -334,9 +354,73 @@ class Renderer:
         k = next(i for i, x in enumerate(s.sc) if t < x["t1"]); sc = s.sc[k]; cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
         if abs(blur) > .1:   # whip-pan streaks
             im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); n = int(abs(blur)*150) | 1; b = cv2.blur(a, (n, 1)); c.save(); c.set_source_surface(cairo.ImageSurface(cairo.FORMAT_RGB24, W, H, data=bytearray(b.tobytes()), stride=W*4)); c.paint(); c.restore()
-        line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); s.overlay(c, sc, line, t, t-sc["t0"], k)
+        s.grade(im); line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); s.fx(c, sc, line, t); s.overlay(c, sc, line, t, t-sc["t0"], k)
         if os.environ.get("MUTE_VOICES"): D.text(c, "VISUAL TEST: WALA PANG BOSES", 540, 1880, 30, "#ffffff", outline=8)
         return im
+    LUT = np.clip(255*(lambda x: x+.15*(x-.5)*(1-(2*x-1)**2)+.012)(np.arange(256)/255.), 0, 255).astype(np.uint8)
+    MIX = MIX
+    def grade(s, im):
+        """richer colour, a little contrast, glow around bright windows"""
+        im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); b = cv2.LUT(cv2.transform(a, s.MIX), s.LUT)
+        g = cv2.resize(b, (W//8, H//8), interpolation=cv2.INTER_AREA); g = cv2.subtract(g, np.full_like(g, 196)); g = cv2.GaussianBlur(g, (0, 0), 7); b = cv2.addWeighted(b, 1, cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR), 1.0, 0)
+        np.copyto(np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4), b); im.mark_dirty()
+    def dots(s, c):
+        for y in range(0, H+30, 26):
+            for x in range(0, W+30, 26):
+                xx = x+(13 if (y//26) % 2 else 0); d = max(0, math.hypot((xx-540)/760, (y-900)/1180)-.80)
+                if d > 0: c.new_sub_path(); c.arc(xx, y, min(10, 26*d), 0, 7)
+        c.set_source_rgba(.13, .08, .30, .20); c.fill()
+    def fx(s, c, sc, line, t):
+        """comic-book reactions around the head: speed lines, veins, dots, sparkles, and hand-written labels"""
+        if "dots" not in s.cache: s.cache["dots"] = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); s.dots(cairo.Context(s.cache["dots"]))
+        c.set_source_surface(s.cache["dots"]); c.paint()
+        if not line: return
+        w = line["who"]; f = face_of(line); u = t-line["t0"]; dur = line["t1"]-line["t0"]+line["gap"]; h = s.heads.get(w); boil = int(t*9); rn = np.random.RandomState(boil % 7+3); TAU = 2*math.pi
+        hit = next((l for l in sc["lines"] if l.get("sfx") == "thud" and 0 <= t-(l["t0"] if is_beat(l) else l["t1"]-.05) < .30), None)
+        if hit:   # impact frame
+            e = t-(hit["t0"] if is_beat(hit) else hit["t1"]-.05); hx, hy = (h[0], h[1]) if h else (540, 800); s.lines(c, hx, hy, 330, rn, "#ffffff", .95*(1-e/.30), 34)
+            if e < .07: c.set_source_rgba(1, 1, 1, .55); c.paint()
+        if h:
+            x, y, q = h; hw = D.SPEC[w]["hw"]*q; hh = D.SPEC[w]["hh"]*q; pop = min(1, u/.14); pop = pop*(1+.35*math.sin(min(1, u/.28)*math.pi)); big = max(.55, min(1.5, q/1.35)); side = 1 if x < 600 else -1; ax, ay = x+side*(hw+70*big), y-hh*.95
+            def at(px, py, fn, rot=0.): c.save(); c.translate(px+rn.uniform(-2, 2), py+rn.uniform(-2, 2)); c.rotate(rot+rn.uniform(-.03, .03)); c.scale(pop*big, pop*big); fn(); c.restore()
+            bang = lambda z, col="#FFD84D", size=150: (D.text(c, z, 0, 0, size, col, font="Bangers", bold=False, outline=26))
+            if q > .5:
+                if f in ("shocked", "panic"):
+                    s.lines(c, x, y, hh*1.75, rn, "#22192B", .55*max(0, 1-u/.7), 40); at(ax, ay, lambda: bang("!!" if f == "panic" else "!?", "#F0544F"), .16*side)
+                if f == "angry": at(x-side*hw*.72, y-hh*.86, lambda: [(c.move_to(a*8, b*30), c.curve_to(a*8, b*9, a*9, b*8, a*30, b*8), D.stroke(c, 17), c.move_to(a*8, b*30), c.curve_to(a*8, b*9, a*9, b*8, a*30, b*8), D.stroke(c, 9, "#F0344F")) for a in (-1, 1) for b in (-1, 1)])
+                if f == "camera" and is_beat(line):
+                    for i in range(3):
+                        if u > .28+i*.22: D.ell(c, ax-side*10+(i-1)*44*big, ay, 15*big, 15*big); D.fill(c, "#ffffff", 7)
+                if f == "suspicious": at(ax, ay, lambda: bang("?", "#8FD3F4", 140), .14*side)
+                if f in ("excited", "proud"):
+                    for i in range(6): a = i*1.047+.3; rr = hh*(1.45+.10*math.sin(t*6+i)); star(c, x+math.cos(a)*rr*.92, y-hh*.15+math.sin(a)*rr, (26 if i % 2 else 18)*big*pop, "#FFD84D")
+                if f == "shy" and not line.get("label"):
+                    for i in range(3): k = (u*.55+i*.33) % 1; heart(c, x+side*(hw*.95+i*26*big)+math.sin(k*6+i)*12, y-hh*.35-k*230*big, (30-k*8)*big, 1-k)
+                if f in ("sigh", "eyeroll") and u > .15: k = min(1, (u-.15)/.8); [(D.ell(c, x+side*(hw*.9+60*k*big+i*34*big), y+hh*.35-i*14*big, (24-i*5)*big*(.6+k), (19-i*4)*big*(.6+k)), c.set_source_rgba(1, 1, 1, .85*(1-k)), c.fill()) for i in range(3)]
+            lab = line.get("label")
+            if lab and u > .35:
+                e = min(1, (u-.35)/.16)*min(1, max(0, (dur-u)/.12)); L = lab.split("|"); size = 74; c.select_font_face("Patrick Hand", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(size); wd = max(c.text_extents(z)[4] for z in L)
+                lx = min(W-wd/2-50, max(wd/2+50, x+side*(hw+150))); ly = max(250, y-hh-150-(len(L)-1)*70); c.save(); c.translate(lx, ly); c.rotate(-.05*side); c.scale(e*(1+.12*math.sin(e*math.pi)), e*(1+.12*math.sin(e*math.pi)))
+                for i, z in enumerate(L): D.text(c, z, 0, i*72, size, "#ffffff", font="Patrick Hand", bold=False, outline=20)
+                c.restore()
+                if e > .9:
+                    a0 = (lx-side*20, ly+(len(L)-1)*72+34); a1 = (x+side*hw*.72, y-hh*1.02); mx, my = a0[0]+side*30, (a0[1]+a1[1])/2+14; an = math.atan2(a1[1]-my, a1[0]-mx)
+                    for lw, col in ((19, D.INK), (9, (1, 1, 1))):
+                        c.move_to(*a0); c.curve_to(mx, my, mx, my, *a1)
+                        for d in (2.6, -2.6): c.move_to(*a1); c.line_to(a1[0]+math.cos(an+d)*30, a1[1]+math.sin(an+d)*30)
+                        D.stroke(c, lw, col)
+        df = line.get("define")
+        if df:   # the office dictionary
+            word, kind, mean = df.split("|"); e = ease(u/.22)*(1-ease((u-dur+.16)/.14)); c.save(); c.translate(540, 1262+(1-e)*760); c.rotate(-.018)
+            D.rr(c, -440+12, -150+14, 880, 300, 22); D.fill(c, D.INK, 0); D.rr(c, -440, -150, 880, 300, 22); D.fill(c, "#FFF9EA", 9); D.rr(c, -440, -150, 26, 300, 10); D.fill(c, s.cast[w]["color"], 6)
+            n = D.text(c, word, -385, -62, 78, "#22192B", font="Bangers", bold=False, anchor="l"); D.text(c, kind, -385+n+22, -66, 40, "#7b7488", font="Patrick Hand", bold=False, anchor="l")
+            for i, z in enumerate(mean.split("/")): D.text(c, z.strip(), -385, 18+i*70, 64, "#D63F3C" if i else "#22192B", font="Patrick Hand", bold=False, anchor="l")
+            c.restore()
+    def lines(s, c, x, y, r0, rn, col, al, n):
+        if al <= .02: return
+        for i in range(n):
+            a = (i+rn.uniform(-.35, .35))/n*2*math.pi; r1 = r0*rn.uniform(1.0, 1.35); wd = rn.uniform(.012, .034); c.move_to(x+math.cos(a)*r1, y+math.sin(a)*r1); c.line_to(x+math.cos(a-wd)*2300, y+math.sin(a-wd)*2300); c.line_to(x+math.cos(a+wd)*2300, y+math.sin(a+wd)*2300); c.close_path()
+        c.set_source_rgba(*D.rgb(col), al); c.fill()
     def overlay(s, c, sc, line, t, lt, k):
         if k == 0 and t < 2.6:  # hook title
             e = ease(t/.2) if t < 2.3 else 1-ease((t-2.3)/.25); c.save(); c.translate(540, 235); c.scale(e+1e-3, e+1e-3); c.rotate(-.025)
@@ -370,16 +454,16 @@ class Renderer:
         if s.sc[-1].get("cliff"):
             if t < .5: c.set_source_rgb(0, 0, 0); c.paint(); return
             t -= .5
-        ask = s.ep.get("ask") or "SINO KA DITO?"; c.set_source_rgb(*D.rgb("#FFD84D")); c.paint(); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        ask = " ".join(s.show); c.set_source_rgb(*D.rgb("#FFD84D")); c.paint(); c.set_line_join(cairo.LINE_JOIN_ROUND)
         for i, (k, x, y, z) in enumerate((("rico", 330, 1070, .68), ("dan", 770, 1095, .68), ("migs", 545, 1130, .70), ("bea", 215, 1280, .68), ("jopay", 880, 1250, .68))):
-            e = ease((t-.05*i)/.25); act.character(c, k, x, y+(1-e)*900, z, t, act.FACE[(s.ep.get("faces") or {}).get(k, {"rico": "grin", "bea": "sideeye", "jopay": "panic", "migs": "camera", "dan": "suspicious"}[k])], props=False)
+            e = ease((t-.05*i)/.25); act.character(c, k, x, y+(1-e)*900, z, t, act.FACE[(s.ep.get("faces") or {}).get(k, {"rico": "excited", "bea": "smug", "jopay": "happy", "migs": "camera", "dan": "deadpan"}[k])], props=False)
         D.rr(c, -20, 1440, W+40, 600, 1); D.fill(c, "#22192B", 0); e = ease(t/.18); c.save(); c.translate(540, 330); c.scale(e+1e-3, e+1e-3); c.rotate(-.025)
         c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(116); words = ask.upper().split(); L = [""]
         for w in words:
             if c.text_extents((L[-1]+" "+w).strip())[4] > 900 and L[-1]: L.append(w)
             else: L[-1] = (L[-1]+" "+w).strip()
         for i, q in enumerate(L[:3]): D.text(c, q, 0, i*128-(len(L)-1)*40, min(116, 116*920/max(1, c.text_extents(q)[4])), "#F0544F" if i == len(L)-1 else "#ffffff", outline=28); c.set_font_size(116)
-        c.restore(); D.text(c, "I-comment mo na.", 540, 1535, 62, "#ffffff"); D.text(c, s.ep.get("next") or "Follow para sa next episode", 540, 1608, 42, "#FFD84D"); D.text(c, " ".join(s.show).upper(), 540, 1720, 40, "#8d86a3")
+        c.restore(); D.text(c, s.ep.get("ask2") or "Comment mo na.", 540, 1545, 66, "#ffffff"); D.text(c, "Follow para sa next na hugot", 540, 1618, 42, "#FFD84D")
 
 
 def build(ep, cast_file, out, stills=None):
@@ -396,7 +480,7 @@ def build(ep, cast_file, out, stills=None):
         for q in s['shots']:
             if q.get('whip'): add(sfx('whoosh'), q['t'])
         if s['set'] in ('office','interview'): add(keys(s['t1']-s['t0']), s['t0'])
-    music = score(scenes, total); add(music[:len(mixb)], 0)
+    music = score(scenes, total)*.7; add(music[:len(mixb)], 0)
     if scenes[-1].get("cliff"): add(riser(), total-1.5); add(sfx("thud")*1.25, total)
     for i, s in enumerate(scenes):
         if i and not s.get("cliff"): add(sfx("whoosh")*.6, s["t0"]-.05)

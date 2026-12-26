@@ -2,7 +2,7 @@
 import math, random
 import numpy as np, cv2
 import cairocffi as cairo
-import draw as D, act, views
+import draw as D, act, views, props as P
 from draw import INK, rgb, mix
 W,H=D.W,D.H
 def norm(v): l=math.sqrt(sum(a*a for a in v)) or 1; return tuple(a/l for a in v)
@@ -23,7 +23,7 @@ class Scene:
         col=rgb(col) if isinstance(col,str) else col; k=sum(a*b for a,b in zip(n,LIGHT)); col=mix(col,(1,1,1),.16*k) if k>0 else mix(col,rgb("#2A2350"),-.34*k)
         if s.light=="dusk": col=mix(col,rgb("#FF9A55"),.07)
         if s.dim: col=mix(col,rgb("#121A44"),s.dim)
-        return mix(col,s.haze,min(.42,max(0,(z-2.2)*.045)))
+        return mix(col,s.haze,min(.30,max(0,(z-2.6)*.034)))
     def poly(s,c,pts,col,n=(0,1,0),lw=2.2,cull=True,alpha=1,tone=True):
         cm=s.cam
         if cull and sum((cm.p[i]-pts[0][i])*n[i] for i in range(3))<=0: return False
@@ -138,6 +138,17 @@ def signs(S):
         for x in(-1.1,1.1): S.box(c,x,2.5,3.5,.02,.4,.02,"#5B6478",1)
         S.box(c,0,2.14,3.5,2.7,.38,.05,"#24406F"); f=lambda q: D.text(q,"PROJECT BUKAS NA",0,34,98); S.label(c,(0,2.33,3.47),(1,0,0),(0,1,0),(0,0,-1),2.6,.36,f); S.label(c,(0,2.33,3.53),(-1,0,0),(0,1,0),(0,0,1),2.6,.36,f)
     S.add((0,2.3,3.5),hang)
+    t=getattr(S,"t",0); item=lambda pos,fn: S.add((pos[0],.8,pos[2]),lambda c: sprite(S,c,pos,fn))
+    item((-4.75,0,4.3),lambda g: P.printer(g,t)); item((-4.6,0,3.3),P.bin_); item((4.05,0,5.7),P.dispenser); item((-1.95,0,.55),P.bin_)
+    for k,z in(("team",.5),("hang",2.55)): S.add((-5.1,1.9,z),lambda c,k=k,z=z: S.label(c,(-5.17,1.75,z),(0,0,1),(0,1,0),(1,0,0),.62,.8,P.poster(k)))
+    for k,x in(("asap",-2.45),("fam",2.35)): S.add((x,1.9,6.5),lambda c,k=k,x=x: S.label(c,(x,1.68,6.56),(1,0,0),(0,1,0),(0,0,-1),.40,.52,P.poster(k)))
+    if P.XMAS:
+        item((-1.25,1.62,6.3),lambda g: P.parol(g,t)); item((3.4,1.62,6.3),lambda g: P.parol(g,t+.5))
+        def lights(c):
+            for i in range(44):
+                x=-5+i*.215; yy=2.70-.12*abs(math.sin(i*math.pi/6)); v=S.cam.v((x,yy,6.5))
+                if v[2]>.3: px,py=S.cam.scr(v); D.ell(c,px,py,.034*S.cam.f/v[2],.044*S.cam.f/v[2]); D.fill(c,("#FFD84D","#F0544F","#5BE0A0","#8FD3F4")[(i+int(t*2.5))%4],2)
+        S.add((0,2.6,6.5),lights)
 def sprite(S,c,pos,fn):
     v=S.cam.v(pos)
     if v[2]<.2: return
@@ -161,11 +172,26 @@ def deskstuff(S,c,x,z,who=None,i=0,stand=False):
         S.box(c,x,y,dz+.06,.36,.018,.24,"#8C93A6",1.6); a,b=dz-.06,dz-.15; t=y+.235; L=x-.18; R=x+.18
         S.poly(c,[(L,y+.01,a),(R,y+.01,a),(R,t,b),(L,t,b)],"#9AA1B5",(0,-.3,-1),2.2); S.poly(c,[(L,y+.01,a+.006),(R,y+.01,a+.006),(R,t,b+.006),(L,t,b+.006)],"#33384A",(0,.3,1),2.2); S.poly(c,[(L+.02,y+.035,a+.004),(R-.02,y+.035,a+.004),(R-.02,t-.015,b+.012),(L+.02,t-.015,b+.012)],"#CDEBFA" if not glow else "#E8F7FF",(0,.3,1),0,tone=False)
         S.label(c,(x,y+.125,dz-.112),(1,0,0),(0,1,0),(0,-.3,-1),.1,.1,lambda q:(D.ell(q,0,0,300,300),D.fill(q,"#E9EEF4",60)))
-    if who=="migs": sprite(S,c,(x+.5,y,dz-.05),lambda q:[(D.rr(q,-34,-62-j*46,68,66,10),D.fill(q,("#ffffff","#F0544F","#ffffff")[j],7)) for j in range(3)])
-    elif who=="bea": sprite(S,c,(x+.52,y,dz),lambda q:plant(q,.62))
-    elif who=="jopay": sprite(S,c,(x-.5,y,dz),lambda q:(D.rr(q,-48,-100,96,100,8),D.fill(q,"#FFF1A8",7),D.text(q,"DAY 5",0,-40,28,"#33303D")))
-    elif who=="dan": [S.box(c,x-.52+j*.01,y+j*.045,dz,.2,.045,.26,("#8E3B46","#24406F","#5B7F5E","#8A5A3B")[j],1.6) for j in range(4)]
-    elif i%2: sprite(S,c,(x+.5,y,dz),lambda q:cup(q,"#ffffff"))
+    q=lambda dx,dz_,fn,*k: sprite(S,c,(x+dx,y,dz+dz_),lambda g: fn(g,*k))
+    def monitor(dx,rot,fn):   # second screen, seen from both sides
+        if math.dist((x+dx,dz),(S.cam.p[0],S.cam.p[2]))<1.45: return   # never in front of the lens
+        S.box(c,x+dx,y,dz+.05,.16,.015,.12,"#3A3F52",1.4); S.box(c,x+dx,y,dz+.05,.03,.12,.02,"#3A3F52",1.2); S.box(c,x+dx,y+.10,dz+.05,.42,.27,.025,"#3A3F52",1.8); S.label(c,(x+dx,y+.235,dz+.066),(-1,0,0),(0,1,0),(0,0,1),.39,.24,fn)
+    code=lambda g:(D.rr(g,-500,-310,1000,620,10),D.fill(g,"#1B2236",0),[(D.rr(g,-440+(i*70%180),-260+i*62,(260+(i*137)%420),26,13),D.fill(g,("#5BE0A0","#FFD84D","#F27F9A","#8FD3F4")[i%4],0)) for i in range(9)])
+    sheet=lambda g:(D.rr(g,-500,-310,1000,620,10),D.fill(g,"#F7FAF7",0),D.rr(g,-500,-310,1000,70,0.1),D.fill(g,"#1FA05A",0),[(D.rr(g,-460+(i%5)*190,-200+(i//5)*85,170,60,4),D.fill(g,"#DDEBE1" if i%3 else "#F9B4A8",0)) for i in range(25)])
+    if who=="migs":
+        monitor(-.46,0,code); q(-.30,.20,P.noodles); q(.36,.12,P.can); q(.47,.02,P.can,"#F0544F","GISING"); q(.60,.13,P.robot); q(.56,-.2,P.papers,4)
+        S.label(c,(x-.11,y+.155,dz-.118),(1,0,0),(0,1,0),(0,-.3,-1),.09,.09,lambda g:(D.rr(g,-500,-500,1000,1000,20),D.fill(g,"#FFF1A8",50),D.text(g,"TODO",0,120,360,"#22192B")))
+    elif who=="bea":
+        monitor(.46,0,sheet); q(-.36,.1,P.milktea); q(-.50,-.05,P.pens); q(-.60,.12,P.frame,"cat"); sprite(S,c,(x+.62,y,dz-.18),lambda g:plant(g,.5)); q(-.42,-.22,P.papers,3)
+    elif who=="jopay":
+        q(-.44,.1,P.bear); q(-.58,-.02,P.balloon,getattr(S,"t",0)); q(.40,.05,P.pens); q(.54,.0,P.bottle,"#F7A8C0"); sprite(S,c,(x+.4,y,dz-.2),lambda g:(D.rr(g,-48,-90,96,90,8),D.fill(g,"#FFF1A8",7),D.text(g,"DAY 5",0,-34,28,"#22192B")))
+    elif who=="dan":
+        [S.box(c,x-.54+j*.01,y+j*.045,dz,.2,.045,.26,("#8E3B46","#24406F","#5B7F5E","#8A5A3B")[j],1.6) for j in range(4)]; q(.42,.05,P.fan,getattr(S,"t",0)); q(.58,-.1,P.mug,"OKAY NA LEAD"); q(-.34,.12,P.frame); q(-.52,.16,P.tissue)
+    elif who=="rico":
+        q(-.48,.02,P.trophy); q(-.60,.1,P.trophy,"QUICK CALL KING"); q(.42,.08,P.mug,"BOSS","#22192B"); q(.55,-.1,P.papers,7); q(.40,-.18,P.milktea)
+    else:
+        for n,(dx,dz_) in enumerate(((.48,.05),(-.5,.0),(.60,-.18))):
+            f=((P.mug,"HI"),(P.papers,8),(P.can,"#8FD3F4","TUBIG"),(P.frame,),(P.milktea,),(P.pens,),(P.bottle,),(P.tissue,),(P.noodles,),(P.bear,))[(i*3+n*4)%10]; q(dx,dz_,f[0],*f[1:])
 def chair(S,c,x,z,col="#4A5166"): S.shadow(c,x,z,.36,.3,.28); S.box(c,x,.06,z,.07,.36,.07,"#33384A",1.4); S.box(c,x,.42,z,.48,.07,.46,col)
 def chairback(S,c,x,z,yaw=0,col="#4A5166"):
     a,b=math.cos(yaw)*.25,math.sin(yaw)*.25; ox,oz=-math.sin(yaw)*.27,math.cos(yaw)*.27; cx,cz=x+ox,z+oz; n=(-math.sin(yaw),0,math.cos(yaw)); P=lambda u,y,k=0:(cx+a*u+n[0]*k,y,cz+b*u+n[2]*k)

@@ -10,11 +10,11 @@ def skull(c,w,h,nose=1.):
     c.curve_to(w*.92,h*.42,w*.90,h*.52,w*.80,h*.58); c.curve_to(w*.86,h*.70,w*.80,h*.94,w*.48,h*.96); c.curve_to(w*.12,h*.94,-w*.20,h*.74,-w*.42,h*.56); c.curve_to(-w*1.12,h*.40,-w*1.16,-h*.92,-w*.10,-h*1.0); c.curve_to(w*.16,-h*1.02,w*.36,-h*.95,w*.50,-h*.80); c.close_path()
 def side_eye(c,k,F,blink,lookx,w,h):
     x,y=w*.44,(-8 if k!="jopay" else 6); R={"migs":25,"bea":27,"dan":24,"rico":26,"jopay":31}[k]; op=(F["eoL"]+F["eoR"])/2*(1-blink); rx=R*(.68+.22*max(0,min(1,op-1)*2))
-    if k=="migs": ell(c,x,y+27,24,14); fill(c,mix(rgb(SPEC[k]["skin"]),rgb("#6D4A6B"),.45),0)
+    if k=="migs": ell(c,x,y+27,24,14); fill(c,mix(rgb(SPEC[k]["skin"]),rgb("#4E5678"),.42),0)
     if op<.16: c.move_to(x-rx,y+4); c.curve_to(x,y+14,x,y+14,x+rx,y+4); stroke(c,8)
     else:
         ry=R*1.12*min(op,1.5); c.save(); ell(c,x,y,rx,max(ry,R*.55)); fill(c,"#ffffff",0); ell(c,x,y,rx,max(ry,R*.55)); c.clip()
-        ell(c,x+6+lookx*8,y+F["ly"]*8*F["own"],R*F["pu"]*.72,R*F["pu"]); fill(c,INK,0)
+        ex=x+6+lookx*8; ey_=y+F["ly"]*8*F["own"]; pp=R*F["pu"]; ell(c,ex,ey_,pp*.80,pp*1.1); fill(c,INK,0); ell(c,ex,ey_+2,pp*.64,pp*.90); fill(c,act.IRIS[k],0); ell(c,ex+1,ey_,pp*.40,pp*.55); fill(c,INK,0); ell(c,ex+pp*.25,ey_-pp*.4,max(3,pp*.24),max(3,pp*.3)); fill(c,"#ffffff",0)
         if op<.95: c.rectangle(x-R*2,y-R*3,R*4,R*3-R*1.12*op); fill(c,mix(rgb(SPEC[k]["skin"]),INK,.1),0)
         c.restore(); ell(c,x,y,rx,max(ry,R*.55)); stroke(c,6)
         if op<.95: yl=y-R*1.12*op; c.move_to(x-rx,yl); c.line_to(x+rx,yl); stroke(c,8)

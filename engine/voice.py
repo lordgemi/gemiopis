@@ -157,6 +157,9 @@ def speak(items,cast_file):
     if eng=="gemini": cast_voices(cast_file,os.environ["GEMINI_API_KEY"])
     model=os.environ.get("GEMINI_TTS_MODEL") or "gemini-3.8-flash-tts"
     path=lambda t,w,l: os.path.join(cd,hashlib.sha1(json.dumps([eng,t,w,style(l),ch[w].get("gemini") if eng=="gemini" else [ch[w]["kokoro"],ch[w]["speed"]]]).encode()).hexdigest()[:16]+".wav")
+    for x in items:   # approved recordings live in voices/ and are never made again
+        f=os.path.join(ROOT,"voices",os.path.basename(path(*x)))
+        if eng=="gemini" and os.path.exists(f) and not os.path.exists(path(*x)): import shutil; shutil.copy(f,path(*x))
     miss=[x for x in items if not os.path.exists(path(*x))]
     if miss and eng=="gemini":
         key=os.environ["GEMINI_API_KEY"]; spare=os.environ.get("GEMINI_TTS_FALLBACK"); lite=lambda x: path(*x)[:-4]+".lite.wav"
