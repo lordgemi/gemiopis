@@ -415,7 +415,7 @@ def build(ep, cast_file, out, stills=None):
         import faulthandler; faulthandler.enable()
         try:
             p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", parts[i]], stdin=subprocess.PIPE)
-            for f in range(cuts[i], cuts[i+1]): p.stdin.write(bytes(R.frame(f/FPS).get_data()))
+            for f in range(cuts[i], cuts[i+1]): im = R.frame(f/FPS); im.flush(); p.stdin.write(bytes(im.get_data()))   # keep the picture alive until it is written
             p.stdin.close(); os._exit(p.wait())
         except BaseException:
             import traceback; traceback.print_exc(); sys.stderr.flush(); os._exit(1)
