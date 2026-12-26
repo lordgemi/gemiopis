@@ -1,7 +1,9 @@
 {
  "id": "001",
- "title": "Small change lang daw",
- "caption": "\"Small change lang\" 🙃 Tag mo 'yung functional na ganito. #SAP #ABAP #corporatehumor #officelife #taglish",
+ "title": "Uuwi ako on time",
+ "ask": "Sino ang tatanggalin?",
+ "next": "Episode 2: may dump sa production",
+ "caption": "Uuwi raw siya on time. 🥲 Ilang birthday na ang na-miss mo dahil sa work? #opisnanaman #officelife #corporatelife #taglish #SAP",
  "scenes": [
   {
    "set": "office",
@@ -11,71 +13,26 @@
     "bea"
    ],
    "card": "FRIDAY, 5:58 PM",
+   "music": "light",
    "lines": [
     {
      "who": "migs",
-     "text": "Yes! Uwian na!",
-     "face": "excited"
+     "text": "Birthday ni Mama! Uuwi ako on time!",
+     "face": "excited",
+     "acting": "bursting with joy, almost singing",
+     "shot": "close"
     },
     {
      "who": "bea",
-     "text": "Migs! Small change lang, promise.",
-     "face": "happy",
-     "shot": "two",
-     "react": {
-      "migs": "suspicious"
-     }
-    },
-    {
-     "who": "migs",
-     "face": "camera",
-     "beat": 1.4
-    },
-    {
-     "who": "bea",
-     "text": "Add ka lang ng one field.",
-     "face": "shy"
-    },
-    {
-     "who": "migs",
-     "text": "Saan manggagaling 'yung data?",
-     "face": "suspicious"
-    },
-    {
-     "who": "bea",
-     "face": "sideeye",
-     "beat": 0.9
-    },
-    {
-     "who": "bea",
-     "text": "Ay. Wala pa siyang table.",
+     "text": "Migs... small change lang.",
      "face": "grin",
-     "sfx": "thud"
+     "acting": "sweet, guilty, drawing out his name",
+     "shot": "over"
     },
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.3
-    }
-   ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "migs"
-   ],
-   "lines": [
-    {
-     "who": "migs",
-     "text": "Walang table. Walang spec.",
-     "face": "deadpan",
-     "pause": 0.35
-    },
-    {
-     "who": "migs",
-     "text": "Pero may deadline.",
-     "face": "camera",
-     "pause": 0.8
+     "beat": 1.0
     }
    ]
   },
@@ -87,54 +44,43 @@
     "migs",
     "dan"
    ],
+   "music": "light",
+   "wide": true,
    "lines": [
     {
      "who": "rico",
-     "text": "Team! Good news!",
+     "text": "Team! Live na tayo bukas!",
      "face": "excited",
      "call": true,
-     "to": "migs"
-    },
-    {
-     "who": "rico",
-     "text": "Sinabi ko na sa client, live na bukas!",
-     "face": "proud",
-     "sfx": "thud",
-     "shot": "close"
+     "to": "migs",
+     "sfx": "thud"
     },
     {
      "who": "migs",
      "face": "shocked",
-     "beat": 0.8
+     "beat": 0.7
     },
     {
      "who": "dan",
-     "face": "eyeroll",
-     "beat": 1.1
-    }
-   ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "dan"
-   ],
-   "lines": [
+     "text": "Umuwi ka na. Ako na rito.",
+     "face": "neutral",
+     "acting": "gentle, fatherly, tired",
+     "to": "migs"
+    },
     {
-     "who": "dan",
-     "text": "Fifteen years na ako rito.",
-     "face": "deadpan"
+     "who": "migs",
+     "text": "Hindi n'yo po alam 'yung code ko.",
+     "face": "worried",
+     "acting": "small voice, embarrassed",
+     "to": "dan"
     },
     {
      "who": "dan",
-     "text": "Wala pa akong nakitang small change na small.",
-     "face": "sad"
-    },
-    {
-     "who": "dan",
-     "face": "camera",
-     "beat": 1.1,
-     "gesture": "sip"
+     "text": "Walang nakakaalam ng code mo.",
+     "face": "deadpan",
+     "acting": "bone dry, matter of fact",
+     "to": "migs",
+     "shot": "close"
     }
    ]
   },
@@ -144,19 +90,33 @@
    "cast": [
     "migs"
    ],
-   "card": "SATURDAY, 2:03 AM",
-   "note": "Transport approved by: BEA",
+   "card": "2:03 AM",
+   "note": "MAMA: Tinirhan kita ng pancit, anak.",
+   "music": "heart",
    "lines": [
     {
      "who": "migs",
-     "text": "Sinong nag-approve? Alas dos na, ah.",
-     "face": "suspicious",
-     "shot": "wide"
-    },
+     "face": "sad",
+     "beat": 2.4,
+     "shot": "close"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "migs"
+   ],
+   "note": "Transport approved by: BEA",
+   "music": "heart",
+   "lines": [
     {
      "who": "migs",
+     "text": "Gising pa siya?",
      "face": "shy",
-     "beat": 1.2
+     "acting": "whispering to himself, touched, a small smile",
+     "shot": "close"
     }
    ]
   },
@@ -165,23 +125,43 @@
    "cast": [
     "bea"
    ],
+   "music": "off",
    "lines": [
     {
      "who": "bea",
      "text": "Hindi ako 'yon.",
-     "face": "deadpan"
+     "face": "deadpan",
+     "acting": "too quick, obviously lying"
     },
     {
      "who": "bea",
      "face": "sideeye",
-     "beat": 1.2,
-     "sfx": "ding"
+     "beat": 0.9
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "rico",
+    "jopay"
+   ],
+   "music": "tense",
+   "cliff": true,
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Opo, Ma'am. Pagka-live, isa po ang tatanggalin.",
+     "face": "sad",
+     "acting": "hushed on the phone, ashamed, heavy heart",
+     "look": "lap",
+     "shot": "close"
     },
     {
-     "who": "bea",
-     "text": "Next question.",
-     "face": "shy",
-     "pause": 0.7
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.3
     }
    ]
   }

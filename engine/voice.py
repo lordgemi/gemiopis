@@ -68,7 +68,7 @@ ACTING={"neutral":"relaxed","happy":"cheerful, smiling","excited":"very excited,
  "panic":"panicking, fast, voice cracking","shocked":"shocked, high-pitched disbelief","angry":"angry and fed up","deadpan":"completely flat, tired, dry","camera":"completely flat, defeated","sideeye":"suspicious, slow","eyeroll":"sarcastic, annoyed",
  "suspicious":"suspicious, slow, drawn out","cringe":"embarrassed, wincing","sigh":"exhausted, sighing","sad":"sad, heavy, quiet","proud":"proud, boastful"}
 TAG={"shocked":"<gasp> ","sigh":"<sigh> ","cringe":"<exhales> ","sad":"<sigh> "}
-def style(l): return ACTING.get(l.get("face") or l.get("mood") or "neutral","relaxed")+(", shouting across a big office" if l.get("call") else "")+", casual Manila Taglish"
+def style(l): return (l["acting"]+", casual Manila Taglish") if l.get("acting") else ACTING.get(l.get("face") or l.get("mood") or "neutral","relaxed")+(", shouting across a big office" if l.get("call") else "")+", casual Manila Taglish"
 class DailyLimit(RuntimeError): pass
 def call(path,key,body=None):
     req=urllib.request.Request(API+path,json.dumps(body).encode() if body else None,{"Content-Type":"application/json","x-goog-api-key":key})

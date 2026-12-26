@@ -20,6 +20,46 @@ def sting():
         n = int(SR*.7); t = np.arange(n)/SR; s = int(at*SR); out[s:s+n] += (np.sin(2*np.pi*f*t)+.35*np.sin(2*np.pi*f*4*t)*np.exp(-t*20))*np.exp(-t*7)*.2
     return out
 
+def score(scenes, total):
+    """original background music, made here: light = plucky office comedy, tense = clock and low pulse, heart = soft piano"""
+    out = np.zeros(int((total+3)*SR), np.float32); hz = lambda m: 440*2**((m-69)/12)
+    def note(at, m, d, v, kind):
+        n = int(d*SR); i = int(at*SR)
+        if i < 0 or i+n > len(out): return
+        t = np.arange(n)/SR; f = hz(m)
+        if kind == "pluck": x = (np.sin(2*np.pi*f*t)+.5*np.sin(4*np.pi*f*t)*np.exp(-t*9)+.2*np.sin(6*np.pi*f*t)*np.exp(-t*16))*np.exp(-t*7)
+        elif kind == "keys": x = (np.sin(2*np.pi*f*t)+.28*np.sin(4*np.pi*f*t)*np.exp(-t*3)+.08*np.sin(8*np.pi*f*t)*np.exp(-t*7))*np.exp(-t*1.5)*np.minimum(1, t/.012)
+        elif kind == "low": x = (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t))*np.sin(np.pi*np.minimum(1, t/d))**.6
+        else: x = np.random.RandomState(3).randn(n)*np.exp(-t*160)
+        x = x*np.minimum(1, (n-np.arange(n))/600); out[i:i+n] += (v*x).astype(np.float32)
+    k = 0
+    while k < len(scenes):   # neighbouring scenes with the same mood play through
+        j = k; mood = scenes[k].get("music", "light")
+        while j+1 < len(scenes) and scenes[j+1].get("music", "light") == mood: j += 1
+        a, b = scenes[k]["t0"], scenes[j]["t1"]; t = a
+        if mood == "light":
+            st = 60/112/2; bar = 0
+            for q in range(int((b-a)/st)):
+                r = (43, 43, 48, 50)[(q//8) % 4]; p = q % 8; at = a+q*st+(.04 if p % 2 else 0)
+                if p in (0, 3, 6): note(at, r, .5, .10, "pluck")
+                if p in (2, 5): [note(at, r+m, .35, .034, "pluck") for m in (12, 16, 19)]
+                if p in (1, 4, 7) and (q//8) % 2: note(at, r+24+(0, 4, 7, 9)[(q*3) % 4], .3, .030, "pluck")
+        if mood == "tense":
+            for q in range(int((b-a)/.5)): note(a+q*.5, 60, .04, .05 if q % 2 else .08, "tick"); q % 2 or note(a+q*.5, 33, .42, .16, "low")
+            for q in range(int((b-a)/3)+1): note(a+q*3, 45, min(3.2, b-a-q*3), .05, "low"); note(a+q*3, 46+(q % 2)*2, min(3.2, b-a-q*3), .035, "low")
+        if mood == "heart":
+            ch = ((48, 55, 64, 71), (45, 52, 60, 67), (41, 48, 57, 64), (43, 50, 59, 62))
+            for q in range(int((b-a)/.42)): c = ch[(q//6) % 4]; note(a+q*.42, c[(0, 1, 2, 3, 2, 1)[q % 6]]+(12 if q % 6 == 3 else 0), 2.2, .062, "keys")
+        i0, i1 = int(a*SR), int(min(b+.25, total)*SR); f = min(4800, (i1-i0)//3); out[i0:i0+f//4] *= np.linspace(0, 1, f//4); out[i1-f:i1] *= np.linspace(1, 0, f); out[i1:] = 0; k = j+1
+    duck = np.ones(len(out), np.float32)
+    for sc in scenes:
+        for l in sc["lines"]:
+            u, v = int(l["t0"]*SR), int(l["t1"]*SR)
+            if not is_beat(l): duck[u:v] = .42
+            if l.get("sfx") == "thud": w = v if not is_beat(l) else u; duck[w:w+int(.8*SR)] = 0   # the music stops when it hurts
+    n = 1800; duck = np.convolve(duck, np.ones(n)/n, "same").astype(np.float32); return out*duck
+def riser(d=1.5):
+    n = int(d*SR); t = np.arange(n)/SR; x = np.convolve(np.random.RandomState(4).randn(n), np.ones(5)/5, "same"); return ((x*.10+np.sin(2*np.pi*(70*t+60*t*t))*.12)*(t/d)**2.2).astype(np.float32)
 def keys(d):
     """soft keyboards in the background"""
     r = np.random.RandomState(5); out = np.zeros(int(d*SR)+2000, np.float32)
@@ -34,7 +74,7 @@ def plan(ep, cast, clips):
     """timeline: every scene, spoken line and silent beat gets a start and an end"""
     t = 0; scenes = []; i = 0
     for si, sc in enumerate(ep["scenes"]):
-        s0 = t; t += .95 if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
+        s0 = t; t += (.30 if not si else .6 if not sc.get("wide") else .95) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
         for l in sc["lines"]:
             if is_beat(l):
                 d = float(l.get("beat", 1.1)); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.zeros(2), zc=np.zeros(2), audio=None)); t += d; continue
@@ -148,7 +188,7 @@ class Renderer:
                     kind = "close"; sg = 1 if (i+k) % 2 else -1
                     if prev and prev.get("sg") == sg and prev["who"] == w: sg = -sg
                     offs = {"camera": [.42*sg, .30*sg, -.42*sg], "sideeye": [.62*sg, -.62*sg], "suspicious": [.55*sg, -.55*sg]}.get(f, [.58*sg, .40*sg, -.55*sg]); c = around(w, h, offs, 1.42 if beat else 1.6, hgt, dy, 38, roll); prevsg = sg
-            slow = push(c, .13 if beat else .06, .05*side) if kind != "wide" else push(c, .10, .3*side)
+            slow = push(c, (.24 if sc.get("cliff") else .13) if beat else .06, .05*side) if kind != "wide" else push(c, .10, .3*side)
             whip = bool(prev and prev["call"]); crash = bool(prev and prev["thud"] and beat)
             t = l["t0"]-.06 if i or out else sc["t0"]
             out.append(dict(t=t, a=c, b=slow, d=max(.9, l["t1"]-t), whip=whip, crash=crash, kind=kind, keep=keep)); prev = dict(who=w, call=l.get("call"), thud=l.get("sfx") == "thud", beat=beat, kind=kind, sg=locals().get("prevsg"))
@@ -283,6 +323,8 @@ class Renderer:
         for w in sc["cast"]:
             p = s.pos(sc, w, t)[0]; tag((p[0], .8, p[2]), lambda q, w=w: s.actor(S, q, sc, w, t), .06)
         S.render(c, shell)
+        if sc.get("cliff"):   # last scene: the room closes in
+            e = smooth((t-sc["t0"])/max(1, sc["t1"]-sc["t0"])); gr = cairo.RadialGradient(540, 760, 260, 540, 860, 1050); gr.add_color_stop_rgba(0, .02, .01, .10, 0); gr.add_color_stop_rgba(1, .02, .01, .10, .35+.45*e); c.set_source(gr); c.paint()
         # air: window glow, vignette
         if light != "night": gr = cairo.LinearGradient(W*.1, 0, W*.75, H*.8); a = .10 if light == "day" else .15; gr.add_color_stop_rgba(0, *((1, .98, .88) if light == "day" else (1, .68, .36)), a); gr.add_color_stop_rgba(1, 1, .8, .6, 0); c.set_source(gr); c.paint()
         gr = cairo.RadialGradient(540, 820, 520, 540, 960, 1250); gr.add_color_stop_rgba(0, 0, 0, .1, 0); gr.add_color_stop_rgba(1, .04, .02, .16, .26 if light != "night" or S.lit else .5); c.set_source(gr); c.paint()
@@ -306,7 +348,7 @@ class Renderer:
         if sc.get("note") and lt > .5:  # laptop notification
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
             D.poly(c, (170, 406), (185, 423), (212, 387), close=False); D.stroke(c, 10, "#ffffff"); a, _, b = sc["note"].partition(": ")
-            D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); D.text(c, b, 256, 450, 54, "#22192B", anchor="l"); c.restore()
+            D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54); D.text(c, b, 256, 450, 54*min(1, 680/c.text_extents(b)[4]), "#22192B", anchor="l"); c.restore()
         if sc["set"] == "interview":
             p = s.cast[sc["cast"][0]]; e = ease((lt-.1)/.3); c.save(); c.translate((1-e)*-700, 0); D.rr(c, -30, 1330, 520, 128, 20); D.fill(c, p["color"], 7)
             D.text(c, p["name"], 60, 1392, 56, "#ffffff", anchor="l", outline=8); D.text(c, p["role"], 60, 1438, 36, "#ffffff", anchor="l", outline=6); c.restore()
@@ -314,26 +356,36 @@ class Renderer:
             for a, b, x in caption_chunks(line):
                 if a <= t < b:
                     e = .86+.14*ease((t-a)/.1); col = s.cast[line["who"]]["color"]; big = 1.28 if line.get("call") else 1; e *= big; c.save(); c.translate(540, 1548); c.scale(e, e); size = 78 if len(x) < 20 else 64
-                    c.set_line_join(cairo.LINE_JOIN_ROUND); D.text(c, x, 0, 0, size, "#ffffff", outline=22); c.restore()
+                    c.set_line_join(cairo.LINE_JOIN_ROUND); words = x.split(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); sp = c.text_extents("n n")[4]-c.text_extents("nn")[4]; ww = [c.text_extents(q)[4] for q in words]; x0 = -(sum(ww)+sp*(len(words)-1))/2
+                    tot = sum(len(q)+1 for q in words); now = max(0, min(.999, (t-a)/max(.05, min(b, line["t1"])-a)))*tot; acc = 0; D.text(c, x, 0, 0, size, "#ffffff", outline=22)
+                    for q, wq in zip(words, ww): on = acc <= now < acc+len(q)+1; acc += len(q)+1; on and D.text(c, q, x0, 0, size, "#FFD84D", anchor="l"); x0 += wq+sp
+                    c.restore()
                     D.rr(c, 470, 1580, 140, 12, 6); D.fill(c, col, 0)
     def pill(s, c, q, y, bg, fg, e, size=52):
         if e <= 0: return
         c.save(); c.translate(540, y); c.scale(e, e); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); w = c.text_extents(q)[4]
         D.rr(c, -w/2-36, -size, w+72, size*1.5, size*.6); D.fill(c, bg, 0); D.text(c, q, 0, 0, size, fg); c.restore()
-    def end(c_self, c, t):
-        c.set_source_rgb(*D.rgb("#FFD84D")); c.paint(); names = ["dan", "rico", "migs", "bea", "jopay"]
-        for i, (k, x, y, z) in enumerate((("rico", 330, 1010, .72), ("dan", 770, 1040, .72), ("migs", 545, 1080, .74), ("bea", 215, 1240, .72), ("jopay", 880, 1200, .72))):
-            e = ease((t-.06*i)/.25); act.character(c, k, x, y+(1-e)*900, z, t, act.FACE[{"rico": "excited", "bea": "smug", "jopay": "happy", "migs": "camera", "dan": "deadpan"}[k]], blink=1 if 1.2 < t < 1.3 and k == "migs" else 0, props=False)
-        D.rr(c, -20, 1440, W+40, 600, 1); D.fill(c, "#22192B", 0)
-        e = ease(t/.2); c.save(); c.translate(540, 380); c.scale(e+1e-3, e+1e-3); c.rotate(-.03); c.set_line_join(cairo.LINE_JOIN_ROUND)
-        D.text(c, c_self.show[0].upper(), 0, 0, 120, "#ffffff", outline=30); D.text(c, c_self.show[1].upper(), 0, 140, 150, "#F0544F", outline=30); c.restore()
-        D.text(c, "Sino ka dito?", 540, 1545, 84, "#ffffff"); D.text(c, "Comment mo na.", 540, 1618, 52, "#FFD84D")
+    def end(s, c, t):
+        """cut to black on a cliffhanger, then the question people answer in the comments"""
+        if s.sc[-1].get("cliff"):
+            if t < .5: c.set_source_rgb(0, 0, 0); c.paint(); return
+            t -= .5
+        ask = s.ep.get("ask") or "SINO KA DITO?"; c.set_source_rgb(*D.rgb("#FFD84D")); c.paint(); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        for i, (k, x, y, z) in enumerate((("rico", 330, 1070, .68), ("dan", 770, 1095, .68), ("migs", 545, 1130, .70), ("bea", 215, 1280, .68), ("jopay", 880, 1250, .68))):
+            e = ease((t-.05*i)/.25); act.character(c, k, x, y+(1-e)*900, z, t, act.FACE[(s.ep.get("faces") or {}).get(k, {"rico": "grin", "bea": "sideeye", "jopay": "panic", "migs": "camera", "dan": "suspicious"}[k])], props=False)
+        D.rr(c, -20, 1440, W+40, 600, 1); D.fill(c, "#22192B", 0); e = ease(t/.18); c.save(); c.translate(540, 330); c.scale(e+1e-3, e+1e-3); c.rotate(-.025)
+        c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(116); words = ask.upper().split(); L = [""]
+        for w in words:
+            if c.text_extents((L[-1]+" "+w).strip())[4] > 900 and L[-1]: L.append(w)
+            else: L[-1] = (L[-1]+" "+w).strip()
+        for i, q in enumerate(L[:3]): D.text(c, q, 0, i*128-(len(L)-1)*40, min(116, 116*920/max(1, c.text_extents(q)[4])), "#F0544F" if i == len(L)-1 else "#ffffff", outline=28); c.set_font_size(116)
+        c.restore(); D.text(c, "I-comment mo na.", 540, 1535, 62, "#ffffff"); D.text(c, s.ep.get("next") or "Follow para sa next episode", 540, 1608, 42, "#FFD84D"); D.text(c, " ".join(s.show).upper(), 540, 1720, 40, "#8d86a3")
 
 
 def build(ep, cast_file, out, stills=None):
     cast = cast_file["characters"]; items = [(l["text"], l["who"], l) for s in ep["scenes"] for l in s["lines"] if not is_beat(l)]
     clips = voice.speak(items, cast_file); scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
-    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = 2.0
+    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = 2.9
     if stills:
         for i, t in enumerate(stills): R.frame(min(t, total+END-.1)).write_to_png(out.replace(".mp4", f"_{i}.png"))
         return total+END
@@ -344,8 +396,10 @@ def build(ep, cast_file, out, stills=None):
         for q in s['shots']:
             if q.get('whip'): add(sfx('whoosh'), q['t'])
         if s['set'] in ('office','interview'): add(keys(s['t1']-s['t0']), s['t0'])
+    music = score(scenes, total); add(music[:len(mixb)], 0)
+    if scenes[-1].get("cliff"): add(riser(), total-1.5); add(sfx("thud")*1.25, total)
     for i, s in enumerate(scenes):
-        if i: add(sfx("whoosh"), s["t0"]-.05)
+        if i and not s.get("cliff"): add(sfx("whoosh")*.6, s["t0"]-.05)
         if s.get("note"): add(sfx("ding"), s["t0"]+.5)
         for l in s["lines"]:
             if is_beat(l):
@@ -353,7 +407,7 @@ def build(ep, cast_file, out, stills=None):
                 continue
             if not os.environ.get("MUTE_VOICES"): add(l["audio"]/(np.sqrt((l["audio"]**2).mean())+1e-6)*(.15 if l.get("call") else .11), l["t0"])
             if l.get("sfx"): add(sfx(l["sfx"]), l["t1"]-.05 if l["sfx"] == "thud" else l["t1"]+.1 if s["set"] == "interview" else max(0, l["t0"]-.35))
-    add(sting(), total); wav = out+".wav"; sf.write(wav, np.clip(mixb[:int(n/FPS*SR)], -.98, .98), SR)
+    add(sting(), total+(.55 if scenes[-1].get('cliff') else 0)); wav = out+".wav"; sf.write(wav, np.clip(mixb[:int(n/FPS*SR)], -.98, .98), SR)
     procs = []; N = os.cpu_count() or 2; cuts = [round(n*i/N) for i in range(N+1)]; parts = []
     for i in range(N):
         part = f"{out}.{i}.mp4"; parts.append(part); pid = os.fork()

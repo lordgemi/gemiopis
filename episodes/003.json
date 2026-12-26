@@ -1,36 +1,40 @@
 {
  "id": "003",
  "title": "Quick call lang",
- "caption": "\"Five minutes lang, promise.\" 📞 Ilang oras ang pinakamahaba mong quick call? #SAP #projectmanager #corporatehumor #officelife #taglish",
+ "ask": "Sasabihin ba ni Jopay?",
+ "next": "Episode 4: ang bagong listahan",
+ "caption": "Kaya pala ang daming quick call ni Sir. 😭 Sino ang boss na lihim na lumalaban para sa'yo? #opisnanaman #officelife #corporatelife #taglish",
  "scenes": [
   {
    "set": "office",
-   "light": "dusk",
+   "light": "day",
    "cast": [
     "rico",
-    "migs",
-    "bea"
+    "migs"
    ],
    "stand": {
     "rico": "migs"
    },
-   "card": "FRIDAY, 5:59 PM",
+   "card": "28 DAYS TO GO-LIVE",
+   "music": "light",
    "lines": [
     {
-     "who": "rico",
-     "text": "Guys, quick call lang. Five minutes, promise!",
-     "face": "excited",
-     "shot": "wide"
+     "who": "migs",
+     "text": "Sir, aamin na po ako.",
+     "face": "worried",
+     "acting": "nervous, gathering courage",
+     "shot": "close"
     },
     {
-     "who": "bea",
-     "face": "eyeroll",
-     "beat": 1.1
+     "who": "rico",
+     "text": "Quick call lang! Five minutes!",
+     "face": "excited",
+     "acting": "too loud, dodging him"
     },
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.2
+     "beat": 0.9
     }
    ]
   },
@@ -43,61 +47,38 @@
     "migs"
    ],
    "card": "3 HOURS LATER",
+   "music": "light",
    "lines": [
     {
+     "who": "bea",
+     "text": "Sir, puwede namang email 'to!",
+     "face": "angry"
+    },
+    {
      "who": "rico",
-     "text": "So, to summarize, wala tayong decision.",
-     "face": "proud",
-     "shot": "wide",
+     "text": "Good idea! Mag-call tayo tungkol doon.",
+     "face": "excited",
+     "acting": "cheerful, stalling"
+    },
+    {
+     "who": "migs",
+     "text": "Code ko 'yon! Hindi kay Kuya Dan!",
+     "face": "angry",
+     "acting": "finally exploding, voice cracking",
+     "to": "rico",
+     "shot": "close",
      "sfx": "thud"
     },
     {
      "who": "bea",
      "face": "shocked",
-     "beat": 0.8
-    },
-    {
-     "who": "bea",
-     "text": "Sir, puwede naman itong email.",
-     "face": "angry"
+     "beat": 0.8,
+     "to": "migs"
     },
     {
      "who": "rico",
-     "face": "suspicious",
-     "beat": 0.8
-    },
-    {
-     "who": "rico",
-     "text": "Good idea! Mag-set tayo ng call para sa email.",
-     "face": "excited"
-    },
-    {
-     "who": "bea",
-     "face": "sigh",
-     "beat": 1.2
-    }
-   ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "migs"
-   ],
-   "lines": [
-    {
-     "who": "migs",
-     "text": "Naka-mute ako the whole time.",
-     "face": "deadpan"
-    },
-    {
-     "who": "migs",
-     "text": "Walang nakapansin.",
-     "face": "sad"
-    },
-    {
-     "who": "migs",
-     "face": "proud",
-     "beat": 0.9
+     "face": "sad",
+     "beat": 1.1
     }
    ]
   },
@@ -106,21 +87,26 @@
    "cast": [
     "rico"
    ],
+   "music": "heart",
    "lines": [
     {
      "who": "rico",
-     "text": "Sinabihan ko ang client na hindi puwede bukas.",
-     "face": "worried"
+     "text": "Alam ko. Matagal na.",
+     "face": "neutral",
+     "acting": "quiet, all the energy gone",
+     "pause": 0.5
     },
     {
      "who": "rico",
-     "text": "First time kong mag-no.",
-     "face": "sad"
+     "text": "Habang may call, walang natatanggal.",
+     "face": "sad",
+     "acting": "soft, tired, confessing",
+     "pause": 0.5
     },
     {
      "who": "rico",
-     "face": "proud",
-     "beat": 1.0
+     "face": "camera",
+     "beat": 1.1
     }
    ]
   },
@@ -131,27 +117,37 @@
     "jopay",
     "bea"
    ],
+   "music": "light",
    "lines": [
     {
      "who": "jopay",
-     "text": "Ate Bea, bakit dalawa ang kape mo?",
+     "text": "Ate Bea, bakit dalawa 'yung kape mo?",
      "face": "happy",
-     "sfx": "ding"
-    },
-    {
-     "who": "bea",
-     "face": "sideeye",
-     "beat": 1.0
+     "acting": "innocent, teasing"
     },
     {
      "who": "bea",
      "text": "Nauuhaw lang ako, okay?",
-     "face": "shy"
-    },
+     "face": "shy",
+     "acting": "flustered, defensive"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "jopay"
+   ],
+   "note": "Bagong listahan: BEA",
+   "music": "tense",
+   "cliff": true,
+   "lines": [
     {
      "who": "jopay",
-     "face": "smug",
-     "beat": 1.1
+     "face": "shocked",
+     "beat": 2.1,
+     "shot": "close"
     }
    ]
   }

@@ -1,0 +1,41 @@
+{
+ "season": 1,
+ "premise": "Project Bukas Na goes live in 30 days. After that, one of the five will be let go. The viewer knows first; the team finds out one by one.",
+ "secrets": {
+  "migs": "Keeps an unsent resignation letter. Misses every family event and feels guilty about Mama. The 2019 hardcode was his.",
+  "bea": "Approves his transports at 2 AM and buys him coffee. Loves him, denies it.",
+  "dan": "Retiring after this project and has told nobody. Took the blame for Migs.",
+  "rico": "Knows somebody must go. His endless calls are to delay the list.",
+  "jopay": "Overheard everything. Writes it all in her notebook and does not know whom to tell."
+ },
+ "plan": [
+  {
+   "id": "004",
+   "beat": "Jopay tries to warn Bea but tells Migs by accident. Migs does every small change of Bea without one complaint. Bea is terrified: why is he being nice? CLIFF: Bea sees his unsent resignation letter."
+  },
+  {
+   "id": "005",
+   "beat": "Bea thinks he is leaving and picks a fight over a spec that is really about him. He almost says why. CLIFF: Mama texts that she is on her way to the office."
+  },
+  {
+   "id": "006",
+   "beat": "Mama arrives with pancit for everyone. Whole floor stops working. Mama calls Bea by name: Migs talks about her at home. CLIFF: Mama innocently asks Rico who is going to be let go."
+  },
+  {
+   "id": "007",
+   "beat": "Now everybody knows. Silence, then ugly blaming, then a small kindness from each. Migs deletes his letter. CLIFF: the list changes again: RICO."
+  },
+  {
+   "id": "008",
+   "beat": "The team learns every quick call was to protect them. They call a 'quick call' for him. CLIFF: UAT fails, two days to go-live."
+  },
+  {
+   "id": "009",
+   "beat": "Cutover weekend. No sleep, everybody at the best of what they do, including the annoying habits, which now save them. CLIFF: ENTER is about to be pressed, and the lights go out."
+  },
+  {
+   "id": "010",
+   "beat": "Go-live works. One leaves: Kuya Dan stands up first, he had planned it all along. He leaves the tumbler to Migs. Bea finally says who the second coffee was for. CLIFF: the client calls: small change lang."
+  }
+ ]
+}
