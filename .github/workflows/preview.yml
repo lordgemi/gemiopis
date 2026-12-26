@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_TTS_FALLBACK: gemini-3.8-flash-lite-tts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +25,8 @@ jobs:
       - name: Render
         run: |
           set -o pipefail; mkdir -p out
+          git fetch -q --depth 1 origin preview && mkdir -p out/voices && git archive FETCH_HEAD voices | tar x -C out || true
+          rm -f out/voices/*.lite.wav
           [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY is missing from the repository secrets" | tee out/log.txt; exit 1; }
           for n in $(grep -oE '^[0-9]{3}' preview/request.txt); do python run.py render $n 2>&1 | tee -a out/log.txt; done
       - name: Save to the preview branch

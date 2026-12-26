@@ -69,13 +69,16 @@ ACTING={"neutral":"relaxed","happy":"cheerful, smiling","excited":"very excited,
  "suspicious":"suspicious, slow, drawn out","cringe":"embarrassed, wincing","sigh":"exhausted, sighing","sad":"sad, heavy, quiet","proud":"proud, boastful"}
 TAG={"shocked":"<gasp> ","sigh":"<sigh> ","cringe":"<exhales> ","sad":"<sigh> "}
 def style(l): return ACTING.get(l.get("face") or l.get("mood") or "neutral","relaxed")+(", shouting across a big office" if l.get("call") else "")+", casual Manila Taglish"
+class DailyLimit(RuntimeError): pass
 def call(path,key,body=None):
     req=urllib.request.Request(API+path,json.dumps(body).encode() if body else None,{"Content-Type":"application/json","x-goog-api-key":key})
     for n in range(6):
-        try: return json.load(urllib.request.urlopen(req,timeout=120))
+        try: return json.load(urllib.request.urlopen(req,timeout=180))
         except urllib.error.HTTPError as e:
-            if e.code not in (429,500,503) or n==5: raise RuntimeError(f"Gemini failed: {e.code} {e.read()[:300]}")
-            time.sleep(20*(n+1))
+            msg=e.read().decode("utf8","replace")
+            if e.code==429 and re.search(r"PerDay|per day",msg): raise DailyLimit("Gemini's free daily limit is used up for "+path.split(":")[0]+". It resets at midnight Pacific time; finished lines are kept.")
+            if e.code not in (429,500,503) or n==5: raise RuntimeError(f"Gemini failed: {e.code} {msg[:1500]}")
+            time.sleep(25*(n+1))
 WANT={"migs":("male","medium"),"bea":("female","medium"),"dan":("male","low"),"rico":("male","high"),"jopay":("female","high")}
 DESIGN={
  "migs":"A tired, dry-humored Filipino programmer in his late 20s from Quezon City, a native Tagalog speaker with a natural Manila accent, speaking casual Taglish.",
@@ -103,18 +106,37 @@ def cast_voices(cast_file,key):
                 ch[w]["gemini"]=(r.get("id") or r["voice"]["id"]); print("designed a Filipino voice for",w,ch[w]["gemini"])
             except (RuntimeError,KeyError,TypeError) as e: print("could not design a voice for",w,"- keeping",ch[w]["gemini"],str(e)[:300])
     cast_file["voices_locked"]=True; json.dump(cast_file,open(os.path.join(ROOT,"cast.json"),"w",encoding="utf8"),ensure_ascii=False,indent=2)
-def gemini_line(text,l,ch,key,model):
-    r=None
-    for n in range(4):
-        try:
-            r=call(f"models/{model}:generateContent",key,{"contents":[{"role":"user","parts":[{"text":TAG.get(l.get("face"),"")+text,"speech_metadata":{"style":style(l)}}]}],
-              "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"voice":ch["gemini"]}}}}); raw=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); break
-        except (KeyError,IndexError): time.sleep(5)
-    else: raise RuntimeError("Gemini returned no audio: "+text)
+_last=[0.]
+def gemini_say(lines,ch,key,model):
+    """all lines of one character in one request (the free tier allows few requests); returns one long recording"""
+    parts=[{"text":TAG.get(l.get("face"),"")+t+(" <long pause>" if i<len(lines)-1 else ""),"speech_metadata":{"style":style(l)}} for i,(t,l) in enumerate(lines)]
+    for n in range(3):
+        time.sleep(max(0,21-(time.time()-_last[0]))); _last[0]=time.time()
+        try: r=call(f"models/{model}:generateContent",key,{"contents":[{"role":"user","parts":parts}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"voice":ch["gemini"]}}}}); raw=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); break
+        except (KeyError,IndexError): pass
+    else: raise RuntimeError("Gemini returned no audio")
     if raw[:4]==b"RIFF": a,sr=sf.read(io.BytesIO(raw),dtype="float32")
     else: a,sr=np.frombuffer(raw,"<i2").astype(np.float32)/32768,SR
     if a.ndim>1: a=a.mean(1)
     return a if sr==SR else np.interp(np.arange(0,len(a),sr/SR),np.arange(len(a)),a).astype(np.float32)
+def split(a,texts):
+    """cut one recording back into its lines; None when the pieces do not fit the texts"""
+    n=240; k=len(a)//n; e=np.sqrt((a[:k*n].reshape(k,n)**2).mean(1)); on=np.flatnonzero(e>max(.006,np.percentile(e,95)*.05)); need=len(texts)-1
+    if not len(on): return None
+    if not need: return [a]
+    gaps=[(on[i+1]-on[i],on[i],on[i+1]) for i in range(len(on)-1) if on[i+1]-on[i]>18]   # quiet for more than 0.18 s
+    size=np.array([len(t)+4 for t in texts],float); goal=np.cumsum(size)/size.sum(); voiced=np.cumsum(e>max(.006,np.percentile(e,95)*.05)); total=voiced[-1]
+    if len(gaps)<need: return None
+    # choose the cuts that are long and also land where the text lengths say they should
+    best=[(0.,[])]+[None]*need
+    for g in gaps:
+        for j in range(need-1,-1,-1):
+            if best[j] is None: continue
+            sc=best[j][0]+min(g[0],130)/130-6*abs(voiced[g[1]]/total-goal[j]); 
+            if best[j+1] is None or sc>best[j+1][0]: best[j+1]=(sc,best[j][1]+[g])
+    cuts=best[need][1]; p=[0]+[(g[1]+g[2])//2 for g in cuts]+[k]; out=[a[p[i]*n:p[i+1]*n] for i in range(len(texts))]
+    rate=np.array([len(tighten(o))/SR/z for o,z in zip(out,size)]); mid=np.median(rate)
+    return out if (rate<mid*2.4).all() and (rate>mid*.38).all() else None
 def trim(a):
     i=np.flatnonzero(np.abs(a)>.012); return a[max(0,i[0]-500):i[-1]+1500] if len(i) else a
 def tighten(a,gap=.26):
@@ -137,7 +159,20 @@ def speak(items,cast_file):
     path=lambda t,w,l: os.path.join(cd,hashlib.sha1(json.dumps([eng,t,w,style(l),ch[w].get("gemini") if eng=="gemini" else [ch[w]["kokoro"],ch[w]["speed"]]]).encode()).hexdigest()[:16]+".wav")
     miss=[x for x in items if not os.path.exists(path(*x))]
     if miss and eng=="gemini":
-        for t,w,l in miss: sf.write(path(t,w,l),trim(gemini_line(t,l,ch[w],os.environ["GEMINI_API_KEY"],model)),SR)
+        key=os.environ["GEMINI_API_KEY"]; spare=os.environ.get("GEMINI_TTS_FALLBACK"); lite=lambda x: path(*x)[:-4]+".lite.wav"
+        def make(xs,m,name):
+            a=gemini_say([(t,l) for t,w,l in xs],ch[xs[0][1]],key,m); got=split(a,[x[0] for x in xs]) if len(xs)>1 else [a]
+            if got is None:   # could not tell the lines apart: ask for each half on its own
+                print("splitting",xs[0][1],"into smaller requests"); h=len(xs)//2; make(xs[:h],m,name); make(xs[h:],m,name); return
+            for x,o in zip(xs,got): sf.write(name(x),trim(o),SR)
+        for w in dict.fromkeys(x[1] for x in miss):
+            xs=[x for x in miss if x[1]==w]
+            try: make(xs,model,lambda x: path(*x)); print("voiced",w,len(xs),"lines")
+            except DailyLimit as e:
+                if not spare: raise
+                xs=[x for x in xs if not os.path.exists(path(*x)) and not os.path.exists(lite(x))]; print(e,"Using the lighter voice model for",w)
+                if xs: make(xs,spare,lite)
     elif miss:
         for x,a in zip(miss,offline_batch([(t,ch[w]["kokoro"],ch[w]["speed"]) for t,w,l in miss])): sf.write(path(*x),trim(a),SR)
-    return [tighten(sf.read(path(*x),dtype="float32")[0]) for x in items]
+    pick=lambda x: path(*x) if os.path.exists(path(*x)) else path(*x)[:-4]+".lite.wav"
+    return [tighten(sf.read(pick(x),dtype="float32")[0]) for x in items]

@@ -7,7 +7,7 @@
       "name": "MIGS",
       "role": "ABAPer",
       "color": "#1FA39A",
-      "gemini": "Umbriel",
+      "gemini": "fil-ph-assistant-2",
       "style": "tired, deadpan young Filipino man, natural Taglish, dry humor",
       "kokoro": 16,
       "speed": 1.0
@@ -16,7 +16,7 @@
       "name": "BEA",
       "role": "FI Functional",
       "color": "#F0544F",
-      "gemini": "Aoede",
+      "gemini": "fil-ph-assistant-1",
       "style": "confident, sweet but sneaky Filipina professional, natural Taglish",
       "kokoro": 2,
       "speed": 1.08
@@ -25,7 +25,7 @@
       "name": "KUYA DAN",
       "role": "ABAP Lead",
       "color": "#8E3B46",
-      "gemini": "Algenib",
+      "gemini": "voice_xppw3hl98o2v",
       "style": "calm, slow, world-weary older Filipino man, natural Taglish",
       "kokoro": 17,
       "speed": 0.98
@@ -34,7 +34,7 @@
       "name": "SIR RICO",
       "role": "Project Manager",
       "color": "#2F5DA8",
-      "gemini": "Puck",
+      "gemini": "voice_5lrbam579hdy",
       "style": "over-energetic, salesy Filipino project manager, natural Taglish",
       "kokoro": 14,
       "speed": 1.12
@@ -43,10 +43,11 @@
       "name": "JOPAY",
       "role": "New Hire",
       "color": "#F2B632",
-      "gemini": "Leda",
+      "gemini": "voice_gpqbnq2gycky",
       "style": "young, innocent, slightly nervous Filipina new hire, natural Taglish",
       "kokoro": 9,
       "speed": 1.08
     }
-  }
+  },
+  "voices_locked": true
 }
