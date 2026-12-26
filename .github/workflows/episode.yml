@@ -1,7 +1,8 @@
 name: New episode
 on:
-  schedule:
-    - cron: "13 9 * * 1,3,5"   # Mon, Wed, Fri 5:13 PM Manila
+  # Paused until episode 1 is approved. To start, remove the # from the next two lines.
+  # schedule:
+  #   - cron: "13 9 * * 1,3,5"   # Mon, Wed, Fri 5:13 PM Manila
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: episode, cancel-in-progress: false }
