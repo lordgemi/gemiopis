@@ -20,7 +20,11 @@
      "who": "rico",
      "text": "Guys, quick call lang. Five minutes, promise!",
      "face": "excited",
-     "shot": "wide"
+     "shot": "wide",
+     "cut": {
+      "kind": "splash",
+      "text": "FIVE MINUTES|DAW"
+     }
     },
     {
      "who": "bea",
@@ -30,9 +34,17 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.2
+     "beat": 2.3,
+     "define": "QUICK CALL|(pangngalan)|Hindi quick./Hindi rin call."
     }
-   ]
+   ],
+   "warning": "PARATING ANG PM",
+   "hud": {
+    "who": "migs",
+    "label": "UWIAN MODE",
+    "from": 100,
+    "to": 5
+   }
   },
   {
    "set": "meeting",
@@ -69,7 +81,11 @@
     {
      "who": "rico",
      "text": "Good idea! Mag-set tayo ng call para sa email.",
-     "face": "excited"
+     "face": "excited",
+     "cut": {
+      "kind": "splash",
+      "text": "CALL PARA|SA EMAIL"
+     }
     },
     {
      "who": "bea",
@@ -87,7 +103,8 @@
     {
      "who": "migs",
      "text": "Naka-mute ako the whole time.",
-     "face": "deadpan"
+     "face": "deadpan",
+     "label": "nag-grocery|na siya"
     },
     {
      "who": "migs",
@@ -99,7 +116,8 @@
      "face": "proud",
      "beat": 0.9
     }
-   ]
+   ],
+   "music": "off"
   },
   {
    "set": "interview",
@@ -122,7 +140,8 @@
      "face": "proud",
      "beat": 1.0
     }
-   ]
+   ],
+   "music": "off"
   },
   {
    "set": "pantry",

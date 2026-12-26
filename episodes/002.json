@@ -35,19 +35,32 @@
     {
      "who": "migs",
      "text": "Ha? Works in DEV naman.",
-     "face": "grin"
+     "face": "grin",
+     "cut": {
+      "kind": "splash",
+      "text": "WORKS IN DEV|NAMAN!"
+     }
     },
     {
      "who": "dan",
      "face": "sigh",
-     "beat": 1.3
+     "beat": 2.3,
+     "define": "WORKS IN DEV|(dahilan)|Hindi ko kasalanan./Lipat na sa inyo."
     },
     {
      "who": "jopay",
      "face": "shocked",
      "beat": 0.9
     }
-   ]
+   ],
+   "wide": true,
+   "warning": "MAY DUMP SA PROD",
+   "hud": {
+    "who": "dan",
+    "label": "PASENSYA NI DAN",
+    "from": 100,
+    "to": 25
+   }
   },
   {
    "set": "meeting",
@@ -80,21 +93,27 @@
      "who": "migs",
      "text": "Baka data issue.",
      "face": "grin",
-     "to": "rico"
+     "to": "rico",
+     "label": "hindi data|ang issue"
     },
     {
      "who": "dan",
      "text": "Sinong nag-hardcode ng client number?",
      "face": "suspicious",
      "to": "migs",
-     "sfx": "thud"
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "SINO|'YAN?!"
+     }
     },
     {
      "who": "migs",
      "face": "panic",
      "beat": 1.1
     }
-   ]
+   ],
+   "music": "tense"
   },
   {
    "set": "interview",
@@ -105,7 +124,8 @@
     {
      "who": "migs",
      "text": "May comment naman 'yon.",
-     "face": "worried"
+     "face": "worried",
+     "label": "proud pa"
     },
     {
      "who": "migs",
@@ -113,7 +133,8 @@
      "face": "cringe",
      "pause": 0.6
     }
-   ]
+   ],
+   "music": "off"
   },
   {
    "set": "interview",
@@ -124,7 +145,8 @@
     {
      "who": "dan",
      "text": "Nakita ko 'yung date ng comment. Twenty nineteen.",
-     "face": "angry"
+     "face": "angry",
+     "label": "gumagamit ng|magnifying glass"
     },
     {
      "who": "dan",
@@ -143,7 +165,8 @@
      "beat": 1.2,
      "gesture": "sip"
     }
-   ]
+   ],
+   "music": "off"
   },
   {
    "set": "interview",
@@ -161,7 +184,8 @@
      "face": "camera",
      "beat": 1.2
     }
-   ]
+   ],
+   "music": "off"
   }
  ],
  "ask2": "Ilang taon na 'yang code mo?"
