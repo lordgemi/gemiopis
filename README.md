@@ -9,7 +9,7 @@ Writes, voices, animates and posts a Taglish SAP office cartoon every Mon, Wed a
 5. Happy with the voices? Connect YouTube, TikTok and a Facebook Page in **Buffer** (free), add its key as `BUFFER_API_KEY`, set Settings > Pages > Source to **GitHub Actions**, then change `"live": false` to `true` in `cast.json`.
 
 ## Good to know
-- On the first run each character gets a Filipino voice from Google's voice library, saved in `cast.json` and kept from then on. To recast someone, change their `gemini` value.
+- On the first run each character gets a Filipino voice, from Google's library or designed for them, saved in `cast.json` and kept. Google deletes designed voices after a year, so renew them before then.
 - Nothing is ever posted while `"live"` is `false`.
 - Faces are in `engine/act.py`, side and back views in `engine/views.py`, the 3D office in `engine/world.py`, camera and editing in `engine/render.py`.
 - Episodes 001-003 are ready. From 004 on, scripts are written automatically and `story.json` keeps the continuity.

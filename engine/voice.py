@@ -77,6 +77,12 @@ def call(path,key,body=None):
             if e.code not in (429,500,503) or n==5: raise RuntimeError(f"Gemini failed: {e.code} {e.read()[:300]}")
             time.sleep(20*(n+1))
 WANT={"migs":("male","medium"),"bea":("female","medium"),"dan":("male","low"),"rico":("male","high"),"jopay":("female","high")}
+DESIGN={
+ "migs":"A tired, dry-humored Filipino programmer in his late 20s from Quezon City, a native Tagalog speaker with a natural Manila accent, speaking casual Taglish.",
+ "bea":"A polished, sweet but sneaky Filipina finance consultant around 30 from Makati, a native Tagalog speaker with a natural Manila accent, speaking casual Taglish.",
+ "dan":"A gravelly, calm Filipino man in his mid 50s from Manila, a native Tagalog speaker with a strong natural Filipino accent, world-weary and slow, speaking casual Taglish.",
+ "rico":"An energetic, salesy Filipino project manager in his late 30s from Manila, a native Tagalog speaker with a natural Filipino accent, bright and fast, speaking casual Taglish.",
+ "jopay":"A young, innocent Filipina fresh graduate in her early 20s from Laguna, a native Tagalog speaker with a natural Filipino accent, light and a little nervous, speaking casual Taglish."}
 def cast_voices(cast_file,key):
     """first run only: give everybody a different Filipino voice from Google's library, then keep it forever in cast.json"""
     import urllib.parse
@@ -91,7 +97,11 @@ def cast_voices(cast_file,key):
     for w,(g,p) in WANT.items():
         fit=[v for v in pool if (v.get("gender") or "").lower().startswith(g) and v["id"] not in used]; fit.sort(key=lambda v:(v.get("pitch") or "").lower()!=p)
         if fit: ch[w]["gemini"]=fit[0]["id"]; used.add(fit[0]["id"])
-        else: print("no Filipino library voice left for",w,"- keeping",ch[w]["gemini"])
+        else:   # the library has few Filipino voices, so design one for this character
+            try:
+                r=call("voices",key,{"store":True,"voice":{"model":"gemini-3.8-flash-tts","type":"prompted","display_name":"Opis Nanaman - "+ch[w]["name"].title(),"gender":g,"language_code":"fil-PH","prompted":{"input":DESIGN[w]}}})
+                ch[w]["gemini"]=(r.get("id") or r["voice"]["id"]); print("designed a Filipino voice for",w,ch[w]["gemini"])
+            except (RuntimeError,KeyError,TypeError) as e: print("could not design a voice for",w,"- keeping",ch[w]["gemini"],str(e)[:300])
     cast_file["voices_locked"]=True; json.dump(cast_file,open(os.path.join(ROOT,"cast.json"),"w",encoding="utf8"),ensure_ascii=False,indent=2)
 def gemini_line(text,l,ch,key,model):
     r=None
@@ -107,6 +117,18 @@ def gemini_line(text,l,ch,key,model):
     return a if sr==SR else np.interp(np.arange(0,len(a),sr/SR),np.arange(len(a)),a).astype(np.float32)
 def trim(a):
     i=np.flatnonzero(np.abs(a)>.012); return a[max(0,i[0]-500):i[-1]+1500] if len(i) else a
+def tighten(a,gap=.26):
+    """cut the quiet before and after a line, and shorten long pauses inside it"""
+    n=240; k=len(a)//n
+    if k<4: return a
+    e=np.sqrt((a[:k*n].reshape(k,n)**2).mean(1)); on=e>max(.006,np.percentile(e,95)*.045); i=np.flatnonzero(on)
+    if not len(i): return a
+    keep=np.zeros(k,bool); last=i[0]; keep[max(0,i[0]-4):i[0]+1]=True; m=int(gap/2*SR/n)
+    for j in i:
+        if j-last>2*m: keep[last:last+m]=True; keep[j-m:j+1]=True
+        else: keep[last:j+1]=True
+        last=j
+    keep[last:last+9]=True; o=a[:k*n].reshape(k,n)[keep].reshape(-1).copy(); f=min(len(o)//2,480); o[:f]*=np.linspace(0,1,f); o[-f:]*=np.linspace(1,0,f); return o
 def speak(items,cast_file):
     """items: [(text, who, line)]. Finished lines are cached, so a rerun only makes what is missing."""
     eng=os.environ.get("VOICE_ENGINE") or cast_file["voice_engine"]; cd=os.path.join(ROOT,"out","voices"); os.makedirs(cd,exist_ok=True); ch=cast_file["characters"]
@@ -118,4 +140,4 @@ def speak(items,cast_file):
         for t,w,l in miss: sf.write(path(t,w,l),trim(gemini_line(t,l,ch[w],os.environ["GEMINI_API_KEY"],model)),SR)
     elif miss:
         for x,a in zip(miss,offline_batch([(t,ch[w]["kokoro"],ch[w]["speed"]) for t,w,l in miss])): sf.write(path(*x),trim(a),SR)
-    return [sf.read(path(*x),dtype="float32")[0] for x in items]
+    return [tighten(sf.read(path(*x),dtype="float32")[0]) for x in items]
