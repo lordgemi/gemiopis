@@ -1,0 +1,189 @@
+{
+ "id": "001",
+ "title": "Small change lang daw",
+ "caption": "\"Small change lang\" 🙃 Tag mo 'yung functional na ganito. #SAP #ABAP #corporatehumor #officelife #taglish",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "card": "FRIDAY, 5:58 PM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Uwian na!",
+     "face": "excited"
+    },
+    {
+     "who": "bea",
+     "text": "Migs! Small change lang, promise.",
+     "face": "happy",
+     "shot": "two",
+     "react": {
+      "migs": "suspicious"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4
+    },
+    {
+     "who": "bea",
+     "text": "Add ka lang ng one field.",
+     "face": "shy"
+    },
+    {
+     "who": "migs",
+     "text": "Saan manggagaling 'yung data?",
+     "face": "suspicious"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 0.9
+    },
+    {
+     "who": "bea",
+     "text": "Ay. Wala pa siyang table.",
+     "face": "grin",
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.3
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Walang table. Walang spec.",
+     "face": "deadpan",
+     "pause": 0.35
+    },
+    {
+     "who": "migs",
+     "text": "Pero may deadline.",
+     "face": "camera",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "rico",
+    "migs",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team! Good news!",
+     "face": "excited",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "rico",
+     "text": "Sinabi ko na sa client, live na bukas!",
+     "face": "proud",
+     "sfx": "thud",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 0.8
+    },
+    {
+     "who": "dan",
+     "face": "eyeroll",
+     "beat": 1.1
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Fifteen years na ako rito.",
+     "face": "deadpan"
+    },
+    {
+     "who": "dan",
+     "text": "Wala pa akong nakitang small change na small.",
+     "face": "sad"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.1,
+     "gesture": "sip"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "migs"
+   ],
+   "card": "SATURDAY, 2:03 AM",
+   "note": "Transport approved by: BEA",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Sinong nag-approve? Alas dos na, ah.",
+     "face": "suspicious",
+     "shot": "wide"
+    },
+    {
+     "who": "migs",
+     "face": "shy",
+     "beat": 1.2
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Hindi ako 'yon.",
+     "face": "deadpan"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 1.2,
+     "sfx": "ding"
+    },
+    {
+     "who": "bea",
+     "text": "Next question.",
+     "face": "shy",
+     "pause": 0.7
+    }
+   ]
+  }
+ ]
+}

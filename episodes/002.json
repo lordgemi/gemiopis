@@ -1,0 +1,167 @@
+{
+ "id": "002",
+ "title": "Works in DEV",
+ "caption": "Works in DEV naman 🤷 Sino sa team n'yo ang ganito? #SAP #ABAP #developerhumor #officelife #taglish",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "dan",
+    "migs",
+    "jopay"
+   ],
+   "card": "MONDAY, 9:01 AM",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Migs!",
+     "face": "angry",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 0.9
+    },
+    {
+     "who": "dan",
+     "text": "Bakit may dump sa production?",
+     "face": "angry",
+     "shot": "over",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Ha? Works in DEV naman.",
+     "face": "grin"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.3
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 0.9
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "light": "day",
+   "cast": [
+    "rico",
+    "dan",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Okay team, ano ang root cause?",
+     "face": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 0.9,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 0.8,
+     "to": "rico"
+    },
+    {
+     "who": "migs",
+     "text": "Baka data issue.",
+     "face": "grin",
+     "to": "rico"
+    },
+    {
+     "who": "dan",
+     "text": "Sinong nag-hardcode ng client number?",
+     "face": "suspicious",
+     "to": "migs",
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.1
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "May comment naman 'yon.",
+     "face": "worried"
+    },
+    {
+     "who": "migs",
+     "text": "To do. Remove before go live.",
+     "face": "cringe",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Nakita ko 'yung date ng comment. Twenty nineteen.",
+     "face": "angry"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 0.9
+    },
+    {
+     "who": "dan",
+     "text": "Ako ang nag-review.",
+     "face": "sad",
+     "sfx": "thud"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.2,
+     "gesture": "sip"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "So, normal lang po ba ito?",
+     "face": "worried"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.2
+    }
+   ]
+  }
+ ]
+}

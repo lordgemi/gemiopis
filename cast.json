@@ -1,0 +1,52 @@
+{
+  "show": "Opis Nanaman",
+  "live": false,
+  "voice_engine": "gemini",
+  "characters": {
+    "migs": {
+      "name": "MIGS",
+      "role": "ABAPer",
+      "color": "#1FA39A",
+      "gemini": "Umbriel",
+      "style": "tired, deadpan young Filipino man, natural Taglish, dry humor",
+      "kokoro": 16,
+      "speed": 1.0
+    },
+    "bea": {
+      "name": "BEA",
+      "role": "FI Functional",
+      "color": "#F0544F",
+      "gemini": "Aoede",
+      "style": "confident, sweet but sneaky Filipina professional, natural Taglish",
+      "kokoro": 2,
+      "speed": 1.08
+    },
+    "dan": {
+      "name": "KUYA DAN",
+      "role": "ABAP Lead",
+      "color": "#8E3B46",
+      "gemini": "Algenib",
+      "style": "calm, slow, world-weary older Filipino man, natural Taglish",
+      "kokoro": 17,
+      "speed": 0.98
+    },
+    "rico": {
+      "name": "SIR RICO",
+      "role": "Project Manager",
+      "color": "#2F5DA8",
+      "gemini": "Puck",
+      "style": "over-energetic, salesy Filipino project manager, natural Taglish",
+      "kokoro": 14,
+      "speed": 1.12
+    },
+    "jopay": {
+      "name": "JOPAY",
+      "role": "New Hire",
+      "color": "#F2B632",
+      "gemini": "Leda",
+      "style": "young, innocent, slightly nervous Filipina new hire, natural Taglish",
+      "kokoro": 9,
+      "speed": 1.08
+    }
+  }
+}

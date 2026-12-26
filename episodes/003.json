@@ -1,0 +1,159 @@
+{
+ "id": "003",
+ "title": "Quick call lang",
+ "caption": "\"Five minutes lang, promise.\" 📞 Ilang oras ang pinakamahaba mong quick call? #SAP #projectmanager #corporatehumor #officelife #taglish",
+ "scenes": [
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "stand": {
+    "rico": "migs"
+   },
+   "card": "FRIDAY, 5:59 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Guys, quick call lang. Five minutes, promise!",
+     "face": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 1.1
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.2
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "light": "night",
+   "cast": [
+    "rico",
+    "bea",
+    "migs"
+   ],
+   "card": "3 HOURS LATER",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "So, to summarize, wala tayong decision.",
+     "face": "proud",
+     "shot": "wide",
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 0.8
+    },
+    {
+     "who": "bea",
+     "text": "Sir, puwede naman itong email.",
+     "face": "angry"
+    },
+    {
+     "who": "rico",
+     "face": "suspicious",
+     "beat": 0.8
+    },
+    {
+     "who": "rico",
+     "text": "Good idea! Mag-set tayo ng call para sa email.",
+     "face": "excited"
+    },
+    {
+     "who": "bea",
+     "face": "sigh",
+     "beat": 1.2
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Naka-mute ako the whole time.",
+     "face": "deadpan"
+    },
+    {
+     "who": "migs",
+     "text": "Walang nakapansin.",
+     "face": "sad"
+    },
+    {
+     "who": "migs",
+     "face": "proud",
+     "beat": 0.9
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Sinabihan ko ang client na hindi puwede bukas.",
+     "face": "worried"
+    },
+    {
+     "who": "rico",
+     "text": "First time kong mag-no.",
+     "face": "sad"
+    },
+    {
+     "who": "rico",
+     "face": "proud",
+     "beat": 1.0
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "light": "night",
+   "cast": [
+    "jopay",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Ate Bea, bakit dalawa ang kape mo?",
+     "face": "happy",
+     "sfx": "ding"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 1.0
+    },
+    {
+     "who": "bea",
+     "text": "Nauuhaw lang ako, okay?",
+     "face": "shy"
+    },
+    {
+     "who": "jopay",
+     "face": "smug",
+     "beat": 1.1
+    }
+   ]
+  }
+ ]
+}

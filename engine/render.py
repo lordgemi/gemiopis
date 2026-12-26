@@ -1,0 +1,371 @@
+"""Turns one episode JSON into a finished vertical video: acting, camera, voices, captions and sound."""
+import os, sys, re, json, math, subprocess
+import numpy as np, soundfile as sf, cairocffi as cairo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cv2
+import draw as D, voice, act, views as V, world as G
+ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
+def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
+def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
+def sfx(kind):
+    n = int(SR*.9); t = np.arange(n)/SR
+    if kind == "thud": return (np.sin(2*np.pi*(48*t+18*(1-np.exp(-t*14))))*np.exp(-t*5)*.75).astype(np.float32)
+    if kind == "ding": return ((np.sin(2*np.pi*1175*t)+.6*np.sin(2*np.pi*1760*np.maximum(t-.09, 0)))*np.exp(-t*7)*.17).astype(np.float32)
+    if kind == "whoosh":
+        x = np.random.RandomState(1).randn(n); x = np.convolve(x, np.ones(12)/12, "same"); return (x*np.sin(np.pi*np.clip(t/.28, 0, 1))*.22).astype(np.float32)
+def sting():
+    """short original theme for the end card"""
+    out = np.zeros(int(SR*2.0), np.float32)
+    for i, (f, at) in enumerate(((392, 0), (494, .14), (587, .28), (494, .42), (659, .56), (784, .84))):
+        n = int(SR*.7); t = np.arange(n)/SR; s = int(at*SR); out[s:s+n] += (np.sin(2*np.pi*f*t)+.35*np.sin(2*np.pi*f*4*t)*np.exp(-t*20))*np.exp(-t*7)*.2
+    return out
+
+def keys(d):
+    """soft keyboards in the background"""
+    r = np.random.RandomState(5); out = np.zeros(int(d*SR)+2000, np.float32)
+    for at in np.cumsum(r.exponential(.11, int(d*8))):
+        if at < d: n = 500; i = int(at*SR); out[i:i+n] += (r.randn(n)*np.exp(-np.arange(n)/70)*r.uniform(.006, .02)).astype(np.float32)
+    return out
+
+def is_beat(l): return not l.get("text")
+def face_of(l): return l.get("face") or l.get("mood") or "neutral"
+
+def plan(ep, cast, clips):
+    """timeline: every scene, spoken line and silent beat gets a start and an end"""
+    t = 0; scenes = []; i = 0
+    for si, sc in enumerate(ep["scenes"]):
+        s0 = t; t += .95 if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
+        for l in sc["lines"]:
+            if is_beat(l):
+                d = float(l.get("beat", 1.1)); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.zeros(2), zc=np.zeros(2), audio=None)); t += d; continue
+            a = clips[i]; i += 1; d = len(a)/SR; f = int(d*FPS)+2; cut = lambda j: a[int(j*SR/FPS):int((j+1)*SR/FPS)+2]
+            env = np.array([np.sqrt((cut(j)**2).mean()) if len(cut(j)) > 2 else 0 for j in range(f)]); env = env/(np.percentile(env, 92)+1e-6)
+            zc = np.array([np.mean(np.abs(np.diff(np.sign(cut(j))))) if len(cut(j)) > 2 else 0 for j in range(f)])
+            gap = l.get("pause", .16); lines.append(dict(l, gap=gap, t0=t, t1=t+d, env=np.clip(env, 0, 1.1), zc=zc, audio=a)); t += d+gap
+        t += .1; scenes.append(dict(sc, t0=s0, t1=t, lines=lines))
+    return scenes, t
+def caption_chunks(l):
+    ch = []
+    for sent in re.findall(r"[^.!?]+[.!?]*", l["text"]):
+        w = sent.split(); n = max(1, math.ceil(len(" ".join(w))/19)); goal = len(" ".join(w))/n; cur = []
+        for i, x in enumerate(w):
+            cur.append(x)
+            if len(" ".join(cur)) >= goal-2 and len(" ".join(w[i+1:])) > 5: ch.append(" ".join(cur)); cur = []
+        if cur: ch.append(" ".join(cur))
+    tot = sum(len(x)+3 for x in ch); t = l["t0"]; out = []
+    for x in ch:
+        d = (l["t1"]-l["t0"])*(len(x)+3)/tot; out.append((t, t+d, x)); t += d
+    out[-1] = (out[-1][0], l["t1"]+min(l["gap"], .5), out[-1][2]); return out
+
+
+def sc_x(sc): return INT[sc['cast'][0]][0]
+GEST = {"sigh": "facepalm"}; HERO = {"proud", "excited", "angry", "smug"}; LOW = {"panic", "sad", "sigh", "cringe", "worried", "shocked"}
+INT = {"migs": (-.9, .42), "bea": (1.2, -.45), "dan": (.3, .38), "rico": (2.5, -.40), "jopay": (-1.9, .46)}   # where each interview happens, and from which side it is filmed
+ang = lambda a, b: math.atan2(b[0]-a[0], -(b[2]-a[2]))
+wrap = lambda a: (a+math.pi) % (2*math.pi)-math.pi
+clip = lambda x, m: max(-m, min(m, x))
+
+class Renderer:
+    def __init__(s, ep, cast, scenes, total):
+        s.ep, s.cast, s.sc, s.total = ep, cast, scenes, total; s.cache = {}
+        for k, sc in enumerate(scenes): s.direct(sc, k)
+    # ---- where people are (metres) and which way they sit
+    def pos(s, sc, who, t=None):
+        """(x, y, z) of the head, resting direction, standing?"""
+        if sc["set"] == "interview": return (INT[who][0], G.HEADY, -3.7), INT[who][1]*.45, False
+        if sc["set"] == "meeting": i = sc["cast"].index(who); return [((6.55, G.HEADY, 3.35), 0, False), ((5.50, G.HEADY, 1.75), math.pi/2, False), ((7.60, G.HEADY, 1.35), -math.pi/2, False)][i]
+        if sc["set"] == "pantry": i = sc["cast"].index(who); return ([(-20.55, 1.60, -.02), (-19.45, 1.63, .02), (-20.0, 1.6, .85)][i], 0, True)
+        at = (sc.get("stand") or {}).get(who)
+        if at in G.SEAT and at != who:
+            sd = -1 if at == "migs" else 1; x, z = G.SEAT[at][0]+sd*.86, G.SEAT[at][1]+.22
+            if t is not None and sc["lines"][0]["who"] == who: z += (1-smooth((t-sc["t0"])/1.1))*2.6
+            return (x, G.STANDY, z), -sd*1.0, True
+        x, z = G.SEAT[who]; return (x, G.STANDY if who == "rico" else G.HEADY, z), 0, who == "rico"
+    def room(s, sc): return {"office": (-5, 4.35, -6, 6.3), "interview": (-5, 4.35, -6, 6), "meeting": (4.75, 8.4, -1.1, 4.2), "pantry": (-22.2, -17.8, -2.45, 1.4)}[sc["set"]]
+    # ---- the director: picks where the camera stands for every line
+    def direct(s, sc, k):
+        L = sc["lines"]; out = []; x0, x1, z0, z1 = s.room(sc); P = {w: s.pos(sc, w)[0] for w in sc["cast"]}; prev = None
+        others = [] if sc["set"] != "office" else [(x, G.HEADY, z) for w, (x, z) in G.SEAT.items() if w not in sc["cast"]]+[(x, G.HEADY, z) for x, z in G.EXTRA]
+        if sc.get("light") == "night": others = []
+        def ok(p, tgt, keep=()):
+            if not (x0 < p[0] < x1 and z0 < p[2] < z1): return False
+            for q in others+[P[w] for w in P if w not in keep]:
+                if math.dist((p[0], p[2]), (q[0], q[2])) < .48: return False
+                d = (tgt[0]-p[0], tgt[2]-p[2]); n = math.hypot(*d); u = ((q[0]-p[0])*d[0]+(q[2]-p[2])*d[1])/n
+                if .1 < u < n-.35 and abs((q[0]-p[0])*d[1]-(q[2]-p[2])*d[0])/n < .34: return False
+            return True
+        def heading(l):
+            w = l["who"]; p, base, st = s.pos(sc, w); to = l.get("to") or next((x for x in sc["cast"] if x != w), None); f = face_of(l)
+            if to and f not in ("camera", "sad", "sigh") and sc["set"] != "interview": return base+clip(wrap(ang(p, P[to])-base), 1.15)*.8
+            return base
+        def around(w, h, offs, dist, hgt, dy, fov=38, roll=0.):
+            p = P[w]
+            for o in offs+[.2, -.2, .5, -.5, .8, -.8, 1.1, -1.1, 0, 1.4, -1.4]:
+                for dd in (dist, dist*.86):
+                    a = h+o; q = (p[0]+math.sin(a)*dd, p[1]+hgt, p[2]-math.cos(a)*dd)
+                    if ok(q, p, (w,)): return G.Cam(q, (p[0], p[1]-dy, p[2]), fov, roll*(1 if o > 0 else -1), dd)
+            return G.Cam((p[0]+.3, p[1]+hgt, p[2]-dist), (p[0], p[1]-dy, p[2]), fov, roll, dist)
+        def over(sp, li):
+            a, b = P[li], P[sp]; d = (a[0]-b[0], a[2]-b[2]); n = math.hypot(*d); u = (d[0]/n, d[1]/n)
+            for sd in ((1, -1) if u[0] < 0 else (-1, 1)):
+                for back, side in ((.72, .40), (.85, .5), (.6, .55)):
+                    q = (a[0]+u[0]*back-u[1]*side*sd, max(a[1], b[1])+.10, a[2]+u[1]*back+u[0]*side*sd)
+                    if q[2] > a[2]+.9 and sc["set"] == "office": continue
+                    if ok(q, b, (sp, li)): c = G.Cam(q, (b[0]*.80+a[0]*.20, b[1]-.14, b[2]*.80+a[2]*.20), max(25, min(44, 2*math.degrees(math.atan(960/(410*math.dist(q, b)/.3))))), 0, math.dist(q, b)); return c
+            return None
+        def deep(fr, bk):
+            """fr close to the lens, bk behind them, both readable"""
+            a, b = P[fr], P[bk]; d = (a[0]-b[0], a[2]-b[2]); n = math.hypot(*d); u = (d[0]/n, d[1]/n)
+            for sd in (1, -1):
+                for th in (.20, .32, .45, .1):
+                    v = (u[0]*math.cos(th)-u[1]*math.sin(th)*sd, u[1]*math.cos(th)+u[0]*math.sin(th)*sd)
+                    for r in (1.75, 1.5):
+                        q = (a[0]+v[0]*r, a[1]+.06, a[2]+v[1]*r)
+                        if ok(q, a, (fr, bk)): return G.Cam(q, (a[0]*.60+b[0]*.40, a[1]-.12, a[2]*.60+b[2]*.40), 44, 0, r)
+            return None
+        def wide(side=1):
+            if sc["set"] == "meeting": return G.Cam((6.25 if side > 0 else 6.85, 1.9, -2.9), (6.55, 1.32, 1.9), 52, 0, 9)
+            if sc["set"] == "pantry": return G.Cam((-18.6 if side > 0 else -21.4, 1.85, -3.6), (-20.0, 1.28, .1), 46, 0, 9)
+            cx = sum(p[0] for p in P.values())/len(P); cz = sum(p[2] for p in P.values())/len(P); span = max(p[0] for p in P.values())-min(p[0] for p in P.values()); cx = (max(p[0] for p in P.values())+min(p[0] for p in P.values()))/2; D_ = max(4.2, (span/2+.42)/.275); return G.Cam((clip(cx+side*D_*.42, 4.2), 1.95, min(p[2] for p in P.values())-D_*.91), (cx, 1.36, cz), 50, 0, 9)
+        def push(c, amt, dx=0.): return G.Cam((c.p[0]+(c.at[0]-c.p[0])*amt+c.rt[0]*dx, c.p[1]+(c.at[1]-c.p[1])*amt, c.p[2]+(c.at[2]-c.p[2])*amt+c.rt[2]*dx), c.at, c.fov, c.roll, c.focus*(1-amt) if c.focus < 8 else 9)
+        side = 1 if k % 2 == 0 else -1
+        if sc["set"] == "office" and L[0]["t0"]-sc["t0"] > .6: c = wide(side); out.append(dict(t=sc["t0"], a=c, b=push(c, .10, -.35*side), d=1.2, kind="wide", keep=set(sc["cast"])))
+        for i, l in enumerate(L):
+            w, f = l["who"], face_of(l); h = heading(l); to = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != w), None); kind = l.get("shot"); beat = is_beat(l); c = None; keep = {w}
+            hgt, dy, roll = (-.26, .10, .035) if f in HERO else (.34, .13, 0) if f in LOW else (.05, .13, 0)
+            if sc["set"] == "interview":
+                a = INT[w][1]; big = (i % 2 == 1) or beat; p = P[w]; dd = 1.42 if big else 1.85; a2 = a*(1.0 if i % 2 == 0 else 1.35); q = (p[0]+math.sin(a2)*dd, p[1]+(.02 if not beat else -.05), p[2]-math.cos(a2)*dd); r = (math.cos(a2), math.sin(a2)); off = (-.10 if a > 0 else .10)*(.45 if big else 1)
+                c = G.Cam(q, (p[0]+r[0]*off, p[1]-(.16 if not big else .12), p[2]+r[1]*off), 38, 0, dd)
+                if i and not beat and not prev["beat"] and prev["kind"] == "int0": pass
+                kind = "int"
+            else:
+                if not kind: kind = "deep" if l.get("call") else "close" if beat or not to else "over" if (prev is None or prev["who"] != w) and i % 3 != 1 else "close"
+                if kind == "two": kind = "over" if i % 2 else "deep"
+                if to and kind == "over": c = over(w, to); keep = {w, to}
+                if to and (kind == "deep" or (kind == "over" and c is None)): c = deep(to, w) or deep(w, to); keep = {w, to}; kind = "deep"
+                if kind == "wide": c = wide(-side); c = push(c, .06); keep = set(sc["cast"])
+                if c is None:
+                    kind = "close"; sg = 1 if (i+k) % 2 else -1
+                    if prev and prev.get("sg") == sg and prev["who"] == w: sg = -sg
+                    offs = {"camera": [.42*sg, .30*sg, -.42*sg], "sideeye": [.62*sg, -.62*sg], "suspicious": [.55*sg, -.55*sg]}.get(f, [.58*sg, .40*sg, -.55*sg]); c = around(w, h, offs, 1.42 if beat else 1.6, hgt, dy, 38, roll); prevsg = sg
+            slow = push(c, .13 if beat else .06, .05*side) if kind != "wide" else push(c, .10, .3*side)
+            whip = bool(prev and prev["call"]); crash = bool(prev and prev["thud"] and beat)
+            t = l["t0"]-.06 if i or out else sc["t0"]
+            out.append(dict(t=t, a=c, b=slow, d=max(.9, l["t1"]-t), whip=whip, crash=crash, kind=kind, keep=keep)); prev = dict(who=w, call=l.get("call"), thud=l.get("sfx") == "thud", beat=beat, kind=kind, sg=locals().get("prevsg"))
+        # anybody standing between the lens and the actor steps out of the picture
+        for q in out:
+            c = q["a"]; q["hide"] = set()
+            for i, (x, z) in enumerate(G.EXTRA): s.block(c, (x, G.HEADY, z), q["kind"]) and q["hide"].add(i)
+            for w, (x, z) in G.SEAT.items():
+                if w not in sc["cast"] and s.block(c, (x, G.HEADY, z), q["kind"]): q["hide"].add(w)
+        sc["shots"] = out
+    def block(s, c, p, kind):
+        v = c.v(p)
+        if v[2] < (.5 if kind != "wide" else 1.0): return True
+        if kind == "wide" or v[2] > c.focus-.3: return False
+        x, y = c.scr(v); return abs(x-540) < 330*c.f/v[2]/1000+60
+    def camera(s, sc, t):
+        S = sc["shots"]; i = max(j for j, q in enumerate(S) if t >= q["t"] or j == 0); q = S[i]; u = t-q["t"]; c = G.lerp_cam(q["a"], q["b"], smooth(u/q["d"]) if q["d"] > 1.6 else min(1, u/q["d"])); blur = 0
+        if q.get("whip") and i and u < .22: p = S[i-1]["b"]; e = smooth(u/.22); c = G.lerp_cam(p, c, e); blur = math.sin(math.pi*u/.22)*(1 if q["a"].at[0] > p.at[0] else -1)
+        fov = c.fov+(14*(1-ease(u/.22)) if q.get("crash") and u < .22 else 0); j = lambda a, b, k: (math.sin(t*a+k)*.6+math.sin(t*b+k*2)*.4)*.0045*math.dist(c.p, c.at)   # documentary hand-held feel
+        return G.Cam(c.p, (c.at[0]+j(1.3, 2.9, 0), c.at[1]+j(1.7, 3.3, 2), c.at[2]), fov, c.roll+math.sin(t*.8)*.004, c.focus), blur, q
+    # ---- the actors
+    def state(s, sc, who, t):
+        """(expression, where the attention goes) now and before, so faces and heads move instead of snapping"""
+        inter = sc["set"] == "interview"; rest = "int" if inter else "lap"; ev = [(sc["t0"]-1, face_of(sc["lines"][0]) if inter else "deadpan" if who in ("migs", "dan") else "neutral", rest)]
+        for l in sc["lines"]:
+            other = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != l["who"]), None); f = face_of(l)
+            if l["who"] == who: ev.append((l["t0"]-.08, f, "cam" if f == "camera" or l.get("look") == "cam" else rest if inter or not other else other))
+            else:
+                r = (l.get("react") or {}).get(who); pf = ev[-1][1]
+                if is_beat(l): ev.append((l["t0"], r or pf, ev[-1][2]))
+                else: ev.append((l["t0"]+.18, "neutral" if pf in ("camera", "sideeye", "eyeroll", "shocked", "panic", "sigh") and not r else pf, l["who"])); r and ev.append((l["t0"]+(l["t1"]-l["t0"])*.55, r, l["who"]))
+        i = max(j for j, e in enumerate(ev) if t >= e[0]); return ev[i], ev[max(0, i-1)], t-ev[i][0]
+    def actor(s, S, c, sc, who, t):
+        cam = S.cam; (t0, face, tg), (_, pface, ptg), u = s.state(sc, who, t); p, base, stand = s.pos(sc, who, t); tocam = ang(p, cam.p); e = smooth(u/.26); inter = sc["set"] == "interview"
+        F = act.lerp(act.FACE[pface], act.FACE[face], smooth(u/.2))
+        def aim(k):
+            """(head direction, body direction, up/down)"""
+            if k == "cam": h = base+clip(wrap(tocam-base), 1.5); return h, base+clip(wrap(h-base), .8)*.35, 0
+            if k == "int": return tocam-(.34 if INT[who][1] > 0 else -.34), base, 0
+            if k == "lap" or k not in sc["cast"]: return base, base, .32
+            q = s.pos(sc, k, t)[0]; d = wrap(ang(p, q)-base); d = d if abs(d) < 2.9 else abs(d); b = clip(d, 1.5)*.5; return base+b+clip(d-b, 1.15), base+b, clip((p[1]-q[1])*1.1, .5)
+        A, B = aim(ptg), aim(tg)
+        if face == "sideeye": B = (A[0], A[1], 0)
+        if face == "camera": e = smooth((u-.12)/.42); F = act.lerp(act.FACE[pface], act.FACE["camera"], e)
+        h = A[0]+wrap(B[0]-A[0])*e; b = A[1]+wrap(B[1]-A[1])*e; pit = A[2]+(B[2]-A[2])*e; relh, relb = wrap(h-tocam), wrap(b-tocam); lead = clip(wrap(B[0]-h)/.5, 1); look = [lead, pit*.9]
+        if face == "sideeye":
+            q = s.pos(sc, tg, t)[0] if tg in sc["cast"] else cam.p; sgn = 1 if wrap(ang(p, q)-h) >= 0 else -1
+            if inter: sgn = -1 if INT[who][1] > 0 else 1
+            F["lx"] = sgn*smooth((u-.08)/.25)*(-1 if u > .75 and inter else 1)
+        if face == "eyeroll": F["lx"] = math.cos(min(1, u/.7)*math.pi)*-.8; F["ly"] = -math.sin(min(1, .2+u/.8)*math.pi)
+        if face == "grin": F["mw"] += math.sin(t*31)*.03
+        if face == "panic": look[0] += math.sin(t*9)*.7
+        pop = math.sin(min(1, u/.35)*math.pi)*(1 if face in ("shocked", "panic") else .4) if t0 > sc["t0"] and face != pface else 0; m, wide, tk, ges, g = 0, .5, 0, None, 0
+        for l in sc["lines"]:
+            if l["who"] != who or not l["t0"]-.35 <= t < l["t1"]+.35: continue
+            env = min(1, (t-l["t0"]+.35)/.3, (l["t1"]+.35-t)/.3)
+            if l["t0"] <= t < l["t1"] and not is_beat(l): j = int((t-l["t0"])*FPS); m = float(l["env"][min(j, len(l["env"])-1)]); m = 0 if m < .12 else m*(1.2 if l.get("call") or face_of(l) in ("angry", "excited", "shocked") else 1); wide = min(1, float(l["zc"][min(j, len(l["zc"])-1)])*3); tk = max(0, min(1, (t-l["t0"])/.15, (l["t1"]-t)/.15))
+            gn = l.get("gesture") or ("call" if l.get("call") else GEST.get(face_of(l)))
+            if gn: ges, g = gn, max(g, env)
+        sd = sum(map(ord, who)); ph = (t+sd*.37) % 3.1; blink = 1 if ph < .1 and face not in ("camera", "shocked") or face == "camera" and 1.0 < u < 1.12 else 0
+        if stand and u < 9 and (sc.get("stand") or {}).get(who) and t-sc["t0"] < 1.1 and sc["lines"][0]["who"] == who: p = (p[0], p[1]+abs(math.sin((t-sc["t0"])*8))*.035, p[2])
+        s.put(S, c, who, p, t, F, relh, relb, m, wide, tk, look, pit-cam.pitch*.9, blink, pop, ges, g, stand, sd)
+    def put(s, S, c, k, p, t, F, relh, relb, m=0, wide=.5, tk=0, look=(0, 0), pit=0, blink=0, pop=0, ges=None, g=0, stand=False, sd=0, extra=None):
+        """draw one person into the 3D scene with light and shade on them"""
+        cam = S.cam; v = cam.v(p)
+        if v[2] < .3: return
+        x, y = cam.scr(v); q = cam.f/v[2]/1000; R = 460*q
+        if x < -R or x > W+R or y < -900*q or y > H+420*q: return
+        c.save(); c.rectangle(max(-20, x-R), max(-20, y-420*q), min(W+40, 2*R), min(H+40, (2200 if stand else 1320)*q)); c.clip(); c.push_group()
+        if extra is not None:
+            c.translate(x, y); c.rotate(cam.roll); c.scale(q, q)
+            if abs(relh) < 1.0: act.extra(c, 0, -20, 1, extra, t, clip(relh/.9, 1))
+            else: c.scale(1 if relh > 0 else -1, 1); V.extra_view(c, extra, t, relh, 0); c.scale(1 if relh > 0 else -1, 1)
+        else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q)
+        c.set_operator(cairo.OPERATOR_ATOP); lx = -(G.LIGHT[0]*cam.rt[0]+G.LIGHT[2]*cam.rt[2]); sg = 1 if lx >= 0 else -1; gr = cairo.LinearGradient(-300*sg, -120, 300*sg, 160); shade = (.10, .06, .28)
+        for o, a in ((0, 0), (.555, 0), (.575, .11), (.80, .15), (1, .24)): gr.add_color_stop_rgba(o, *shade, a)
+        c.set_source(gr); c.paint(); gr = cairo.LinearGradient(0, 130, 0, 300)
+        gr.add_color_stop_rgba(0, *shade, 0); gr.add_color_stop_rgba(.25, *shade, .15); gr.add_color_stop_rgba(1, *shade, 0); c.set_source(gr); c.paint(); gr = cairo.LinearGradient(-300*sg, -60, -40*sg, 0); gr.add_color_stop_rgba(0, 1, .97, .85, .26); gr.add_color_stop_rgba(.45, 1, .97, .85, .07); gr.add_color_stop_rgba(1, 1, 1, 1, 0); c.set_source(gr); c.paint()
+        if S.light == "dusk": c.set_source_rgba(1, .55, .25, .07); c.paint()
+        if S.light == "night":
+            c.set_source_rgba(.06, .09, .30, .12 if S.lit else .40); c.paint(); gr = cairo.RadialGradient(0, 330, 20, 0, 200, 430); gr.add_color_stop_rgba(0, .65, .88, 1, .06 if S.lit else .40); gr.add_color_stop_rgba(1, .65, .88, 1, 0); c.set_source(gr); c.paint()
+        hz = min(.42, max(0, (v[2]-2.6)*.045))
+        if hz: c.set_source_rgba(*S.haze, hz); c.paint()
+        c.pop_group_to_source(); c.set_operator(cairo.OPERATOR_OVER); c.paint(); c.restore()
+    # ---- one picture
+    def stage(s, c, sc, t, cam, shot):
+        light = sc.get("light", "day"); real = light; kind = sc["set"]
+        if kind == "interview" and light == "night": light = "dusk"
+        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
+        def bystander(w, p, stand, face_to=None):
+            sd = sum(map(ord, w)); h = math.sin(t*.4+sd)*.22; pt = .3
+            if face_to: h = clip(wrap(ang(p, face_to[0])), 1.9)*face_to[1]+h*(1-face_to[1]); pt = .3*(1-face_to[1])
+            tc = ang(p, cam.p); tag((p[0], .8, p[2]), lambda q, a=(w, p, wrap(h-tc), wrap(-tc), pt, sd, stand): s.put(S, q, a[0], a[1], t, act.FACE["neutral"], a[2], a[3], look=(0, .6), pit=a[4]-cam.pitch*.9, blink=1 if (t+a[5]*.3) % 3.4 < .1 else 0, stand=a[6], sd=a[5]), .05)
+        if kind in ("office", "interview"):
+            call = next((l for l in sc["lines"] if l.get("call") and l["t0"]+.2 <= t < l["t1"]+1.8), None); att = (s.pos(sc, call["who"])[0], smooth((t-call["t0"]-.2)/.3)) if call else None
+            for i, (x, z) in enumerate(G.EXTRA):
+                full = light != "night" or i == 6
+                if math.dist((x, z-.56), (cam.p[0], cam.p[2])) > .75:
+                    tag((x, .7, z-.56), lambda q, x=x, z=z, i=i: G.desk(S, q, x, z, None, i))
+                    if math.dist((x, z-.56), (cam.p[0], cam.p[2])) > 1.1: tag((x, .8, z-.56), lambda q, x=x, z=z, i=i: G.deskstuff(S, q, x, z, None, i), .03)
+                if i in hide or (kind == "interview" and z < .5 and abs(x-sc_x(sc)) < 0): continue
+                tag((x, .6, z+.05), lambda q, x=x, z=z: G.chair(S, q, x, z)); tag((x, .8, z+.30), lambda q, x=x, z=z: G.chairback(S, q, x, z))
+                if full:
+                    p = (x, G.HEADY, z); tc = ang(p, cam.p); h = math.sin(t*.35+i*1.7)*.3
+                    if att: h = h*(1-att[1])+clip(wrap(ang(p, att[0])), 2.0)*att[1]
+                    tag((x, .8, z), lambda q, p=p, i=i, r=wrap(h-tc): s.put(S, q, None, p, t, None, r, r, extra=i), .05)
+            for w, (x, z) in G.SEAT.items():
+                st = w == "rico"; tag((x, .7, z-.56), lambda q, x=x, z=z, w=w, st=st: G.desk(S, q, x, z, w, 0, st)); tag((x, .8, z-.56), lambda q, x=x, z=z, w=w, st=st: G.deskstuff(S, q, x, z, w, 0, st), .03)
+                if not st: tag((x, .6, z+.05), lambda q, x=x, z=z: G.chair(S, q, x, z)); (w in hide) or tag((x, .8, z+.30), lambda q, x=x, z=z: G.chairback(S, q, x, z))
+                if w not in sc["cast"] and w not in hide and light != "night": bystander(w, (x, G.STANDY if st else G.HEADY, z), st, att)
+            G.signs(S)
+            tag((-4.5, .5, 5.9), lambda q: G.sprite(S, q, (-4.5, 0, 5.9), lambda k: G.plant(k, 3.2))); tag((4.1, .5, -2.4), lambda q: G.sprite(S, q, (4.1, 0, -2.4), lambda k: G.plant(k, 3.2)))
+            shell = lambda q: G.office_shell(S, q)
+            if kind == "interview":
+                def pane(q):
+                    S.poly(q, [(-5.2, 0, -2.75), (4.5, 0, -2.75), (4.5, 2.9, -2.75), (-5.2, 2.9, -2.75)], "#EAF3F7", (0, 0, -1), 0, cull=False, alpha=.20, tone=False)
+                    for x in (-4.2, -2.6, -1.0, .6, 2.2, 3.8): S.box(q, x+.12, 0, -2.75, .05, 2.9, .05, "#5B6478", 1.6)
+                    for y in (.9, 2.3): S.box(q, -.3, y, -2.75, 9.6, .05, .05, "#5B6478", 1.4)
+                    for i in range(7): S.box(q, -.3, 2.33+i*.075, -2.80, 9.4, .05, .02, "#EADFCB", 1.0)
+                tag((sc_x(sc), .8, -2.75), pane); x = sc_x(sc); a = INT[sc["cast"][0]][1]; tag((x-math.copysign(.95, a), .5, -3.05), lambda q: G.sprite(S, q, (x-math.copysign(.95, a), .0, -3.05), lambda k: G.plant(k, 2.6)))
+                yb = s.pos(sc, sc["cast"][0])[1]; tag((x, .8, -3.43), lambda q: G.chairback(S, q, x, -3.7, 0, "#8A4B3A")); tag((x, .6, -3.65), lambda q: G.chair(S, q, x, -3.7, "#8A4B3A"))
+        elif kind == "meeting":
+            shell = lambda q: G.warroom(S, q)
+            tag((4.55, .8, 1.5), lambda q: (S.poly(q, [(4.55, 0, -1.3), (4.55, 0, 4.4), (4.55, 2.9, 4.4), (4.55, 2.9, -1.3)], "#BFD3E8" if light != "night" else "#1D2756", (1, 0, 0), 2), [S.poly(q, [(4.56, 0, z-.03), (4.56, 0, z+.03), (4.56, 2.9, z+.03), (4.56, 2.9, z-.03)], "#5B6478", (1, 0, 0), 1.4) for z in (-1.2, .1, 1.5, 2.9, 4.3)], [S.poly(q, [(4.56, .95+i*.17, -1.2), (4.56, .95+i*.17, 4.3), (4.56, 1.03+i*.17, 4.3), (4.56, 1.03+i*.17, -1.2)], "#E3E9F4", (1, 0, 0), .8) for i in range(9)]), -9)
+            def table(q):
+                S.shadow(q, 6.55, 1.4, .95, 1.75); S.box(q, 6.55, 0, 1.4, .5, .66, 1.9, "#6B432C"); S.box(q, 6.55, .66, 1.4, 1.35, .07, 3.0, "#A06A45")
+                S.box(q, 6.55, .73, 1.6, .30, .05, .22, "#33303D"); [S.poly(q, [(x-.13, .735, z-.18), (x+.13, .735, z-.18), (x+.13, .735, z+.18), (x-.13, .735, z+.18)], "#ffffff", (0, 1, 0), 1.5) for x, z in ((6.15, 1.8), (6.95, 1.3), (6.5, 2.55))]
+            tag((6.55, .8, 1.4), table, -.2); [tag((x, .8, z), lambda q, x=x, z=z, cc=cc: G.sprite(S, q, (x, .73, z), lambda k: G.cup(k, cc)), .1) for x, z, cc in ((6.2, 2.25, "#F0544F"), (7.0, 1.75, "#1FA39A"), (6.85, .2, "#ffffff"))]
+            for x, z, a in ((6.55, 3.35, 0), (5.5, 1.75, math.pi/2), (7.6, 1.35, -math.pi/2), (5.5, .55, math.pi/2), (7.6, 2.6, -math.pi/2)): tag((x-math.sin(a)*.27, .8, z+math.cos(a)*.27), lambda q, x=x, z=z, a=a: G.chairback(S, q, x, z, a))
+        else:
+            shell = lambda q: G.pantry(S, q); tag((-20, .8, -.75), lambda q: G.island(S, q)); [tag((x, .95, -.7), lambda q, x=x, cc=cc: G.sprite(S, q, (x, .95, -.72), lambda k: (G.cup(k, "#ffffff"), k.rectangle(-22, -62, 44, 14), D.fill(k, cc, 0))), .05) for x, cc in ((-19.62, "#F0544F"), (-19.42, "#1FA39A"))]
+        for w in sc["cast"]:
+            p = s.pos(sc, w, t)[0]; tag((p[0], .8, p[2]), lambda q, w=w: s.actor(S, q, sc, w, t), .06)
+        S.render(c, shell)
+        # air: window glow, vignette
+        if light != "night": gr = cairo.LinearGradient(W*.1, 0, W*.75, H*.8); a = .10 if light == "day" else .15; gr.add_color_stop_rgba(0, *((1, .98, .88) if light == "day" else (1, .68, .36)), a); gr.add_color_stop_rgba(1, 1, .8, .6, 0); c.set_source(gr); c.paint()
+        gr = cairo.RadialGradient(540, 820, 520, 540, 960, 1250); gr.add_color_stop_rgba(0, 0, 0, .1, 0); gr.add_color_stop_rgba(1, .04, .02, .16, .26 if light != "night" or S.lit else .5); c.set_source(gr); c.paint()
+    def frame(s, t):
+        im = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(im); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        if t >= s.total: s.end(c, t-s.total); return im
+        k = next(i for i, x in enumerate(s.sc) if t < x["t1"]); sc = s.sc[k]; cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
+        if abs(blur) > .1:   # whip-pan streaks
+            im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); n = int(abs(blur)*150) | 1; b = cv2.blur(a, (n, 1)); c.save(); c.set_source_surface(cairo.ImageSurface(cairo.FORMAT_RGB24, W, H, data=bytearray(b.tobytes()), stride=W*4)); c.paint(); c.restore()
+        line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); s.overlay(c, sc, line, t, t-sc["t0"], k)
+        if os.environ.get("MUTE_VOICES"): D.text(c, "VISUAL TEST: WALA PANG BOSES", 540, 1880, 30, "#ffffff", outline=8)
+        return im
+    def overlay(s, c, sc, line, t, lt, k):
+        if k == 0 and t < 2.6:  # hook title
+            e = ease(t/.2) if t < 2.3 else 1-ease((t-2.3)/.25); c.save(); c.translate(540, 235); c.scale(e+1e-3, e+1e-3); c.rotate(-.025)
+            q = s.ep["title"].upper(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(66); w = c.text_extents(q)[4]; f = min(1, 860/w)
+            D.rr(c, -w*f/2-44, -72, w*f+88, 124, 22); D.fill(c, "#FFD84D", 8); D.text(c, q, 0, 16, 66*f, "#22192B"); c.restore()
+        elif sc.get("card") and lt < 2.0:
+            s.pill(c, sc["card"], 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
+        if k == 0 and sc.get("card") and t < 2.6: s.pill(c, sc["card"], 345, "#22192B", "#ffffff", ease((t-.15)/.2)*(1-ease((t-2.3)/.25)), 40)
+        if sc.get("note") and lt > .5:  # laptop notification
+            e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
+            D.poly(c, (170, 406), (185, 423), (212, 387), close=False); D.stroke(c, 10, "#ffffff"); a, _, b = sc["note"].partition(": ")
+            D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); D.text(c, b, 256, 450, 54, "#22192B", anchor="l"); c.restore()
+        if sc["set"] == "interview":
+            p = s.cast[sc["cast"][0]]; e = ease((lt-.1)/.3); c.save(); c.translate((1-e)*-700, 0); D.rr(c, -30, 1330, 520, 128, 20); D.fill(c, p["color"], 7)
+            D.text(c, p["name"], 60, 1392, 56, "#ffffff", anchor="l", outline=8); D.text(c, p["role"], 60, 1438, 36, "#ffffff", anchor="l", outline=6); c.restore()
+        if line and line.get('text'):
+            for a, b, x in caption_chunks(line):
+                if a <= t < b:
+                    e = .86+.14*ease((t-a)/.1); col = s.cast[line["who"]]["color"]; big = 1.28 if line.get("call") else 1; e *= big; c.save(); c.translate(540, 1548); c.scale(e, e); size = 78 if len(x) < 20 else 64
+                    c.set_line_join(cairo.LINE_JOIN_ROUND); D.text(c, x, 0, 0, size, "#ffffff", outline=22); c.restore()
+                    D.rr(c, 470, 1580, 140, 12, 6); D.fill(c, col, 0)
+    def pill(s, c, q, y, bg, fg, e, size=52):
+        if e <= 0: return
+        c.save(); c.translate(540, y); c.scale(e, e); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); w = c.text_extents(q)[4]
+        D.rr(c, -w/2-36, -size, w+72, size*1.5, size*.6); D.fill(c, bg, 0); D.text(c, q, 0, 0, size, fg); c.restore()
+    def end(c_self, c, t):
+        c.set_source_rgb(*D.rgb("#FFD84D")); c.paint(); names = ["dan", "rico", "migs", "bea", "jopay"]
+        for i, (k, x, y, z) in enumerate((("rico", 330, 1010, .72), ("dan", 770, 1040, .72), ("migs", 545, 1080, .74), ("bea", 215, 1240, .72), ("jopay", 880, 1200, .72))):
+            e = ease((t-.06*i)/.25); act.character(c, k, x, y+(1-e)*900, z, t, act.FACE[{"rico": "excited", "bea": "smug", "jopay": "happy", "migs": "camera", "dan": "deadpan"}[k]], blink=1 if 1.2 < t < 1.3 and k == "migs" else 0, props=False)
+        D.rr(c, -20, 1440, W+40, 600, 1); D.fill(c, "#22192B", 0)
+        e = ease(t/.2); c.save(); c.translate(540, 380); c.scale(e+1e-3, e+1e-3); c.rotate(-.03); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        D.text(c, c_self.show[0].upper(), 0, 0, 120, "#ffffff", outline=30); D.text(c, c_self.show[1].upper(), 0, 140, 150, "#F0544F", outline=30); c.restore()
+        D.text(c, "Sino ka dito?", 540, 1545, 84, "#ffffff"); D.text(c, "Comment mo na.", 540, 1618, 52, "#FFD84D")
+
+
+def build(ep, cast_file, out, stills=None):
+    cast = cast_file["characters"]; items = [(l["text"], l["who"], l) for s in ep["scenes"] for l in s["lines"] if not is_beat(l)]
+    clips = voice.speak(items, cast_file); scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
+    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = 2.0
+    if stills:
+        for i, t in enumerate(stills): R.frame(min(t, total+END-.1)).write_to_png(out.replace(".mp4", f"_{i}.png"))
+        return total+END
+    n = int((total+END)*FPS); mixb = np.zeros(int((total+END+1)*SR), np.float32)
+    def add(x, at): p = int(at*SR); x = x[:len(mixb)-p]; mixb[p:p+len(x)] += x
+    rs = np.random.RandomState(2); hum = np.convolve(rs.randn(int(total*SR)), np.ones(60)/60, "same").astype(np.float32); add(hum*.035, 0)
+    for s in scenes:
+        for q in s['shots']:
+            if q.get('whip'): add(sfx('whoosh'), q['t'])
+        if s['set'] in ('office','interview'): add(keys(s['t1']-s['t0']), s['t0'])
+    for i, s in enumerate(scenes):
+        if i: add(sfx("whoosh"), s["t0"]-.05)
+        if s.get("note"): add(sfx("ding"), s["t0"]+.5)
+        for l in s["lines"]:
+            if is_beat(l):
+                if l.get("sfx"): add(sfx(l["sfx"]), l["t0"])
+                continue
+            if not os.environ.get("MUTE_VOICES"): add(l["audio"]/(np.sqrt((l["audio"]**2).mean())+1e-6)*(.15 if l.get("call") else .11), l["t0"])
+            if l.get("sfx"): add(sfx(l["sfx"]), l["t1"]-.05 if l["sfx"] == "thud" else l["t1"]+.1 if s["set"] == "interview" else max(0, l["t0"]-.35))
+    add(sting(), total); wav = out+".wav"; sf.write(wav, np.clip(mixb[:int(n/FPS*SR)], -.98, .98), SR)
+    procs = []; N = os.cpu_count() or 2; cuts = [round(n*i/N) for i in range(N+1)]; parts = []
+    for i in range(N):
+        part = f"{out}.{i}.mp4"; parts.append(part); pid = os.fork()
+        if pid == 0:
+            try:
+                p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", part], stdin=subprocess.PIPE)
+                for f in range(cuts[i], cuts[i+1]): p.stdin.write(bytes(R.frame(f/FPS).get_data()))
+                p.stdin.close(); os._exit(p.wait())
+            except BaseException as e: print(e, file=sys.stderr); os._exit(1)
+        procs.append(pid)
+    if any(os.waitpid(p, 0)[1] for p in procs): raise RuntimeError("render failed")
+    lst = out+".txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts)); tmp = out+".tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", tmp], check=True)
+    os.replace(tmp, out); [os.remove(p) for p in parts+[lst, wav]]; return n/FPS
+

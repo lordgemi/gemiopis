@@ -1,0 +1,4 @@
+cairocffi==1.7.1
+soundfile
+numpy
+opencv-python-headless
