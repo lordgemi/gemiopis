@@ -32,7 +32,7 @@ def splash(c,g,line,u,t,F,m,tk):
     bust(c,k,540+sh,900+(1-e)*1100,1.62*(1+.05*m),t,F,m,tk)
     R=g["text"].split("|"); e2=back((u-.12)/.25)
     if u>.12:
-        c.save(); c.translate(540,300+(3-len(R))*20); c.rotate(-.05); c.scale(e2,e2)
+        c.save(); c.translate(540,g.get("y",300+(3-len(R))*20)); c.rotate(-.05); c.scale(e2,e2)
         for i,s in enumerate(R): comic(c,s,0,i*150,170,"#FFD84D" if i==len(R)-1 and k!="rico" else "#ffffff")
         c.restore()
 def versus(c,g,u,t):
