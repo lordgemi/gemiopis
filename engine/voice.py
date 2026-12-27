@@ -159,7 +159,7 @@ def speak(items,cast_file):
     path=lambda t,w,l: os.path.join(cd,hashlib.sha1(json.dumps([eng,t,w,style(l),ch[w].get("gemini") if eng=="gemini" else [ch[w]["kokoro"],ch[w]["speed"]]]).encode()).hexdigest()[:16]+".wav")
     for x in items:   # approved recordings live in voices/ and are never made again
         f=os.path.join(ROOT,"voices",os.path.basename(path(*x)))
-        if eng=="gemini" and os.path.exists(f) and not os.path.exists(path(*x)): import shutil; shutil.copy(f,path(*x))
+        if eng=="gemini" and os.path.exists(f): import shutil; shutil.copy(f,path(*x))
     miss=[x for x in items if not os.path.exists(path(*x))]
     if miss and eng=="gemini":
         key=os.environ["GEMINI_API_KEY"]; spare=os.environ.get("GEMINI_TTS_FALLBACK"); lite=lambda x: path(*x)[:-4]+".lite.wav"
@@ -169,7 +169,7 @@ def speak(items,cast_file):
                 print("splitting",xs[0][1],"into smaller requests"); h=len(xs)//2; make(xs[:h],m,name); make(xs[h:],m,name); return
             for x,o in zip(xs,got): sf.write(name(x),trim(o),SR)
         for w in dict.fromkeys(x[1] for x in miss):
-            xs=[x for x in miss if x[1]==w]; step=int(os.environ.get("LINES_PER_REQUEST") or 8)
+            xs=[x for x in miss if x[1]==w]; step=int(os.environ.get("LINES_PER_REQUEST") or 1)
             try:
                 for i in range(0,len(xs),step): make(xs[i:i+step],model,lambda x: path(*x)); print("voiced",w,len(xs[i:i+step]),"lines",flush=True)
             except DailyLimit as e:

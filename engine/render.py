@@ -410,7 +410,7 @@ class Renderer:
             e = t-(hit["t0"] if is_beat(hit) else hit["t1"]-.05); hx, hy = (h[0], h[1]) if h else (540, 800); s.lines(c, hx, hy, 330, rn, "#ffffff", .95*(1-e/.30), 34)
             if e < .07: c.set_source_rgba(1, 1, 1, .55); c.paint()
         if h:
-            x, y, q = h; hw = D.SPEC[w]["hw"]*q; hh = D.SPEC[w]["hh"]*q; pop = min(1, u/.14); pop = pop*(1+.35*math.sin(min(1, u/.28)*math.pi)); big = max(.55, min(1.5, q/1.35)); side = 1 if x < 600 else -1; ax, ay = x+side*(hw+70*big), y-hh*.95
+            x, y, q = h; hw = D.SPEC[w]["hw"]*q; hh = D.SPEC[w]["hh"]*q; pop = max(.01, min(1, u/.14)); pop = pop*(1+.35*math.sin(min(1, u/.28)*math.pi)); big = max(.55, min(1.5, q/1.35)); side = 1 if x < 600 else -1; ax, ay = x+side*(hw+70*big), y-hh*.95
             def at(px, py, fn, rot=0.): c.save(); c.translate(px+rn.uniform(-2, 2), py+rn.uniform(-2, 2)); c.rotate(rot+rn.uniform(-.03, .03)); c.scale(pop*big, pop*big); fn(); c.restore()
             bang = lambda z, col="#FFD84D", size=150: (D.text(c, z, 0, 0, size, col, font="Bangers", bold=False, outline=26))
             if q > .5:
@@ -429,7 +429,7 @@ class Renderer:
             if line.get("fx"): RX.front(c, line, x, y, q, hw, hh, u, dur, t)
             lab = line.get("label"); k0 = sc is s.sc[0] and t < 2.6
             if lab and u > .35:
-                e = min(1, (u-.35)/.16)*min(1, max(0, (dur-u)/.12)); L = lab.split("|"); size = 74; c.select_font_face("Patrick Hand", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(size); wd = max(c.text_extents(z)[4] for z in L)
+                e = max(.01, min(1, (u-.35)/.16)*min(1, max(0, (dur-u)/.12))); L = lab.split("|"); size = 74; c.select_font_face("Patrick Hand", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(size); wd = max(c.text_extents(z)[4] for z in L)
                 lx = min(W-wd/2-50, max(wd/2+50, x+side*(hw+150))); ly = max(480 if k0 else 375 if sc.get("card") and t-sc["t0"] < 2 else 250, y-hh-150-(len(L)-1)*70); c.save(); c.translate(lx, ly); c.rotate(-.05*side); c.scale(e*(1+.12*math.sin(e*math.pi)), e*(1+.12*math.sin(e*math.pi)))
                 for i, z in enumerate(L): D.text(c, z, 0, i*72, size, "#ffffff", font="Patrick Hand", bold=False, outline=20)
                 c.restore()
@@ -441,7 +441,7 @@ class Renderer:
                         D.stroke(c, lw, col)
         df = line.get("define")
         if df:   # the office dictionary
-            word, kind, mean = df.split("|"); e = ease(u/.22)*(1-ease((u-dur+.16)/.14)); c.save(); c.translate(540, 1262+(1-e)*760); c.rotate(-.018)
+            word, kind, mean = df.split("|"); e = max(.01, ease(u/.22)*(1-ease((u-dur+.16)/.14))); c.save(); c.translate(540, 1262+(1-e)*760); c.rotate(-.018)
             D.rr(c, -440+12, -150+14, 880, 300, 22); D.fill(c, D.INK, 0); D.rr(c, -440, -150, 880, 300, 22); D.fill(c, "#FFF9EA", 9); D.rr(c, -440, -150, 26, 300, 10); D.fill(c, s.cast[w]["color"], 6)
             n = D.text(c, word, -385, -62, 78, "#22192B", font="Bangers", bold=False, anchor="l"); D.text(c, kind, -385+n+22, -66, 40, "#7b7488", font="Patrick Hand", bold=False, anchor="l")
             for i, z in enumerate(mean.split("/")): D.text(c, z.strip(), -385, 18+i*70, 64, "#D63F3C" if i else "#22192B", font="Patrick Hand", bold=False, anchor="l")
@@ -483,7 +483,7 @@ class Renderer:
                     c.restore()
                     D.rr(c, 470, 1580, 140, 12, 6); D.fill(c, col, 0)
     def pill(s, c, q, y, bg, fg, e, size=52):
-        if e <= 0: return
+        if e <= .005: return
         c.save(); c.translate(540, y); c.scale(e, e); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); w = c.text_extents(q)[4]
         D.rr(c, -w/2-36, -size, w+72, size*1.5, size*.6); D.fill(c, bg, 0); D.text(c, q, 0, 0, size, fg); c.restore()
     def end(s, c, t):
