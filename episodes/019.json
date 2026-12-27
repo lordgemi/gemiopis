@@ -22,7 +22,7 @@
      "acting": "shouting a fire alarm",
      "call": true,
      "to": "migs",
-     "move": "jump"
+     "move": "shake"
     },
     {
      "who": "migs",

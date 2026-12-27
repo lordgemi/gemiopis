@@ -12,9 +12,6 @@
    ],
    "light": "day",
    "card": "PETSA DE PELIGRO",
-   "stand": {
-    "rico": "migs"
-   },
    "lines": [
     {
      "who": "rico",

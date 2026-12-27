@@ -82,7 +82,7 @@ def plan(ep, cast, clips):
     """timeline: every scene, spoken line and silent beat gets a start and an end"""
     t = 0; scenes = []; i = 0
     for si, sc in enumerate(ep["scenes"]):
-        s0 = t; t += (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
+        s0 = t; t += .25 if not si and str(ep.get("id", "")) >= "011" else (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
         for l in sc["lines"]:
             if is_beat(l):
                 d = float(l.get("beat", 1.1)); f = int(d*FPS)+2; q = np.arange(f)/FPS; mv = bool(l.get("mouth")); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.abs(np.sin(q*13)*np.sin(q*5+1))*mv, zc=.2+.2*np.sin(q*9), audio=None)); t += d; continue
@@ -188,7 +188,7 @@ class Renderer:
         side = 1 if k % 2 == 0 else -1
         if sc["set"] == "office" and L[0]["t0"]-sc["t0"] > .6: c = wide(side); out.append(dict(t=sc["t0"], a=c, b=push(c, .10, -.35*side), d=1.2, kind="wide", keep=set(sc["cast"])))
         for i, l in enumerate(L):
-            w, f = l["who"], face_of(l); h = heading(l); to = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != w), None); kind = l.get("shot"); beat = is_beat(l); c = None; keep = {w}
+            w, f = l["who"], face_of(l); h = heading(l); to = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != w), None); kind = "close" if not i and sc is s.sc[0] and str(s.ep.get("id", "")) >= "011" else l.get("shot"); beat = is_beat(l); c = None; keep = {w}
             hgt, dy, roll = (-.26, .10, .035) if f in HERO else (.34, .13, 0) if f in LOW else (.05, .13, 0)
             if sc["set"] == "interview":
                 a = INT[w][1]; big = (i % 2 == 1) or beat; p = P[w]; dd = 1.42 if big else 1.85; a2 = a*(1.0 if i % 2 == 0 else 1.35); q = (p[0]+math.sin(a2)*dd, p[1]+(.02 if not beat else -.05), p[2]-math.cos(a2)*dd); r = (math.cos(a2), math.sin(a2)); off = (-.10 if a > 0 else .10)*(.45 if big else 1)
@@ -470,7 +470,7 @@ class Renderer:
         elif sc.get("card") and lt < 2.0:
             s.pill(c, sc["card"], 128 if cut else 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
         if k == 0 and sc.get("card") and t < 2.6: s.pill(c, sc["card"], 345, "#22192B", "#ffffff", ease((t-.15)/.2)*(1-ease((t-2.3)/.25)), 40)
-        if sc.get("note") and lt > .5:  # laptop notification
+        if sc.get("note") and lt > (2.7 if k == 0 else .5):  # laptop notification
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
             D.poly(c, (170, 406), (185, 423), (212, 387), close=False); D.stroke(c, 10, "#ffffff"); a, _, b = sc["note"].partition(": ")
             D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54); D.text(c, b, 256, 450, 54*min(1, 680/c.text_extents(b)[4]), "#22192B", anchor="l"); c.restore()
@@ -530,7 +530,7 @@ def build(ep, cast_file, out, stills=None):
             g = l.get("cut") or {}
             if g.get("kind") in ("splash", "versus"): add(sfx("pow"), l["t0"]-.03)
             for q in g.get("msgs", []): add(sfx("pop"), l["t0"]+q[2])
-        if s.get("note"): add(sfx("ding"), s["t0"]+.5)
+        if s.get("note"): add(sfx("ding"), s["t0"]+(2.7 if s["t0"] == 0 else .5))
         for l in s["lines"]:
             for q in ("move", "fx"):
                 if l.get(q): add(RX.sound(l[q])*(.75 if not is_beat(l) else 1), l["t0"]+(.04 if q == "fx" else 0))
