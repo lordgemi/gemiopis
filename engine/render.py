@@ -4,6 +4,7 @@ import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
 import draw as D, voice, act, views as V, world as G, props as P, gags
+import react as RX
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
 def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
@@ -16,6 +17,10 @@ def sfx(kind):
     if kind == "pow": return (np.random.RandomState(6).randn(n)*np.exp(-t*26)*.16+np.sin(2*np.pi*(90*t+20*(1-np.exp(-t*20))))*np.exp(-t*9)*.5).astype(np.float32)
     if kind == "whoosh":
         x = np.random.RandomState(1).randn(n); x = np.convolve(x, np.ones(12)/12, "same"); return (x*np.sin(np.pi*np.clip(t/.28, 0, 1))*.22).astype(np.float32)
+def moment(sc, who, t):
+    """the line or beat in which this person has a body reaction or an effect right now"""
+    for l in sc["lines"]:
+        if l["who"] == who and (l.get("move") or l.get("fx")) and l["t0"] <= t < l["t1"]+l["gap"]: return l, t-l["t0"], l["t1"]-l["t0"]+l["gap"]
 def sting():
     """short original theme for the end card"""
     out = np.zeros(int(SR*2.0), np.float32)
@@ -219,7 +224,8 @@ class Renderer:
     def camera(s, sc, t):
         S = sc["shots"]; i = max(j for j, q in enumerate(S) if t >= q["t"] or j == 0); q = S[i]; u = t-q["t"]; c = G.lerp_cam(q["a"], q["b"], smooth(u/q["d"]) if q["d"] > 1.6 else min(1, u/q["d"])); blur = 0
         if q.get("whip") and i and u < .22: p = S[i-1]["b"]; e = smooth(u/.22); c = G.lerp_cam(p, c, e); blur = math.sin(math.pi*u/.22)*(1 if q["a"].at[0] > p.at[0] else -1)
-        fov = c.fov+(14*(1-ease(u/.22)) if q.get("crash") and u < .22 else 0); j = lambda a, b, k: (math.sin(t*a+k)*.6+math.sin(t*b+k*2)*.4)*.0045*math.dist(c.p, c.at)   # documentary hand-held feel
+        fl = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); zz = RX.zoom(fl, t-fl["t0"], fl["t1"]-fl["t0"]+fl["gap"]) if fl else 1
+        fov = c.fov*zz+(14*(1-ease(u/.22)) if q.get("crash") and u < .22 else 0); j = lambda a, b, k: (math.sin(t*a+k)*.6+math.sin(t*b+k*2)*.4)*.0045*math.dist(c.p, c.at)   # documentary hand-held feel
         return G.Cam(c.p, (c.at[0]+j(1.3, 2.9, 0), c.at[1]+j(1.7, 3.3, 2), c.at[2]), fov, c.roll+math.sin(t*.8)*.004, c.focus), blur, q
     # ---- the actors
     def state(s, sc, who, t):
@@ -262,20 +268,26 @@ class Renderer:
             if gn: ges, g = gn, max(g, env)
         sd = sum(map(ord, who)); ph = (t+sd*.37) % 3.1; blink = 1 if ph < .1 and face not in ("camera", "shocked") or face == "camera" and 1.0 < u < 1.12 else 0
         if stand and u < 9 and (sc.get("stand") or {}).get(who) and t-sc["t0"] < 1.1 and sc["lines"][0]["who"] == who: p = (p[0], p[1]+abs(math.sin((t-sc["t0"])*8))*.035, p[2])
-        s.put(S, c, who, p, t, F, relh, relb, m, wide, tk, look, pit-cam.pitch*.9, blink, pop, ges, g, stand, sd)
-    def put(s, S, c, k, p, t, F, relh, relb, m=0, wide=.5, tk=0, look=(0, 0), pit=0, blink=0, pop=0, ges=None, g=0, stand=False, sd=0, extra=None):
+        mom = moment(sc, who, t)
+        if mom: wq = smooth(mom[1]/.2); relh += (clip(relh, .8)-relh)*wq; relb += (clip(relb, .7)-relb)*wq   # a reaction is always seen from the front
+        s.put(S, c, who, p, t, F, relh, relb, m, wide, tk, look, pit-cam.pitch*.9, blink, pop, ges, g, stand, sd, mom=mom)
+    def put(s, S, c, k, p, t, F, relh, relb, m=0, wide=.5, tk=0, look=(0, 0), pit=0, blink=0, pop=0, ges=None, g=0, stand=False, sd=0, extra=None, mom=None):
         """draw one person into the 3D scene with light and shade on them"""
         cam = S.cam; v = cam.v(p)
         if v[2] < .3: return
-        x, y = cam.scr(v); q = cam.f/v[2]/1000; R = 460*q
+        x, y = cam.scr(v); q = cam.f/v[2]/1000; R = 460*q; po = RX.pose(*mom, t) if mom else None; R *= 2.2 if po else 1.35 if ges in RX.BOTH else 1; hx, hy = x, y
         if x < -R or x > W+R or y < -900*q or y > H+420*q: return
-        c.save(); c.rectangle(max(-20, x-R), max(-20, y-420*q), min(W+40, 2*R), min(H+40, (2200 if stand else 1320)*q)); c.clip(); c.push_group()
+        c.save(); c.rectangle(max(-20, x-R), max(-20, y-(760 if po or ges in RX.BOTH else 420)*q), min(W+40, 2*R), min(H+40, (2560 if stand else 2100 if po else 1680 if ges in RX.BOTH else 1320)*q)); c.clip(); c.push_group()
+        if po:
+            dx, dy, a, sx, sy, pv = po; c.translate(x+dx*q, y+(dy+pv)*q); c.rotate(a); c.scale(sx, sy); c.translate(-x, -y-pv*q); hx, hy = x+(dx+math.sin(a)*pv*sy)*q, y+(dy+pv-math.cos(a)*pv*sy)*q
         if extra is not None:
             c.translate(x, y); c.rotate(cam.roll); c.scale(q, q)
             if abs(relh) < 1.0: act.extra(c, 0, -20, 1, extra, t, clip(relh/.9, 1))
             else: c.scale(1 if relh > 0 else -1, 1); V.extra_view(c, extra, t, relh, 0); c.scale(1 if relh > 0 else -1, 1)
         else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q)
-        c.set_operator(cairo.OPERATOR_ATOP); lx = -(G.LIGHT[0]*cam.rt[0]+G.LIGHT[2]*cam.rt[2]); sg = 1 if lx >= 0 else -1; gr = cairo.LinearGradient(-300*sg, -120, 300*sg, 160); shade = (.10, .06, .28)
+        c.set_operator(cairo.OPERATOR_ATOP); tn = RX.tint(*mom) if mom else None
+        if tn: c.set_source_rgba(*tn[0], tn[1]); c.paint(); mom[0].get("move") == "stone" and RX.cracks(c, mom[1]); c.set_operator(cairo.OPERATOR_ATOP)
+        lx = -(G.LIGHT[0]*cam.rt[0]+G.LIGHT[2]*cam.rt[2]); sg = 1 if lx >= 0 else -1; gr = cairo.LinearGradient(-300*sg, -120, 300*sg, 160); shade = (.10, .06, .28)
         for o, a in ((0, 0), (.555, 0), (.575, .11), (.80, .15), (1, .24)): gr.add_color_stop_rgba(o, *shade, a)
         c.set_source(gr); c.paint(); gr = cairo.LinearGradient(0, 130, 0, 300)
         gr.add_color_stop_rgba(0, *shade, 0); gr.add_color_stop_rgba(.25, *shade, .15); gr.add_color_stop_rgba(1, *shade, 0); c.set_source(gr); c.paint(); gr = cairo.LinearGradient(-300*sg, -60, -40*sg, 0); gr.add_color_stop_rgba(0, 1, .97, .85, .26); gr.add_color_stop_rgba(.45, 1, .97, .85, .07); gr.add_color_stop_rgba(1, 1, 1, 1, 0); c.set_source(gr); c.paint()
@@ -285,11 +297,12 @@ class Renderer:
         hz = min(.42, max(0, (v[2]-2.6)*.045))
         if hz: c.set_source_rgba(*S.haze, hz); c.paint()
         c.set_operator(cairo.OPERATOR_OVER); pat = c.pop_group()
+        if mom: c.save(); c.reset_clip(); RX.behind(c, mom[0], hx, hy, q, mom[1], mom[2], t); c.restore()
         if extra is None and v[2] < 3.4:
             c.set_source_rgb(*D.INK); o = 6.5
             for dx, dy in ((o, 0), (-o, 0), (0, o), (0, -o), (.7*o, .7*o), (-.7*o, .7*o), (.7*o, -.7*o), (-.7*o, -.7*o)): c.save(); c.translate(dx, dy); c.mask(pat); c.restore()
         c.set_source(pat); c.paint(); c.restore()
-        if extra is None: s.heads[k] = (x, y, q)
+        if extra is None: s.heads[k] = (hx, hy, q)
     # ---- one picture
     def stage(s, c, sc, t, cam, shot):
         light = sc.get("light", "day"); real = light; kind = sc["set"]
@@ -364,7 +377,11 @@ class Renderer:
         cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
         if abs(blur) > .1:   # whip-pan streaks
             im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); n = int(abs(blur)*150) | 1; b = cv2.blur(a, (n, 1)); c.save(); c.set_source_surface(cairo.ImageSurface(cairo.FORMAT_RGB24, W, H, data=bytearray(b.tobytes()), stride=W*4)); c.paint(); c.restore()
-        s.grade(im); line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); sc["set"] in ("office", "interview", "pantry") and gags.air(c, t, light if (light := sc.get("light", "day")) != "night" or sc["set"] != "interview" else "dusk"); s.fx(c, sc, line, t)
+        s.grade(im)
+        if line and line.get("fx") == "bw":
+            im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); b = RX.colour(a, line, t-line["t0"], line["t1"]-line["t0"]+line["gap"])
+            if b is not None: np.copyto(a, b); im.mark_dirty()
+        line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); sc["set"] in ("office", "interview", "pantry") and gags.air(c, t, light if (light := sc.get("light", "day")) != "night" or sc["set"] != "interview" else "dusk"); s.fx(c, sc, line, t)
         if cut and cut["kind"] == "chat": gags.chat(c, cut, s.cast, t-line["t0"], t)
         s.overlay(c, sc, line, t, t-sc["t0"], k)
         if os.environ.get("MUTE_VOICES"): D.text(c, "VISUAL TEST: WALA PANG BOSES", 540, 1880, 30, "#ffffff", outline=8)
@@ -409,10 +426,11 @@ class Renderer:
                 if f == "shy" and not line.get("label"):
                     for i in range(3): k = (u*.55+i*.33) % 1; heart(c, x+side*(hw*.95+i*26*big)+math.sin(k*6+i)*12, y-hh*.35-k*230*big, (30-k*8)*big, 1-k)
                 if f in ("sigh", "eyeroll") and u > .15: k = min(1, (u-.15)/.8); [(D.ell(c, x+side*(hw*.9+60*k*big+i*34*big), y+hh*.35-i*14*big, (24-i*5)*big*(.6+k), (19-i*4)*big*(.6+k)), c.set_source_rgba(1, 1, 1, .85*(1-k)), c.fill()) for i in range(3)]
-            lab = line.get("label")
+            if line.get("fx"): RX.front(c, line, x, y, q, hw, hh, u, dur, t)
+            lab = line.get("label"); k0 = sc is s.sc[0] and t < 2.6
             if lab and u > .35:
                 e = min(1, (u-.35)/.16)*min(1, max(0, (dur-u)/.12)); L = lab.split("|"); size = 74; c.select_font_face("Patrick Hand", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(size); wd = max(c.text_extents(z)[4] for z in L)
-                lx = min(W-wd/2-50, max(wd/2+50, x+side*(hw+150))); ly = max(250, y-hh-150-(len(L)-1)*70); c.save(); c.translate(lx, ly); c.rotate(-.05*side); c.scale(e*(1+.12*math.sin(e*math.pi)), e*(1+.12*math.sin(e*math.pi)))
+                lx = min(W-wd/2-50, max(wd/2+50, x+side*(hw+150))); ly = max(480 if k0 else 375 if sc.get("card") and t-sc["t0"] < 2 else 250, y-hh-150-(len(L)-1)*70); c.save(); c.translate(lx, ly); c.rotate(-.05*side); c.scale(e*(1+.12*math.sin(e*math.pi)), e*(1+.12*math.sin(e*math.pi)))
                 for i, z in enumerate(L): D.text(c, z, 0, i*72, size, "#ffffff", font="Patrick Hand", bold=False, outline=20)
                 c.restore()
                 if e > .9:
@@ -446,7 +464,7 @@ class Renderer:
             q = s.ep["title"].upper(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(66); w = c.text_extents(q)[4]; f = min(1, 860/w)
             D.rr(c, -w*f/2-44, -72, w*f+88, 124, 22); D.fill(c, "#FFD84D", 8); D.text(c, q, 0, 16, 66*f, "#22192B"); c.restore()
         elif sc.get("card") and lt < 2.0:
-            s.pill(c, sc["card"], 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
+            s.pill(c, sc["card"], 128 if cut else 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
         if k == 0 and sc.get("card") and t < 2.6: s.pill(c, sc["card"], 345, "#22192B", "#ffffff", ease((t-.15)/.2)*(1-ease((t-2.3)/.25)), 40)
         if sc.get("note") and lt > .5:  # laptop notification
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
@@ -510,6 +528,8 @@ def build(ep, cast_file, out, stills=None):
             for q in g.get("msgs", []): add(sfx("pop"), l["t0"]+q[2])
         if s.get("note"): add(sfx("ding"), s["t0"]+.5)
         for l in s["lines"]:
+            for q in ("move", "fx"):
+                if l.get(q): add(RX.sound(l[q])*(.75 if not is_beat(l) else 1), l["t0"]+(.04 if q == "fx" else 0))
             if is_beat(l):
                 if l.get("sfx"): add(sfx(l["sfx"]), l["t0"])
                 continue

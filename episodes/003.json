@@ -30,7 +30,9 @@
     {
      "who": "bea",
      "face": "eyeroll",
-     "beat": 1.1
+     "beat": 1.3,
+     "gesture": "cross",
+     "fx": "steam"
     },
     {
      "who": "migs",
@@ -66,7 +68,7 @@
     {
      "who": "migs",
      "face": "sideeye",
-     "beat": 0.9
+     "beat": 0.6
     },
     {
      "who": "bea",
@@ -98,7 +100,8 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.0
+     "beat": 1.4,
+     "move": "slump"
     }
    ]
   },
@@ -132,7 +135,28 @@
     {
      "who": "rico",
      "face": "grin",
-     "beat": 1.0
+     "beat": 0.7
+    },
+    {
+     "who": "bea",
+     "text": "Sir, may next meeting pa po ako.",
+     "face": "grin",
+     "to": "rico",
+     "acting": "obvious lie, fake sweet"
+    },
+    {
+     "who": "rico",
+     "text": "Alam ko! Ako ang nag-invite!",
+     "face": "excited",
+     "to": "bea",
+     "acting": "proud and thrilled"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "jump",
+     "fx": "punch"
     },
     {
      "who": "rico",
@@ -156,7 +180,10 @@
     {
      "who": "bea",
      "face": "sigh",
-     "beat": 1.2
+     "beat": 1.5,
+     "gesture": "headgrab",
+     "move": "shake",
+     "fx": "fire"
     }
    ]
   },
@@ -180,7 +207,9 @@
     {
      "who": "bea",
      "face": "shocked",
-     "beat": 0.8
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "crack"
     },
     {
      "who": "bea",
@@ -204,7 +233,8 @@
     {
      "who": "bea",
      "face": "sigh",
-     "beat": 1.2
+     "beat": 1.3,
+     "move": "sink"
     }
    ]
   },
@@ -228,7 +258,8 @@
     {
      "who": "migs",
      "face": "proud",
-     "beat": 0.9
+     "beat": 1.3,
+     "move": "dance"
     }
    ],
    "music": "off"
@@ -252,7 +283,9 @@
     {
      "who": "rico",
      "face": "proud",
-     "beat": 1.0
+     "beat": 1.4,
+     "gesture": "cheer",
+     "fx": "confetti"
     }
    ],
    "music": "off"
@@ -274,17 +307,55 @@
     {
      "who": "bea",
      "face": "sideeye",
-     "beat": 1.0
+     "beat": 0.8
     },
     {
      "who": "bea",
      "text": "Nauuhaw lang ako, okay?",
-     "face": "shy"
+     "face": "shy",
+     "fx": "hearts"
     },
     {
      "who": "jopay",
      "face": "smug",
-     "beat": 1.1
+     "beat": 0.8
+    },
+    {
+     "who": "jopay",
+     "text": "Sige po, uwi na ako.",
+     "face": "happy",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Wait! Quick kuwento lang. Five minutes, promise!",
+     "face": "excited",
+     "to": "jopay",
+     "acting": "exactly like an eager project manager"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "light": "night",
+   "cast": [
+    "jopay",
+    "bea"
+   ],
+   "card": "2 HOURS LATER",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Okay, last na lang 'to.",
+     "face": "proud",
+     "to": "jopay",
+     "acting": "breezy, still full of energy"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.7,
+     "fx": "soul"
     }
    ]
   }

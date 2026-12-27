@@ -6,7 +6,6 @@
  "scenes": [
   {
    "set": "office",
-   "light": "dusk",
    "cast": [
     "rico",
     "dan",
@@ -43,10 +42,38 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 0.9
+     "beat": 1.4,
+     "move": "jump",
+     "fx": "lightning"
+    },
+    {
+     "who": "jopay",
+     "text": "Naka-bag na po ako!",
+     "face": "panic",
+     "acting": "near tears, clutching her bag"
+    },
+    {
+     "who": "rico",
+     "text": "Bunso, ibaba mo 'yan.",
+     "face": "happy",
+     "acting": "sweet fatherly voice, slightly scary",
+     "to": "jopay"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.3,
+     "gesture": "facepalm"
     }
    ],
-   "card": "FRIDAY, 6:00 PM"
+   "light": "dusk",
+   "card": "FRIDAY, 6:00 PM",
+   "hud": {
+    "who": "dan",
+    "label": "PAG-ASANG UMUWI",
+    "from": 100,
+    "to": 0
+   }
   },
   {
    "set": "interview",
@@ -56,14 +83,21 @@
    "lines": [
     {
      "who": "dan",
-     "text": "Kapag sinabing pamilya, may kasunod 'yan.",
+     "text": "Huling beses na naging pamilya kami, Undas.",
      "face": "deadpan",
-     "acting": "veteran giving a warning"
+     "acting": "veteran telling a war story"
+    },
+    {
+     "who": "dan",
+     "text": "Pasko na ako nakauwi.",
+     "face": "sad",
+     "acting": "quiet, still haunted",
+     "pause": 0.4
     },
     {
      "who": "dan",
      "face": "camera",
-     "beat": 0.9,
+     "beat": 1.3,
      "gesture": "sip"
     }
    ],
@@ -71,7 +105,6 @@
   },
   {
    "set": "meeting",
-   "light": "night",
    "cast": [
     "rico",
     "jopay",
@@ -87,14 +120,16 @@
     {
      "who": "rico",
      "face": "panic",
-     "beat": 0.9
+     "beat": 1.3,
+     "move": "recoil"
     },
     {
      "who": "bea",
      "text": "At allowance?",
      "face": "smug",
      "acting": "raising an eyebrow",
-     "shot": "close"
+     "shot": "close",
+     "gesture": "cross"
     },
     {
      "who": "rico",
@@ -107,8 +142,34 @@
      "face": "eyeroll",
      "beat": 2.2,
      "define": "PIZZA|(pangngalan)|Bayad sa OT./Isang slice lang."
+    },
+    {
+     "who": "jopay",
+     "text": "Ilang box po?",
+     "face": "excited",
+     "acting": "hungry and hopeful"
+    },
+    {
+     "who": "rico",
+     "text": "Isa. Pero family size!",
+     "face": "proud",
+     "acting": "as if that solves everything",
+     "cut": {
+      "kind": "splash",
+      "text": "ISANG BOX|LIMA KAMI"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "sad",
+     "beat": 1.6,
+     "move": "slump",
+     "fx": "gloom"
     }
-   ]
+   ],
+   "light": "night",
+   "card": "8:00 PM"
   },
   {
    "set": "interview",
@@ -122,16 +183,107 @@
      "face": "deadpan",
      "acting": "sad little truth",
      "label": "one slice|per head"
+    },
+    {
+     "who": "jopay",
+     "text": "At may curfew.",
+     "face": "camera",
+     "acting": "dry, staring at the camera",
+     "pause": 0.5
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.0
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "bea",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Ako si Tatay!",
+     "face": "excited",
+     "acting": "far too into this",
+     "shot": "wide"
+    },
+    {
+     "who": "bea",
+     "face": "cringe",
+     "beat": 1.2,
+     "move": "shake"
+    },
+    {
+     "who": "rico",
+     "text": "Kayong dalawa, mag-asawa!",
+     "face": "happy",
+     "acting": "casting a family play",
+     "gesture": "point"
+    },
+    {
+     "who": "migs",
+     "face": "shy",
+     "beat": 1.5,
+     "fx": "hearts"
+    },
+    {
+     "who": "bea",
+     "text": "Magkapatid na lang po!",
+     "face": "panic",
+     "acting": "blurted out, way too fast",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.8,
+     "move": "stone",
+     "label": "na-kapatid-zone"
+    }
+   ],
+   "light": "night",
+   "card": "10:00 PM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Kapatid. Okay lang. Okay lang ako.",
+     "face": "deadpan",
+     "acting": "clearly not okay"
+    },
+    {
+     "who": "migs",
+     "face": "sad",
+     "beat": 1.8,
+     "fx": "bw"
+    },
+    {
+     "who": "migs",
+     "text": "At least, may mana.",
+     "face": "neutral",
+     "acting": "looking for the bright side"
     }
    ],
    "music": "off"
   },
   {
    "set": "office",
-   "light": "night",
    "cast": [
     "rico",
-    "migs"
+    "migs",
+    "jopay"
    ],
    "lines": [
     {
@@ -144,18 +296,96 @@
     },
     {
      "who": "migs",
-     "face": "shocked",
-     "beat": 0.8
-    },
-    {
-     "who": "migs",
      "text": "Ay. Pamilya nga.",
      "face": "shy",
      "acting": "touched, caught off guard"
+    },
+    {
+     "who": "rico",
+     "face": "panic",
+     "beat": 1.2,
+     "move": "jump",
+     "sfx": "ding",
+     "label": "tumatawag: MAMA"
+    },
+    {
+     "who": "rico",
+     "text": "Ma? Opo. Pauwi na po.",
+     "face": "worried",
+     "acting": "small obedient son, on the phone"
+    },
+    {
+     "who": "rico",
+     "text": "Opo, naka-jacket po ako.",
+     "face": "shy",
+     "acting": "whispering, hoping nobody hears"
+    },
+    {
+     "who": "rico",
+     "text": "Una na ako. Hinahanap ako ng pamilya ko.",
+     "face": "grin",
+     "acting": "sheepish, already leaving",
+     "cut": {
+      "kind": "splash",
+      "text": "'YUNG|TOTOO"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.4,
+     "fx": "crack"
+    },
+    {
+     "who": "jopay",
+     "text": "Tay! Sama po!",
+     "face": "sad",
+     "acting": "abandoned child, crying out",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "cringe",
+     "beat": 1.3,
+     "move": "sink"
     }
    ],
+   "light": "night",
    "card": "11:30 PM",
    "music": "heart"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Pinauwi ko na rin silang lahat.",
+     "face": "proud",
+     "acting": "noble, like a hero"
+    },
+    {
+     "who": "rico",
+     "face": "sideeye",
+     "beat": 1.0
+    },
+    {
+     "who": "rico",
+     "text": "Utos ni Mama.",
+     "face": "shy",
+     "acting": "tiny, embarrassed voice",
+     "pause": 0.6
+    },
+    {
+     "who": "rico",
+     "face": "camera",
+     "beat": 1.3
+    }
+   ],
+   "music": "off"
   }
  ]
 }

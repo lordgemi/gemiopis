@@ -4,7 +4,7 @@ from voice import ROOT
 import act
 MOODS=set(act.FACE); SETS={"office","meeting","pantry","interview"}; LIGHT={"day","dusk","night"}; SFX={"thud","ding"}
 BANNED=re.compile(r"accenture|deloitte|capgemini|infosys|\btcs\b|wipro|cognizant|\bibm\b|\bpwc\b|\bkpmg\b|\bey\b|globe|smart|ayala|\bsm\b|jollibee|meralco|duterte|marcos|robredo|putang|gago|tanga|bobo|puta|\bsex",re.I)
-BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 62-75 seconds.
+BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 72-85 seconds.
 CHARACTERS (never change them):
 - migs: ABAPer. Tired, deadpan, teal hoodie. Excuse for everything: "Works in DEV naman."
 - bea: FI functional. Polished, asks for a "small change lang". Secretly soft for Migs and always denies it.
@@ -24,13 +24,19 @@ BIG VISUAL GAGS, 2 or 3 per episode, at the funniest moments:
 - scene "warning":"MAX 18 LETTERS": game alarm when the annoying one arrives.
 - scene "hud":{"who":id,"label":"PASENSYA NI MIGS","from":100,"to":12}: a meter that drains with every annoyance.
 ACTING, as in a mockumentary: the FACE is often the reply. After an absurd line, cut to a silent beat of whoever has to live with it (camera = slow tired stare into the lens, sideeye, eyeroll, sigh = facepalm, panic, cringe, grin = fake smile). The funniest moment is usually a beat, not a line. Never explain a joke that a face already told.
+BODY REACTIONS: any line or beat may have "move" (the whole body reacts) and "fx" (an effect around that person). Use 7-10 per episode, matched to the joke, never the same one twice in a row.
+- move: jump (startled leap), shake (trembling: cold, rage, panic), recoil (thrown back), slump (melts down), faint (falls over sideways), lean (leans into the lens), bounce (happy hops), sink (slowly disappears below the frame), dance, stone (turns grey and cracks).
+- fx: lightning (dark flash, bolts: terrible news), gloom (private raincloud), fire (rage), steam (from the ears), soul (the ghost leaves the body), crack (the screen shatters), punch (three zooms, DUN DUN DUN), confetti, hearts, spotlight (dramatic confession), frost (snow, cold stare), crickets (awkward silence, tumbleweed), bw (teleserye black and white), dizzy (stars round the head).
+- "gesture": headgrab (both hands on the head), cheer (arms up), shrug, cross (arms crossed), point, facepalm, sip (dan only).
 THE OFFICE is one open floor. Front row: migs, then bea beside him. Row behind: jopay, dan (right behind migs), rico at a standing desk far right. People shout across rows with "call": the whole floor turns to look.
 FORMAT: JSON object {"title": max 26 chars, "ask2": question for the comments, max 24 chars, "caption": 1 funny line ending in a question that makes people tag an officemate, plus 4 hashtags, "summary": 1-2 English sentences for continuity, "scenes":[{"set":"office|meeting|pantry|interview","light":"day|dusk|night","music":"light|tense|heart|off","wide":true to open on the whole floor,"cast":[1-3 ids; interview has exactly 1],"card":"optional time card, max 22 chars","note":"optional laptop notification as 'Label: VALUE', only in office scenes","stand":{"id":"id whose desk they walk up to"} optional, office only,"lines":[spoken line or silent beat]}]}
 Spoken line: {"who":id,"text":"...","face":FACE,"to":"id they talk to","call":true only when shouting across the office,"shot":"optional wide|two|close|over (over = the listener in front, the speaker behind)","sfx":"optional thud (after a painful reveal) or ding","pause":optional 0.2-1.0,"acting":"voice direction, 3-8 English words","label":"optional","react":{"other id":FACE} optional}
 Silent beat: {"who":id,"face":FACE,"beat":seconds 0.8-1.5,"to":"optional id they look at","gesture":"optional sip (dan only) or facepalm","define":"optional"}
 FACE is one of: """+", ".join(sorted(act.FACE))+"""
-RULES: 6-8 scenes, 17-22 spoken lines, 80-115 words in total, max 11 words per line, 9-14 silent beats. The first scene is office with 2-3 people and has a card. At least 2 interview scenes. One "call" across the office in most episodes. Spell numbers as words. At most 2 thuds."""
+RULES: 6-8 scenes, 19-26 spoken lines, 95-140 words in total, max 11 words per line, 12-18 silent beats. The first scene is office with 2-3 people and has a card. At least 2 interview scenes. One "call" across the office in most episodes. Spell numbers as words. At most 2 thuds."""
 
+MOVES={"jump","shake","recoil","slump","faint","lean","bounce","sink","dance","stone"}
+FX={"lightning","gloom","fire","steam","soul","crack","punch","confetti","hearts","spotlight","frost","crickets","bw","dizzy"}
 def check(e):
     bad=[]; cast={"migs","bea","dan","rico","jopay"}
     try:
@@ -38,10 +44,10 @@ def check(e):
         if not 3<=len(e["title"])<=30: bad.append("title must be 3-26 characters")
         if not 4<=len(e["ask2"])<=30: bad.append("ask2 max 24 characters")
         if not 10<=len(e["caption"])<=300: bad.append("caption length")
-        if not 4<=len(e["scenes"])<=9: bad.append("need 6-8 scenes")
-        if not 4<=len(L)<=26: bad.append(f"need 17-22 spoken lines, got {len(L)}")
-        if not 16<=words<=135: bad.append(f"need 80-115 words, got {words}")
-        if not 3<=len(BT)<=20: bad.append(f"need 9-14 silent beats, got {len(BT)}")
+        if not 4<=len(e["scenes"])<=10: bad.append("need 6-8 scenes")
+        if not 4<=len(L)<=30: bad.append(f"need 17-22 spoken lines, got {len(L)}")
+        if not 16<=words<=165: bad.append(f"need 80-115 words, got {words}")
+        if not 3<=len(BT)<=26: bad.append(f"need 9-14 silent beats, got {len(BT)}")
         if e["scenes"][0]["set"]=="interview" or not e["scenes"][0].get("card"): bad.append("first scene must be office with a card")
         for s in e["scenes"]:
             if s.get("music","light") not in {"light","tense","heart","off"}: bad.append("unknown music")
@@ -72,7 +78,9 @@ def check(e):
                 if l.get("define") and (len(l["define"].split("|"))!=3 or max(len(z) for z in l["define"].split("|")[2].split("/"))>32 or l["define"].count("/")>1 or len(l["define"].split("|")[0])>16 or l.get("text")): bad.append("define: silent beat only, WORD|(kind)|row/row, rows max 26 characters")
                 if len(l.get("acting") or "")>90: bad.append("acting too long")
                 if l.get("label") and (l["label"].count("|")>2 or max(len(z) for z in l["label"].split("|"))>22): bad.append("label too long: "+l["label"])
-                if l.get("gesture") and (l["gesture"] not in {"sip","facepalm"} or l["gesture"]=="sip" and l["who"]!="dan"): bad.append("unknown gesture")
+                if l.get("gesture") and (l["gesture"] not in {"sip","facepalm","headgrab","cheer","shrug","cross","point"} or l["gesture"]=="sip" and l["who"]!="dan"): bad.append("unknown gesture")
+                if l.get("move") and l["move"] not in MOVES: bad.append("unknown move: "+l["move"])
+                if l.get("fx") and l["fx"] not in FX: bad.append("unknown fx: "+l["fx"])
                 if not l.get("text"):
                     if not .5<=float(l["beat"])<=3.2: bad.append("beat must be 0.8-1.5")
                     continue

@@ -169,8 +169,9 @@ def speak(items,cast_file):
                 print("splitting",xs[0][1],"into smaller requests"); h=len(xs)//2; make(xs[:h],m,name); make(xs[h:],m,name); return
             for x,o in zip(xs,got): sf.write(name(x),trim(o),SR)
         for w in dict.fromkeys(x[1] for x in miss):
-            xs=[x for x in miss if x[1]==w]
-            try: make(xs,model,lambda x: path(*x)); print("voiced",w,len(xs),"lines")
+            xs=[x for x in miss if x[1]==w]; step=int(os.environ.get("LINES_PER_REQUEST") or 8)
+            try:
+                for i in range(0,len(xs),step): make(xs[i:i+step],model,lambda x: path(*x)); print("voiced",w,len(xs[i:i+step]),"lines",flush=True)
             except DailyLimit as e:
                 if not spare: raise
                 xs=[x for x in xs if not os.path.exists(path(*x)) and not os.path.exists(lite(x))]; print(e,"Using the lighter voice model for",w)
@@ -179,3 +180,6 @@ def speak(items,cast_file):
         for x,a in zip(miss,offline_batch([(t,ch[w]["kokoro"],ch[w]["speed"]) for t,w,l in miss])): sf.write(path(*x),trim(a),SR)
     pick=lambda x: path(*x) if os.path.exists(path(*x)) else path(*x)[:-4]+".lite.wav"
     return [tighten(sf.read(pick(x),dtype="float32")[0]) for x in items]
+
+def line_file(t,w,l,cast_file): return hashlib.sha1(json.dumps(["gemini",t,w,style(l),cast_file["characters"][w].get("gemini")]).encode()).hexdigest()[:16]+".wav"
+def ready(items,cast_file): return all(any(os.path.exists(os.path.join(ROOT,d,line_file(*x,cast_file))) for d in ("voices","out/voices")) for x in items)

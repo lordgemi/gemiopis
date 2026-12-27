@@ -21,4 +21,6 @@ elif cmd=="post": import post; ep=next_ep(); post.post(ep,sys.argv[2].rstrip("/"
 elif cmd=="render": render(load("episodes",sys.argv[2]+".json"),"out")
 elif cmd=="voices":   # all lines of several episodes at once: one request per character, not one per character per episode
     import voice; voice.speak([(l["text"],l["who"],l) for n in sys.argv[2:] for s in load("episodes",n+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json"))
+elif cmd=="ready":   # exit 0 when every line of this episode is recorded
+    import voice; ok=voice.ready([(l["text"],l["who"],l) for s in load("episodes",sys.argv[2]+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json")); print(sys.argv[2],"ready" if ok else "still needs voices",file=sys.stderr); sys.exit(0 if ok else 1)
 else: print(__doc__)

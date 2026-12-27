@@ -1,12 +1,11 @@
 {
  "id": "008",
  "title": "Isda sa microwave",
- "ask2": "Ano'ng pinaka-amoy n'yo?",
+ "ask2": "Ano'ng ulam ang bawal?",
  "caption": "May nag-microwave ng isda. Lahat tayo, damay. 🐟 I-tag ang salarin. #opisnanaman #officelife #corporatehumor #pinoymemes",
  "scenes": [
   {
    "set": "office",
-   "light": "day",
    "cast": [
     "bea",
     "jopay"
@@ -17,7 +16,8 @@
      "text": "Ano'ng amoy 'yon?!",
      "face": "shocked",
      "acting": "horrified, nose pinched",
-     "shot": "close"
+     "shot": "close",
+     "move": "recoil"
     },
     {
      "who": "jopay",
@@ -27,10 +27,18 @@
     },
     {
      "who": "bea",
+     "text": "Nasa ninth floor tayo!",
      "face": "panic",
-     "beat": 0.9
+     "acting": "voice cracking, still pinching nose"
+    },
+    {
+     "who": "jopay",
+     "face": "cringe",
+     "beat": 1.4,
+     "fx": "dizzy"
     }
    ],
+   "light": "day",
    "card": "12:01 PM",
    "warning": "MAY AMOY",
    "hud": {
@@ -42,7 +50,6 @@
   },
   {
    "set": "pantry",
-   "light": "day",
    "cast": [
     "jopay",
     "bea"
@@ -64,15 +71,24 @@
      "face": "shocked",
      "beat": 2.2,
      "define": "MICROWAVE|(pangngalan)|Dito nagsisimula/ang away."
+    },
+    {
+     "who": "bea",
+     "text": "Walang lalabas. Walang hihinga.",
+     "face": "suspicious",
+     "acting": "cold police chief",
+     "gesture": "cross"
     }
-   ]
+   ],
+   "light": "day",
+   "music": "tense"
   },
   {
    "set": "office",
-   "light": "day",
    "cast": [
     "rico",
-    "dan"
+    "dan",
+    "bea"
    ],
    "lines": [
     {
@@ -86,10 +102,167 @@
     {
      "who": "dan",
      "face": "sideeye",
-     "beat": 1.2,
-     "label": "walang alam|daw"
+     "beat": 1.3,
+     "label": "walang alam|daw",
+     "move": "sink"
+    },
+    {
+     "who": "rico",
+     "text": "Sabi ko, bagong air freshener natin.",
+     "face": "grin",
+     "acting": "proud of a terrible lie"
+    },
+    {
+     "who": "bea",
+     "text": "Ano'ng scent, sir?",
+     "face": "deadpan",
+     "acting": "flat, already tired",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Ocean breeze.",
+     "face": "cringe",
+     "acting": "dying inside",
+     "cut": {
+      "kind": "splash",
+      "text": "OCEAN|BREEZE"
+     }
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 1.3
     }
-   ]
+   ],
+   "light": "day"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Tinanong ng client kung may beach kami.",
+     "face": "worried",
+     "acting": "reliving the trauma"
+    },
+    {
+     "who": "rico",
+     "text": "Sabi ko, nasa phase two.",
+     "face": "grin",
+     "acting": "automatic project manager promise",
+     "pause": 0.5
+    },
+    {
+     "who": "rico",
+     "face": "cringe",
+     "beat": 1.1
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Bagong laba 'tong hoodie ko.",
+     "face": "sad",
+     "acting": "quiet grief"
+    },
+    {
+     "who": "migs",
+     "text": "Ngayon, ulam na siya.",
+     "face": "camera",
+     "acting": "dead inside",
+     "pause": 0.5
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "fx": "gloom"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "bea",
+    "jopay",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Isa sa inyo ang salarin.",
+     "face": "suspicious",
+     "acting": "slow, dramatic detective",
+     "shot": "wide"
+    },
+    {
+     "who": "jopay",
+     "text": "Tuna po ang akin! Pero malamig!",
+     "face": "panic",
+     "acting": "cracks at once, full confession",
+     "move": "shake"
+    },
+    {
+     "who": "bea",
+     "text": "Kuya Dan. Ano'ng ulam mo?",
+     "face": "suspicious",
+     "acting": "turning slowly, closing in",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Gulay.",
+     "face": "neutral",
+     "acting": "much too casual"
+    },
+    {
+     "who": "jopay",
+     "text": "Bakit po may mata 'yung gulay?",
+     "face": "worried",
+     "acting": "honest, curious",
+     "cut": {
+      "kind": "splash",
+      "text": "MAY MATA|ANG GULAY"
+     },
+     "sfx": "thud",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "May mata rin ang patatas.",
+     "face": "worried",
+     "acting": "quick, weak defense"
+    },
+    {
+     "who": "bea",
+     "text": "May buntot din, Kuya?",
+     "face": "deadpan",
+     "acting": "quiet, going for the kill",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "face": "panic",
+     "beat": 1.8,
+     "move": "stone",
+     "fx": "punch"
+    }
+   ],
+   "light": "day",
+   "card": "IMBESTIGASYON",
+   "music": "tense"
   },
   {
    "set": "interview",
@@ -106,21 +279,27 @@
     {
      "who": "dan",
      "face": "sideeye",
-     "beat": 1.0
+     "beat": 1.2
     },
     {
      "who": "dan",
      "text": "Galunggong 'yon. Luto ni Misis.",
      "face": "proud",
      "acting": "melting with pride",
-     "label": "umamin din"
+     "label": "umamin din",
+     "fx": "spotlight"
+    },
+    {
+     "who": "dan",
+     "text": "Alas kuwatro pa siya gising para do'n.",
+     "face": "shy",
+     "acting": "tender, almost a whisper"
     }
    ],
    "music": "off"
   },
   {
    "set": "pantry",
-   "light": "day",
    "cast": [
     "bea",
     "dan"
@@ -134,21 +313,84 @@
      "shot": "close"
     },
     {
+     "who": "dan",
+     "face": "worried",
+     "beat": 1.2,
+     "move": "shake",
+     "to": "bea"
+    },
+    {
      "who": "bea",
      "text": "Pahingi.",
      "face": "shy",
      "acting": "weak, defeated by hunger",
-     "shot": "close"
+     "shot": "close",
+     "pause": 0.6
     },
     {
      "who": "dan",
      "text": "May kanin din.",
      "face": "happy",
      "acting": "warm, generous"
+    },
+    {
+     "who": "bea",
+     "text": "Ang bango pala 'pag malapit!",
+     "face": "excited",
+     "acting": "total betrayal of her principles"
+    },
+    {
+     "who": "bea",
+     "face": "excited",
+     "beat": 1.4,
+     "move": "bounce",
+     "fx": "confetti"
     }
    ],
+   "light": "day",
    "music": "heart",
    "card": "12:15 PM"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "bea",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Sino na naman 'yon?!",
+     "face": "angry",
+     "acting": "at the end of his rope",
+     "call": true,
+     "to": "bea"
+    },
+    {
+     "who": "jopay",
+     "text": "Ate... ikaw po?",
+     "face": "shocked",
+     "acting": "betrayed, whispering",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Ocean breeze po, sir.",
+     "face": "grin",
+     "acting": "sweet, guilty, mouth full",
+     "label": "may baon na|galunggong",
+     "pause": 0.5
+    },
+    {
+     "who": "rico",
+     "face": "sigh",
+     "beat": 1.3,
+     "gesture": "headgrab"
+    }
+   ],
+   "light": "day",
+   "card": "KINABUKASAN"
   }
  ]
 }

@@ -6,7 +6,6 @@
  "scenes": [
   {
    "set": "office",
-   "light": "day",
    "cast": [
     "jopay",
     "dan"
@@ -17,7 +16,9 @@
      "text": "Kuya, ang lamig po.",
      "face": "sad",
      "acting": "shivering, teeth chattering",
-     "shot": "close"
+     "shot": "close",
+     "move": "shake",
+     "fx": "frost"
     },
     {
      "who": "dan",
@@ -46,6 +47,7 @@
      }
     }
    ],
+   "light": "day",
    "card": "9:00 AM"
   },
   {
@@ -59,7 +61,19 @@
      "text": "May jacket po ako. May kumot. May medyas.",
      "face": "deadpan",
      "acting": "counting her survival gear",
-     "label": "16 degrees|sa pwesto niya"
+     "label": "16 degrees|sa puwesto niya"
+    },
+    {
+     "who": "jopay",
+     "text": "Sa loob po ako ng ref nagpapainit.",
+     "face": "sad",
+     "acting": "sincere, shivering confession"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.3,
+     "move": "shake"
     }
    ],
    "music": "off"
@@ -78,8 +92,15 @@
     },
     {
      "who": "dan",
+     "text": "'Yung isa, para sa electric fan.",
+     "face": "sigh",
+     "acting": "perfectly serious",
+     "pause": 0.4
+    },
+    {
+     "who": "dan",
      "face": "camera",
-     "beat": 0.9,
+     "beat": 1.2,
      "gesture": "sip"
     }
    ],
@@ -87,7 +108,6 @@
   },
   {
    "set": "office",
-   "light": "day",
    "cast": [
     "bea",
     "rico",
@@ -96,7 +116,7 @@
    "lines": [
     {
      "who": "bea",
-     "text": "Sino'ng nagpatay ng aircon?!",
+     "text": "Sino'ng gumalaw ng aircon?!",
      "face": "angry",
      "acting": "furious, voice across the floor",
      "call": true,
@@ -109,32 +129,134 @@
     },
     {
      "who": "jopay",
+     "text": "Hindi po ako.",
+     "face": "grin",
+     "acting": "tiny voice, obviously lying"
+    },
+    {
+     "who": "jopay",
      "face": "sideeye",
-     "beat": 1.0,
-     "label": "hawak|ang remote"
+     "beat": 1.3,
+     "label": "hawak|ang remote",
+     "move": "sink"
+    },
+    {
+     "who": "rico",
+     "text": "Kalma! Mag-meeting tayo tungkol sa aircon.",
+     "face": "excited",
+     "acting": "solving nothing, very happily"
+    },
+    {
+     "who": "bea",
+     "face": "angry",
+     "beat": 1.4,
+     "fx": "steam"
     }
    ],
-   "hud": {
-    "who": "jopay",
-    "label": "TEMPERATURE",
-    "from": 95,
-    "to": 20
-   }
+   "light": "day",
+   "card": "11:00 AM"
   },
   {
    "set": "office",
-   "light": "dusk",
    "cast": [
     "dan",
+    "migs",
     "jopay"
    ],
    "lines": [
     {
      "who": "dan",
-     "face": "sad",
-     "beat": 1.0,
-     "shot": "close"
+     "text": "Sixteen.",
+     "face": "angry",
+     "acting": "cowboy at a duel",
+     "gesture": "point",
+     "to": "jopay"
     },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.3,
+     "fx": "frost",
+     "label": "nasa gitna"
+    },
+    {
+     "who": "jopay",
+     "text": "Thirty po.",
+     "face": "angry",
+     "acting": "polite but deadly",
+     "to": "dan"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.3,
+     "fx": "fire"
+    },
+    {
+     "who": "dan",
+     "text": "Sixteen!",
+     "face": "angry",
+     "acting": "louder, slamming the desk",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Thirty po!",
+     "face": "angry",
+     "acting": "screaming, still respectful",
+     "to": "dan",
+     "cut": {
+      "kind": "splash",
+      "text": "GALIT PERO|MAY PO"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Kalahati lang ng ilong ko ang may sipon.",
+     "face": "deadpan",
+     "acting": "stuffy nose, given up on life"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "fx": "dizzy"
+    }
+   ],
+   "light": "day",
+   "card": "2:00 PM",
+   "music": "tense"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "May pamaypay ako. May heat pack.",
+     "face": "deadpan",
+     "acting": "calm survivor showing her kit"
+    },
+    {
+     "who": "bea",
+     "text": "Depende kung sino'ng panalo.",
+     "face": "smug",
+     "acting": "practical, no loyalty at all",
+     "pause": 0.4
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "jopay",
+    "rico"
+   ],
+   "lines": [
     {
      "who": "jopay",
      "text": "Kuya, hati na lang po tayo. Twenty-four.",
@@ -146,26 +268,131 @@
      "text": "Sige. Twenty-four.",
      "face": "neutral",
      "acting": "a treaty is signed"
+    },
+    {
+     "who": "jopay",
+     "face": "excited",
+     "beat": 1.4,
+     "gesture": "cheer",
+     "fx": "confetti",
+     "move": "bounce"
+    },
+    {
+     "who": "rico",
+     "text": "Uy, nakita n'yo pala!",
+     "face": "happy",
+     "acting": "cheerful, walking in"
+    },
+    {
+     "who": "rico",
+     "text": "'Yung remote ng TV!",
+     "face": "excited",
+     "acting": "delighted, clueless",
+     "cut": {
+      "kind": "splash",
+      "text": "REMOTE|NG TV"
+     },
+     "sfx": "thud",
+     "pause": 0.4
+    },
+    {
+     "who": "dan",
+     "face": "shocked",
+     "beat": 1.8,
+     "move": "stone",
+     "fx": "crack"
+    },
+    {
+     "who": "jopay",
+     "text": "Kaya po pala lumilipat ang channel.",
+     "face": "worried",
+     "acting": "the mystery finally solved",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.2,
+     "gesture": "facepalm"
     }
    ],
+   "light": "dusk",
    "music": "heart",
    "card": "PEACE TALKS"
   },
   {
-   "set": "office",
-   "light": "night",
+   "set": "interview",
    "cast": [
-    "migs"
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Centralized ang aircon dito. Walang remote.",
+     "face": "neutral",
+     "acting": "casual, like common knowledge"
+    },
+    {
+     "who": "rico",
+     "face": "suspicious",
+     "beat": 1.0
+    },
+    {
+     "who": "rico",
+     "text": "Hindi ba nila alam?",
+     "face": "worried",
+     "acting": "slowly realizing",
+     "pause": 0.4
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "jopay",
+    "dan"
    ],
    "lines": [
     {
      "who": "migs",
-     "text": "Brownout. Uwian na!",
+     "text": "Brownout! Uwian na!",
      "face": "excited",
      "acting": "the happiest man alive",
-     "shot": "close"
+     "shot": "close",
+     "move": "jump"
+    },
+    {
+     "who": "migs",
+     "face": "excited",
+     "beat": 1.3,
+     "gesture": "cheer"
+    },
+    {
+     "who": "jopay",
+     "text": "Kuya... ang init po.",
+     "face": "sigh",
+     "acting": "fanning herself, defeated",
+     "to": "dan",
+     "pause": 0.5
+    },
+    {
+     "who": "dan",
+     "face": "shocked",
+     "beat": 1.0,
+     "to": "jopay"
+    },
+    {
+     "who": "dan",
+     "text": "Sa wakas.",
+     "face": "happy",
+     "acting": "deeply moved, finally understood",
+     "to": "jopay",
+     "pause": 0.6
     }
    ],
+   "light": "night",
    "card": "5 MINUTES LATER",
    "music": "light"
   }

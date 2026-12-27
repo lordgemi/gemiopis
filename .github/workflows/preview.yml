@@ -1,18 +1,46 @@
 name: Preview
-# Renders the episodes listed in preview/request.txt and saves them on the "preview" branch. Never posts anything.
+# Records and renders the episodes listed in preview/request.txt, one machine per episode, and saves them on the "preview" branch. Never posts anything.
 on:
   push:
     branches: [main]
     paths: [preview/request.txt]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: preview, cancel-in-progress: true }
+concurrency: { group: preview, cancel-in-progress: false }
 jobs:
-  preview:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { list: "${{ steps.v.outputs.list }}" }
+    env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg libcairo2 fontconfig
+          pip install -r requirements.txt
+      - id: v
+        name: Record the missing lines
+        run: |
+          set -o pipefail; mkdir -p out/voices
+          git fetch -q --depth 1 origin preview && git archive FETCH_HEAD voices | tar x -C out || true
+          rm -f out/voices/*.lite.wav
+          N=$(grep -oE '^[0-9]{3}' preview/request.txt); ok=""
+          python run.py voices $N 2>&1 | tee out/voices/log.txt || grep -q DailyLimit out/voices/log.txt || touch out/failed
+          for n in $N; do GEMINI_API_KEY=none python run.py ready $n && ok="$ok\"$n\"," ; done
+          echo "list=[${ok%,}]" >> "$GITHUB_OUTPUT"
+          [ -n "$ok" ] || echo "::notice::No episode has all its voices yet. Finished lines are saved."
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: voices, path: out/voices, retention-days: 5 }
+  render:
+    needs: voices
+    if: needs.voices.outputs.list != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    strategy: { fail-fast: false, matrix: { ep: "${{ fromJSON(needs.voices.outputs.list) }}" } }
+    env: { GEMINI_API_KEY: none }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,24 +49,23 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg libcairo2 fontconfig
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
           pip install -r requirements.txt
-      - name: Render
-        run: |
-          set -o pipefail; mkdir -p out
-          git fetch -q --depth 1 origin preview && mkdir -p out/voices && git archive FETCH_HEAD voices | tar x -C out || true
-          rm -f out/voices/*.lite.wav
-          [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY is missing from the repository secrets" | tee out/log.txt; exit 1; }
-          python run.py voices $(grep -oE '^[0-9]{3}' preview/request.txt) 2>&1 | tee -a out/log.txt || grep -q "DailyLimit" out/log.txt || exit 1
-          for n in $(grep -oE '^[0-9]{3}' preview/request.txt); do
-            if ! python run.py render $n 2>&1 | tee -a out/log.txt; then
-              grep -q "DailyLimit" out/log.txt || exit 1
-              echo "::notice::Gemini's free daily limit is used up. Finished episodes and voice lines are saved."; break   # expected, not a failure
-            fi
-          done
-      - name: Save to the preview branch
-        if: always()
-        run: |
-          mkdir -p /tmp/p && cp out/*.mp4 out/log.txt cast.json /tmp/p/ 2>/dev/null || true
-          mkdir -p /tmp/p/voices && cp out/voices/*.wav /tmp/p/voices/ 2>/dev/null || true
+      - uses: actions/download-artifact@v4
+        with: { name: voices, path: out/voices }
+      - run: python run.py render ${{ matrix.ep }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "ep-${{ matrix.ep }}", path: "out/${{ matrix.ep }}.mp4", retention-days: 5, compression-level: 0 }
+  save:
+    needs: [voices, render]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl }
+      - run: |
+          mkdir -p /tmp/p/voices; git fetch -q --depth 1 origin preview && git archive FETCH_HEAD | tar x -C /tmp/p || true
+          cp dl/voices/*.wav /tmp/p/voices/ 2>/dev/null || true; cp dl/voices/log.txt cast.json /tmp/p/ 2>/dev/null || true
+          cp dl/ep-*/*.mp4 /tmp/p/ 2>/dev/null || true
           cd /tmp/p && git init -q -b preview && git config user.name episode-bot && git config user.email episode-bot@users.noreply.github.com
           git add -A && git commit -qm "Preview" --allow-empty
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview

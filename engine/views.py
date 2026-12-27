@@ -115,6 +115,7 @@ def extra_view(c,i,t,rel,look_front):
 
 def person(c,k,sx,sy,sc,t,F,relh,relb,camp,m=0.,wide=.5,talk=0.,look=(0,0),pit=0.,blink=0.,pop=0.,ges=None,g=0.,standing=False,roll=0.,seed=0):
     """k at screen point sx,sy (head centre); relh / relb = head and body turn seen from this camera, radians"""
+    if ges in act.NEW: w=min(1,g*1.4); relh+=(max(-.55,min(.55,relh))-relh)*w; relb+=(max(-.4,min(.4,relb))-relb)*w   # both hands are only drawn from the front
     s=SPEC[k]; amp={"rico":1.7,"bea":1.1,"jopay":1.2,"migs":.7,"dan":.55}[k]; br=math.sin(t*2.1+seed)*4
     ah,ab=abs(relh),abs(relb); sg=1 if relh>=0 else -1; sb=1 if relb>=0 else -1; vh="f" if ah<1.02 else "s" if ah<2.2 else "b"; vb="f" if ab<.80 else "s" if ab<2.25 else "b"
     c.save(); c.translate(sx,sy); c.rotate(roll); c.scale(sc,sc); c.translate(0,520); c.scale(1-.045*pop,1+.06*pop); c.translate(0,-520); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)

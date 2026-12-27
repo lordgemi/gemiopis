@@ -15,7 +15,9 @@
     {
      "who": "migs",
      "text": "Yes! Uwian na!",
-     "face": "excited"
+     "face": "excited",
+     "move": "bounce",
+     "gesture": "cheer"
     },
     {
      "who": "bea",
@@ -57,7 +59,8 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.05
+     "beat": 1.4,
+     "move": "slump"
     }
    ],
    "hud": {
@@ -118,12 +121,34 @@
     {
      "who": "migs",
      "face": "shocked",
-     "beat": 0.8
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "lightning"
     },
     {
      "who": "dan",
      "face": "eyeroll",
-     "beat": 0.85
+     "beat": 0.9
+    },
+    {
+     "who": "migs",
+     "text": "Sir, Sabado po bukas.",
+     "face": "worried",
+     "to": "rico",
+     "acting": "small, hopeful, already losing"
+    },
+    {
+     "who": "rico",
+     "text": "Perfect! Walang istorbo!",
+     "face": "excited",
+     "to": "migs",
+     "acting": "delighted, completely missing the point"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "move": "stone"
     }
    ],
    "wide": true,
@@ -144,7 +169,8 @@
     {
      "who": "dan",
      "text": "Wala pa akong nakitang small change na small.",
-     "face": "sad"
+     "face": "sad",
+     "fx": "spotlight"
     },
     {
      "who": "dan",
@@ -218,7 +244,60 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.3
+     "beat": 1.6,
+     "fx": "soul"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "migs"
+   ],
+   "card": "SATURDAY, 1:15 AM",
+   "music": "light",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Tapos na! Lahat ng forty-seven!",
+     "face": "excited",
+     "move": "dance",
+     "fx": "confetti",
+     "acting": "exhausted but euphoric, voice cracking"
+    },
+    {
+     "who": "migs",
+     "face": "happy",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "msgs": [
+       [
+        "bea",
+        "Migs! Good news!",
+        0.3
+       ],
+       [
+        "bea",
+        "'Yung one field?",
+        1.0
+       ],
+       [
+        "bea",
+        "Optional lang pala.",
+        1.8
+       ]
+      ],
+      "status": "online",
+      "with": "bea"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.7,
+     "move": "faint"
     }
    ]
   },
@@ -240,7 +319,8 @@
     {
      "who": "migs",
      "face": "shy",
-     "beat": 1.2
+     "beat": 1.4,
+     "fx": "hearts"
     }
    ],
    "music": "tense"
@@ -267,6 +347,23 @@
      "text": "Next question.",
      "face": "shy",
      "pause": 0.7
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 0.8
+    },
+    {
+     "who": "bea",
+     "text": "Small approval lang naman 'yon.",
+     "face": "shy",
+     "acting": "slips out quietly, then instantly regrets it"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.4,
+     "move": "sink"
     }
    ],
    "music": "off"

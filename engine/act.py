@@ -73,6 +73,7 @@ def mouth(c,k,F,m,wide):
         if abs(a)>4: q=1 if a>0 else -1; ye=yr if a>0 else yl; c.move_to(q*(w*.82+3),ye-9); c.line_to(q*(w*.82+6),ye+7); stroke(c,6)
     if k=="dan": c.move_to(0,46); c.curve_to(-34,36,-74,54,-80,86); c.curve_to(-50,68,-20,68,0,64); c.curve_to(20,68,50,68,80,86); c.curve_to(74,54,34,36,0,46); c.close_path(); fill(c,"#6B6570",6)
 
+NEW={"headgrab","cheer","shrug","cross","point"}
 def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.,blink=0.,pop=0.,gesture=None,g=0.,props=True,seed=None):
     """x,y = head centre at rest; yaw -1..1 turns the head; pop = quick surprise bounce; gesture g = 0..1"""
     s=SPEC[k]; seed=sum(map(ord,k)) if seed is None else seed; yaw=max(-1.15,min(1.15,yaw+F["yaw"])); pit=max(-1,min(1,pit+F["pit"]))
@@ -82,11 +83,11 @@ def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.
     bob=talking*math.sin(t*7.3+seed)*7*amp-m*8*amp-pop*26+F["sh"]*.5+pit*8; tilt=talking*math.sin(t*3.7+seed)*.05*amp+math.sin(t*.9+seed)*.012+F["tilt"]+yaw*.05
     c.save(); c.translate(0,br+bob); c.rotate(tilt); c.translate(-yaw*13,0); D.hair_back(c,k); c.restore()
     c.save(); c.translate(0,br*.6+F["sh"]-pop*12); D.body(c,k,s)
-    if props and k=="dan":
+    if props and k=="dan" and gesture not in NEW:
         sip=g if gesture=="sip" else 0; hx,hy=205-sip*120,400-sip*165; arm(c,k,s,240,330,hx+20,hy+60)
         rr(c,hx-56,hy-150,112,250,22); fill(c,"#3FA7D6"); rr(c,hx-64,hy-172,128,40,14); fill(c,"#1D3557")
         c.move_to(hx-8,hy-172); c.line_to(hx-22,hy-250); stroke(c,13); c.move_to(hx-8,hy-172); c.line_to(hx-22,hy-250); stroke(c,7,"#F25F5C"); hand(c,hx+34,hy+10,s,1.5)
-    if props and k=="jopay" and gesture not in("call","facepalm"):
+    if props and k=="jopay" and gesture not in("call","facepalm") and gesture not in NEW:
         rr(c,-112,470,224,190,14); fill(c,"#7BC8A4"); rr(c,-78,500,156,44,8); fill(c,"#ffffff",5); hand(c,-96,590,s,1.4); hand(c,96,590,s,-1.4)
     if gesture is None and props and talking>.03 and k in("rico","bea","migs"):
         gg=math.sin(t*6.1)*24*talking; yy=590-talking*(230 if k=="rico" else 150 if k=="bea" else 90); xx=s["sh"]+(30 if k!="rico" else 45)
@@ -98,6 +99,20 @@ def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.
         e=g*g*(3-2*g)
         if gesture=="call":
             for q in((1,-1) if k!="dan" else(-1,)): hx,hy=q*(s["hw"]*.62)+yaw*24,112+(1-e)*380+bob; arm(c,k,s,q*s["sh"]*.86,340,q*abs(hx)*1.1,hy+20); hand(c,hx,hy,s,-q*.5)
+        low=(1-e)*420
+        if gesture=="headgrab":
+            for q in(1,-1): hx,hy=q*(s["hw"]*.98)+math.sin(t*30+q)*3,-78+low+bob; arm(c,k,s,q*s["sh"]*.86,340,q*abs(hx)*1.55,hy+70); c.save(); c.translate(hx,hy); c.scale(1.25,1.25); hand(c,0,0,s,-q*.55); c.restore()
+        if gesture=="cheer":
+            for q in(1,-1): hx,hy=q*(s["hw"]+130)+math.sin(t*13)*16,-130+low+math.cos(t*13+q)*18; arm(c,k,s,q*s["sh"]*.86,350,hx,hy+40); c.save(); c.translate(hx,hy); c.scale(1.2,1.2); hand(c,0,0,s,q*.3); c.restore()
+        if gesture=="shrug":
+            for q in(1,-1): hx,hy=q*(s["sh"]+105),250+low*.5-abs(math.sin(t*4))*10; arm(c,k,s,q*s["sh"]*.86,350,hx-q*20,hy+30); c.save(); c.translate(hx,hy); c.scale(1.25,1.25); hand(c,0,0,s,q*1.25); c.restore()
+        if gesture=="cross":
+            for q in(-1,1):
+                yy=low*.6; hx=-q*s["sh"]*.52; hy=430+yy+(24 if q>0 else 0)
+                for lw,col in((94,INK),(78,D.SLEEVE[k])): c.move_to(q*s["sh"]*.90,335+yy); c.curve_to(q*s["sh"]*1.28,560+yy,q*s["sh"]*.9,540+yy,hx,hy); stroke(c,lw,col)
+                hand(c,hx-q*14,hy-8,s,-q*1.3)
+        if gesture=="point":
+            hx,hy=150,265+low+math.sin(t*9)*6; arm(c,k,s,s["sh"]*.86,350,hx+50,hy+50); c.save(); c.translate(hx,hy); c.scale(1.5,1.5); rr(c,-70,-26,64,27,13); fill(c,s["skin"]); hand(c,14,0,s,1.45); c.restore()
         if gesture=="facepalm": hx,hy=(-34 if k=="dan" else 34),-2+(1-e)*430+bob; q=-1 if k=="dan" else 1; arm(c,k,s,q*s["sh"]*.86,340,q*110,hy+110); c.save(); c.translate(hx,hy); c.scale(1.35,1.35); hand(c,0,0,s,-q*.35); c.restore()
     c.restore()
 

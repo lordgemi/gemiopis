@@ -11,6 +11,14 @@
     "rico",
     "migs"
    ],
+   "card": "MONDAY, 8:01 AM",
+   "warning": "PARATING ANG PM",
+   "hud": {
+    "who": "migs",
+    "label": "LAKAS NI MIGS",
+    "from": 100,
+    "to": 60
+   },
    "lines": [
     {
      "who": "rico",
@@ -40,20 +48,15 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.0
+     "beat": 1.5,
+     "move": "slump",
+     "fx": "gloom"
     }
-   ],
-   "card": "MONDAY, 8:01 AM",
-   "warning": "PARATING ANG PM",
-   "hud": {
-    "who": "migs",
-    "label": "LAKAS NI MIGS",
-    "from": 100,
-    "to": 30
-   }
+   ]
   },
   {
    "set": "interview",
+   "music": "off",
    "cast": [
     "migs"
    ],
@@ -71,8 +74,7 @@
      "acting": "quiet despair",
      "label": "Lunes|pa lang"
     }
-   ],
-   "music": "off"
+   ]
   },
   {
    "set": "meeting",
@@ -93,7 +95,9 @@
     {
      "who": "rico",
      "face": "shocked",
-     "beat": 1.1
+     "beat": 1.6,
+     "fx": "lightning",
+     "move": "recoil"
     },
     {
      "who": "rico",
@@ -104,7 +108,118 @@
     {
      "who": "dan",
      "face": "sigh",
-     "beat": 1.0
+     "beat": 1.2,
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "card": "2:30 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "'Pag red, urgent. 'Pag mas red, mas urgent.",
+     "face": "proud",
+     "acting": "explaining a genius system"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, naubos na po 'yung red.",
+     "face": "worried",
+     "acting": "innocent status report"
+    },
+    {
+     "who": "rico",
+     "text": "E 'di Priority Zero!",
+     "face": "excited",
+     "acting": "eureka, inventing it now",
+     "gesture": "point",
+     "cut": {
+      "kind": "splash",
+      "text": "BAGONG LEVEL|UNLOCKED"
+     }
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 1.4,
+     "gesture": "cross"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, ano po ang hindi urgent?",
+     "face": "happy",
+     "acting": "sweet, sincerely curious"
+    },
+    {
+     "who": "rico",
+     "face": "suspicious",
+     "beat": 1.7,
+     "fx": "crickets"
+    },
+    {
+     "who": "rico",
+     "text": "Ah! 'Yung overtime pay n'yo.",
+     "face": "happy",
+     "acting": "cheerful, relieved to find one",
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.5,
+     "move": "stone",
+     "fx": "frost"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "light": "day",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya, hinahanap po kayo ni Sir! Urgent daw!",
+     "face": "panic",
+     "acting": "rushing in, out of breath",
+     "move": "jump"
+    },
+    {
+     "who": "dan",
+     "text": "Upo ka. Hintay tayo ng ten minutes.",
+     "face": "deadpan",
+     "acting": "unhurried, ancient wisdom"
+    },
+    {
+     "who": "dan",
+     "face": "deadpan",
+     "beat": 1.5,
+     "gesture": "sip"
+    },
+    {
+     "who": "jopay",
+     "text": "Ay. Okay na raw po.",
+     "face": "shocked",
+     "acting": "reading her phone, amazed",
+     "sfx": "ding"
+    },
+    {
+     "who": "dan",
+     "text": "Eighty percent ng urgent, gumagaling mag-isa.",
+     "face": "smug",
+     "acting": "serene, like a family doctor",
+     "label": "fifteen years|of research"
     }
    ]
   },
@@ -115,7 +230,22 @@
     "migs",
     "rico"
    ],
+   "card": "11:47 PM",
+   "music": "tense",
+   "hud": {
+    "who": "migs",
+    "label": "LAKAS NI MIGS",
+    "from": 20,
+    "to": 0
+   },
    "lines": [
+    {
+     "who": "migs",
+     "face": "angry",
+     "beat": 1.6,
+     "move": "shake",
+     "fx": "fire"
+    },
     {
      "who": "migs",
      "text": "Sir, tapos na po 'yung urgent.",
@@ -128,17 +258,90 @@
      "who": "rico",
      "text": "Ay! Next month pa pala 'yon.",
      "face": "grin",
-     "acting": "casual, chuckling nervously",
-     "sfx": "thud"
+     "acting": "casual, chuckling nervously"
     },
     {
      "who": "migs",
      "face": "camera",
      "beat": 2.3,
      "define": "URGENT|(pang-uri)|Next month/pa pala."
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.7,
+     "move": "faint",
+     "fx": "soul"
     }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "migs",
+    "rico"
    ],
-   "card": "11:47 PM"
+   "card": "NEXT MONTH",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Sir! Next month na! 'Yung urgent po!",
+     "face": "excited",
+     "acting": "finally, his big moment",
+     "move": "bounce"
+    },
+    {
+     "who": "rico",
+     "text": "Ay, cancelled na 'yon.",
+     "face": "grin",
+     "acting": "breezy, already walking away",
+     "cut": {
+      "kind": "splash",
+      "text": "SALAMAT|SA LAHAT"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.6,
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "music": "off",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Tinanong ko rin ang client kung alin ang urgent.",
+     "face": "worried",
+     "acting": "tired, honest for once"
+    },
+    {
+     "who": "rico",
+     "face": "sad",
+     "beat": 1.1
+    },
+    {
+     "who": "rico",
+     "text": "Lahat daw.",
+     "face": "sad",
+     "acting": "small, defeated",
+     "pause": 0.6
+    },
+    {
+     "who": "rico",
+     "face": "camera",
+     "beat": 1.7,
+     "fx": "spotlight",
+     "move": "slump"
+    }
+   ]
   }
  ]
 }

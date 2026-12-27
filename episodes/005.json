@@ -11,11 +11,18 @@
     "migs",
     "bea"
    ],
+   "card": "10:00 AM",
+   "hud": {
+    "who": "migs",
+    "label": "PASENSYA NI MIGS",
+    "from": 100,
+    "to": 60
+   },
    "lines": [
     {
      "who": "migs",
      "face": "suspicious",
-     "beat": 2.6,
+     "beat": 2.4,
      "cut": {
       "kind": "chat",
       "with": "bea",
@@ -23,11 +30,11 @@
        [
         "bea",
         "Hi Migs",
-        0.4
+        0.3
        ]
       ],
-      "typing": 1.1,
-      "status": "online"
+      "status": "online",
+      "typing": 1.0
      }
     },
     {
@@ -43,14 +50,7 @@
      "beat": 2.2,
      "define": "HI|(pandiwa)|Bitag./Huwag sasagot."
     }
-   ],
-   "card": "10:00 AM",
-   "hud": {
-    "who": "migs",
-    "label": "PASENSYA NI MIGS",
-    "from": 100,
-    "to": 60
-   }
+   ]
   },
   {
    "set": "office",
@@ -59,11 +59,12 @@
     "migs",
     "bea"
    ],
+   "card": "10:45 AM",
    "lines": [
     {
      "who": "migs",
      "face": "camera",
-     "beat": 2.8,
+     "beat": 2.7,
      "cut": {
       "kind": "chat",
       "with": "bea",
@@ -81,11 +82,11 @@
        [
         "bea",
         "Busy ka?",
-        0.9
+        0.8
        ]
       ],
-      "typing": 1.5,
-      "status": "online"
+      "status": "online",
+      "typing": 1.4
      }
     },
     {
@@ -95,9 +96,70 @@
      "acting": "dead inside",
      "shot": "close",
      "label": "binabantayan|ang typing"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.4,
+     "move": "shake"
     }
+   ]
+  },
+  {
+   "set": "pantry",
+   "light": "day",
+   "cast": [
+    "migs",
+    "dan"
    ],
-   "card": "10:45 AM"
+   "card": "12:15 PM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Kuya, nag-hi si Bea.",
+     "face": "worried",
+     "acting": "confessing something serious"
+    },
+    {
+     "who": "dan",
+     "text": "Sumagot ka?",
+     "face": "suspicious",
+     "acting": "low, alarmed, like a doctor"
+    },
+    {
+     "who": "migs",
+     "text": "Opo.",
+     "face": "shy",
+     "acting": "tiny, ashamed"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.4,
+     "gesture": "facepalm",
+     "fx": "lightning"
+    },
+    {
+     "who": "dan",
+     "text": "May nag-hi rin sa akin noong twenty fourteen.",
+     "face": "sad",
+     "acting": "old war story, slow"
+    },
+    {
+     "who": "dan",
+     "text": "Naghihintay pa rin ako.",
+     "face": "camera",
+     "acting": "haunted whisper",
+     "pause": 0.6
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.5,
+     "gesture": "sip",
+     "fx": "bw"
+    }
+   ]
   },
   {
    "set": "office",
@@ -106,6 +168,83 @@
     "migs",
     "bea"
    ],
+   "card": "1:30 PM",
+   "lines": [
+    {
+     "who": "migs",
+     "face": "excited",
+     "beat": 3.0,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "May tanong ako",
+        0.3
+       ],
+       [
+        "migs",
+        "Ano yun??",
+        0.9
+       ],
+       [
+        "bea",
+        "Wait lang, lunch",
+        1.8
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "angry",
+     "beat": 1.6,
+     "fx": "steam",
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "music": "off",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Hinanda ko na lahat ng posibleng sagot.",
+     "face": "deadpan",
+     "acting": "exhausted but thorough"
+    },
+    {
+     "who": "migs",
+     "text": "Pati capital ng Mongolia.",
+     "face": "camera",
+     "acting": "dead serious",
+     "pause": 0.5,
+     "label": "Ulaanbaatar|(in case)"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "migs",
+    "bea",
+    "dan"
+   ],
+   "card": "3:20 PM",
+   "music": "tense",
+   "hud": {
+    "who": "migs",
+    "label": "PASENSYA NI MIGS",
+    "from": 30,
+    "to": 0
+   },
    "lines": [
     {
      "who": "migs",
@@ -123,12 +262,27 @@
     {
      "who": "bea",
      "face": "shocked",
-     "beat": 0.8
+     "beat": 1.2,
+     "move": "jump"
+    },
+    {
+     "who": "bea",
+     "text": "Huwag kang sumigaw. I-chat mo na lang.",
+     "face": "deadpan",
+     "acting": "calm, mildly offended"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.6,
+     "move": "stone",
+     "fx": "crack"
     }
    ]
   },
   {
    "set": "interview",
+   "music": "off",
    "cast": [
     "bea"
    ],
@@ -143,10 +297,9 @@
     {
      "who": "bea",
      "face": "sideeye",
-     "beat": 0.8
+     "beat": 1.0
     }
-   ],
-   "music": "off"
+   ]
   },
   {
    "set": "office",
@@ -155,11 +308,12 @@
     "migs",
     "bea"
    ],
+   "card": "5:59 PM",
    "lines": [
     {
      "who": "migs",
      "face": "panic",
-     "beat": 3.0,
+     "beat": 2.8,
      "cut": {
       "kind": "chat",
       "with": "bea",
@@ -172,7 +326,7 @@
        [
         "bea",
         "Small change lang",
-        1.4
+        1.3
        ]
       ],
       "status": "online"
@@ -181,10 +335,120 @@
     {
      "who": "migs",
      "face": "sigh",
-     "beat": 1.2
+     "beat": 1.7,
+     "move": "slump",
+     "fx": "dizzy"
     }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "migs",
+    "bea"
    ],
-   "card": "5:59 PM"
+   "card": "6:03 PM",
+   "music": "heart",
+   "lines": [
+    {
+     "who": "migs",
+     "face": "suspicious",
+     "beat": 2.6,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "Small change lang",
+        0.1
+       ],
+       [
+        "bea",
+        "Sabay tayo kumain?",
+        0.5
+       ],
+       [
+        "bea",
+        "(message deleted)",
+        1.6
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Bea, ano 'yung binura mo?",
+     "face": "suspicious",
+     "acting": "soft, suddenly wide awake",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Ha? Wala! Small change nga lang!",
+     "face": "panic",
+     "acting": "caught, talking too fast",
+     "to": "migs"
+    },
+    {
+     "who": "bea",
+     "face": "shy",
+     "beat": 1.5,
+     "fx": "hearts",
+     "gesture": "headgrab"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "bea",
+    "migs"
+   ],
+   "card": "6:04 PM",
+   "lines": [
+    {
+     "who": "bea",
+     "face": "suspicious",
+     "beat": 2.4,
+     "cut": {
+      "kind": "chat",
+      "with": "migs",
+      "msgs": [
+       [
+        "migs",
+        "Hi Bea",
+        0.3
+       ]
+      ],
+      "status": "online",
+      "typing": 1.0
+     }
+    },
+    {
+     "who": "bea",
+     "text": "Hi, ano?",
+     "face": "worried",
+     "acting": "nervous, dying to know",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "text": "Wait lang. Lunch.",
+     "face": "smug",
+     "acting": "slow, sweet revenge"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.5,
+     "move": "shake",
+     "fx": "punch"
+    }
+   ]
   }
  ]
 }

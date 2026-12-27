@@ -11,6 +11,8 @@
     "rico",
     "jopay"
    ],
+   "card": "DAY 5",
+   "wide": true,
    "lines": [
     {
      "who": "rico",
@@ -39,16 +41,22 @@
     },
     {
      "who": "jopay",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "punch"
+    },
+    {
+     "who": "jopay",
      "face": "panic",
      "beat": 2.2,
      "define": "VOLUNTARY|(pang-uri)|Sapilitan,/pero nakangiti."
     }
-   ],
-   "card": "DAY 5",
-   "wide": true
+   ]
   },
   {
    "set": "interview",
+   "music": "off",
    "cast": [
     "jopay"
    ],
@@ -63,10 +71,49 @@
     {
      "who": "jopay",
      "face": "camera",
-     "beat": 0.9
+     "beat": 1.0
     }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "jopay"
    ],
-   "music": "off"
+   "card": "DAY 6",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "May costume ka na! Christmas tree!",
+     "face": "proud",
+     "acting": "unveiling a masterpiece",
+     "gesture": "cheer"
+    },
+    {
+     "who": "jopay",
+     "text": "Umiilaw po?",
+     "face": "worried",
+     "acting": "dreading the answer"
+    },
+    {
+     "who": "rico",
+     "text": "Siyempre! De-saksak.",
+     "face": "excited",
+     "acting": "proud of the engineering",
+     "cut": {
+      "kind": "splash",
+      "text": "MAY KASAMANG|EXTENSION"
+     }
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.6,
+     "move": "stone"
+    }
+   ]
   },
   {
    "set": "pantry",
@@ -91,30 +138,87 @@
     {
      "who": "dan",
      "face": "camera",
-     "beat": 1.0,
-     "gesture": "sip"
+     "beat": 1.5,
+     "gesture": "sip",
+     "fx": "bw"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "jopay",
+    "bea",
+    "dan"
+   ],
+   "card": "DAY 7, 9:00 PM",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "jopay",
+     "face": "cringe",
+     "beat": 1.8,
+     "move": "dance",
+     "fx": "dizzy"
+    },
+    {
+     "who": "bea",
+     "text": "Ulitin! Ang Christmas tree, hindi napapagod!",
+     "face": "angry",
+     "acting": "ruthless dance coach, clapping",
+     "gesture": "point"
+    },
+    {
+     "who": "jopay",
+     "text": "Ate, saan po galing 'yung steps?",
+     "face": "worried",
+     "acting": "out of breath"
+    },
+    {
+     "who": "bea",
+     "text": "Sa VHS ni Kuya Dan.",
+     "face": "smug",
+     "acting": "casually dropping a bomb",
+     "sfx": "thud",
+     "label": "may kopya|ang buong HR"
+    },
+    {
+     "who": "dan",
+     "face": "panic",
+     "beat": 1.7,
+     "move": "faint",
+     "fx": "lightning"
     }
    ]
   },
   {
    "set": "interview",
+   "music": "off",
    "cast": [
-    "rico"
+    "migs"
    ],
    "lines": [
     {
-     "who": "rico",
-     "text": "Tradition 'yan. Pampa-bonding!",
-     "face": "proud",
-     "acting": "salesy, convinced"
+     "who": "migs",
+     "text": "Ako, nag-robot dance noong newbie ako.",
+     "face": "deadpan",
+     "acting": "completely monotone"
     },
     {
-     "who": "rico",
-     "face": "grin",
-     "beat": 0.7
+     "who": "migs",
+     "text": "Akala nila, hindi pa ako nagsisimula.",
+     "face": "sad",
+     "acting": "flat, quietly hurt",
+     "pause": 0.6
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "fx": "spotlight"
     }
-   ],
-   "music": "off"
+   ]
   },
   {
    "set": "office",
@@ -123,6 +227,7 @@
     "jopay",
     "rico"
    ],
+   "card": "NEXT DAY",
    "lines": [
     {
      "who": "jopay",
@@ -142,13 +247,105 @@
      }
     },
     {
+     "who": "rico",
+     "face": "panic",
+     "beat": 1.5,
+     "move": "shake",
+     "gesture": "headgrab"
+    },
+    {
      "who": "jopay",
      "text": "Pampa-bonding po.",
      "face": "happy",
      "acting": "innocent, victorious"
     }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
+    "rico",
+    "jopay",
+    "dan"
    ],
-   "card": "NEXT DAY"
+   "card": "CHRISTMAS PARTY",
+   "wide": true,
+   "lines": [
+    {
+     "who": "rico",
+     "face": "proud",
+     "beat": 2.0,
+     "move": "dance",
+     "fx": "confetti"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.0
+    },
+    {
+     "who": "dan",
+     "text": "Sir, kanina pa tapos ang kanta.",
+     "face": "deadpan",
+     "acting": "dry, very tired"
+    },
+    {
+     "who": "rico",
+     "text": "Encore!",
+     "face": "excited",
+     "acting": "breathless, having his best night ever",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "music": "off",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Ten years ko nang hinihintay na may magyaya.",
+     "face": "shy",
+     "acting": "sincere, small, touched"
+    },
+    {
+     "who": "rico",
+     "face": "sad",
+     "beat": 1.2
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "music": "off",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "May bagong hire po sa Monday.",
+     "face": "smug",
+     "acting": "sweet voice, evil plan"
+    },
+    {
+     "who": "jopay",
+     "text": "Kasya po sa kanya 'yung Christmas tree.",
+     "face": "grin",
+     "acting": "delighted, slightly sinister",
+     "pause": 0.6
+    },
+    {
+     "who": "jopay",
+     "face": "smug",
+     "beat": 1.3,
+     "move": "lean"
+    }
+   ]
   }
  ]
 }

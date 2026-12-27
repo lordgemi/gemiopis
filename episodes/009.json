@@ -1,12 +1,11 @@
 {
  "id": "009",
  "title": "Naka-mute",
- "ask2": "Gaano katagal ka nang mute?",
+ "ask2": "Gaano katagal kang mute?",
  "caption": "\"Sir, naka-mute po kayo.\" Pang-ilang beses na ngayong araw? 🔇 #opisnanaman #officelife #corporatehumor #pinoymemes",
  "scenes": [
   {
    "set": "meeting",
-   "light": "day",
    "cast": [
     "rico",
     "migs",
@@ -16,9 +15,10 @@
     {
      "who": "rico",
      "face": "excited",
-     "beat": 2.4,
+     "beat": 2.0,
      "mouth": true,
-     "shot": "close"
+     "shot": "close",
+     "label": "20 minutes na"
     },
     {
      "who": "migs",
@@ -29,23 +29,35 @@
     {
      "who": "rico",
      "face": "proud",
-     "beat": 1.6,
+     "beat": 1.7,
      "mouth": true,
      "shot": "close",
-     "label": "20 minutes na"
+     "gesture": "cheer"
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 1.5,
+     "fx": "crickets"
     },
     {
      "who": "migs",
      "text": "Sir, naka-mute po kayo.",
      "face": "deadpan",
      "acting": "flat, zero energy"
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "stone"
     }
    ],
+   "light": "day",
    "card": "WEEKLY CALL"
   },
   {
    "set": "meeting",
-   "light": "day",
    "cast": [
     "rico",
     "migs",
@@ -60,10 +72,11 @@
     },
     {
      "who": "bea",
-     "text": "Wala po. Buo.",
+     "text": "Wala po. As in wala.",
      "face": "smug",
      "acting": "sweetly savage",
-     "shot": "close"
+     "shot": "close",
+     "gesture": "shrug"
     },
     {
      "who": "rico",
@@ -77,11 +90,26 @@
      "sfx": "thud"
     },
     {
+     "who": "bea",
+     "text": "Puwede pong summary na lang?",
+     "face": "worried",
+     "acting": "pleading politely",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Puwede! Pagkatapos nito.",
+     "face": "happy",
+     "acting": "generous, missing the point"
+    },
+    {
      "who": "migs",
      "face": "sigh",
-     "beat": 1.1
+     "beat": 1.5,
+     "move": "slump"
     }
-   ]
+   ],
+   "light": "day"
   },
   {
    "set": "interview",
@@ -93,7 +121,8 @@
      "who": "migs",
      "text": "Alam ko na sa simula pa lang.",
      "face": "smug",
-     "acting": "confessing with pleasure"
+     "acting": "confessing with pleasure",
+     "fx": "spotlight"
     },
     {
      "who": "migs",
@@ -107,7 +136,6 @@
   },
   {
    "set": "meeting",
-   "light": "day",
    "cast": [
     "rico",
     "dan",
@@ -126,28 +154,235 @@
      "who": "dan",
      "text": "Jopay. Mute.",
      "face": "deadpan",
-     "acting": "gentle, one word at a time"
+     "acting": "gentle, one word at a time",
+     "to": "jopay"
     },
     {
      "who": "jopay",
      "face": "panic",
-     "beat": 0.9
+     "beat": 1.2,
+     "move": "jump",
+     "gesture": "headgrab"
     },
     {
      "who": "jopay",
-     "text": "Ay! Sorry po! Wala na, nakalimutan ko na.",
+     "text": "Ay, sorry po! Hala, nakalimutan ko na.",
      "face": "worried",
      "acting": "flustered, idea gone"
+    }
+   ],
+   "light": "day",
+   "card": "10:40 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sa idea ko po, tapos na sana tayo bukas.",
+     "face": "sad",
+     "acting": "mourning a lost miracle"
+    },
+    {
+     "who": "jopay",
+     "text": "Ano nga po ba 'yon?",
+     "face": "worried",
+     "acting": "searching the ceiling",
+     "pause": 0.5
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.0
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "bea",
+    "migs",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Ang cute ni Migs 'pag inaantok.",
+     "face": "shy",
+     "acting": "dreamy, talking to herself",
+     "shot": "close",
+     "label": "akala niya|naka-mute siya"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.4,
+     "fx": "hearts"
     },
     {
      "who": "rico",
-     "face": "excited",
+     "text": "Bea. Naka-unmute ka.",
+     "face": "deadpan",
+     "acting": "slow, awkward, careful",
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "NAKA-|UNMUTE!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
      "beat": 1.8,
+     "move": "faint",
+     "fx": "lightning"
+    },
+    {
+     "who": "bea",
+     "text": "Ibang Migs 'yon!",
+     "face": "panic",
+     "acting": "desperate, too loud"
+    },
+    {
+     "who": "rico",
+     "text": "Iisa lang ang Migs natin.",
+     "face": "suspicious",
+     "acting": "counting in his head, puzzled"
+    },
+    {
+     "who": "bea",
+     "text": "Next agenda na po, sir! Please!",
+     "face": "cringe",
+     "acting": "begging for her life"
+    }
+   ],
+   "light": "day",
+   "card": "11:15 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Ang sabi ko, mute. Hindi cute.",
+     "face": "deadpan",
+     "acting": "very firm press statement"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 1.4,
+     "fx": "steam"
+    },
+    {
+     "who": "bea",
+     "text": "Choppy lang kayo.",
+     "face": "sideeye",
+     "acting": "defensive mumble"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Naka-record 'yung call.",
+     "face": "smug",
+     "acting": "quiet triumph"
+    },
+    {
+     "who": "migs",
+     "face": "happy",
+     "beat": 1.5,
+     "move": "dance"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "dan",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Okay, eto na ang good news!",
+     "face": "excited",
+     "acting": "big drum-roll energy"
+    },
+    {
+     "who": "rico",
+     "face": "happy",
+     "beat": 2.0,
      "mouth": true,
      "shot": "close",
-     "label": "mute ulit"
+     "label": "half day raw|ngayon"
+    },
+    {
+     "who": "dan",
+     "text": "Sasabihin ba nating naka-mute siya?",
+     "face": "sideeye",
+     "acting": "low, out of the corner of his mouth",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Twenty minutes pa.",
+     "face": "happy",
+     "acting": "serene, eyes half closed"
+    },
+    {
+     "who": "dan",
+     "face": "smug",
+     "beat": 1.3,
+     "gesture": "sip"
     }
-   ]
+   ],
+   "light": "day",
+   "card": "11:59 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Pinag-half day ko sila. Walang umuwi!",
+     "face": "shocked",
+     "acting": "amazed, a bit emotional"
+    },
+    {
+     "who": "rico",
+     "text": "Ang sisipag nila.",
+     "face": "proud",
+     "acting": "choked up with pride",
+     "pause": 0.4
+    },
+    {
+     "who": "rico",
+     "face": "proud",
+     "beat": 1.2
+    }
+   ],
+   "music": "off"
   }
  ]
 }
