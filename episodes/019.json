@@ -14,7 +14,6 @@
    "light": "day",
    "card": "9:58 AM",
    "wide": true,
-   "warning": "MAY BISITA!",
    "lines": [
     {
      "who": "rico",
@@ -40,7 +39,7 @@
      "to": "migs",
      "cut": {
       "kind": "splash",
-      "text": "BUSY KA NGA|PANGIT NAMAN"
+      "text": "KULANG SA|ACTING"
      },
      "sfx": "thud"
     },
@@ -145,7 +144,7 @@
     },
     {
      "who": "dan",
-     "text": "Ano'ng ilalagay ko sa loob?",
+     "text": "Ano po'ng ilalagay ko?",
      "face": "neutral",
      "acting": "calm, marker in hand",
      "to": "rico"
@@ -230,12 +229,6 @@
      "face": "happy",
      "acting": "sincerely pleased with herself",
      "to": "rico"
-    },
-    {
-     "who": "migs",
-     "face": "shocked",
-     "beat": 1.3,
-     "fx": "punch"
     }
    ]
   },
@@ -256,12 +249,7 @@
      "text": "Gumana. Nasa production na.",
      "face": "camera",
      "acting": "frightened by his own success",
-     "pause": 0.5
-    },
-    {
-     "who": "migs",
-     "face": "worried",
-     "beat": 1.4,
+     "pause": 0.5,
      "fx": "spotlight"
     }
    ],

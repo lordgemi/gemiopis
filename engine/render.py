@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
 import draw as D, voice, act, views as V, world as G, props as P, gags
-import react as RX
+import react as RX, places as PL
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
 def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
@@ -284,7 +284,7 @@ class Renderer:
             c.translate(x, y); c.rotate(cam.roll); c.scale(q, q)
             if abs(relh) < 1.0: act.extra(c, 0, -20, 1, extra, t, clip(relh/.9, 1))
             else: c.scale(1 if relh > 0 else -1, 1); V.extra_view(c, extra, t, relh, 0); c.scale(1 if relh > 0 else -1, 1)
-        else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q)
+        else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q); s.wear.get(k) == "ring" and PL.ring(c, t)
         c.set_operator(cairo.OPERATOR_ATOP); tn = RX.tint(*mom) if mom else None
         if tn: c.set_source_rgba(*tn[0], tn[1]); c.paint(); mom[0].get("move") == "stone" and RX.cracks(c, mom[1]); c.set_operator(cairo.OPERATOR_ATOP)
         lx = -(G.LIGHT[0]*cam.rt[0]+G.LIGHT[2]*cam.rt[2]); sg = 1 if lx >= 0 else -1; gr = cairo.LinearGradient(-300*sg, -120, 300*sg, 160); shade = (.10, .06, .28)
@@ -307,12 +307,16 @@ class Renderer:
     def stage(s, c, sc, t, cam, shot):
         light = sc.get("light", "day"); real = light; kind = sc["set"]
         if kind == "interview" and light == "night": light = "dusk"
-        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); S.t = t; s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
+        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); S.t = t; s.wear = sc.get("wear", {}); s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
         def bystander(w, p, stand, face_to=None):
             sd = sum(map(ord, w)); h = math.sin(t*.4+sd)*.22; pt = .3
             if face_to: h = clip(wrap(ang(p, face_to[0])), 1.9)*face_to[1]+h*(1-face_to[1]); pt = .3*(1-face_to[1])
             tc = ang(p, cam.p); tag((p[0], .8, p[2]), lambda q, a=(w, p, wrap(h-tc), wrap(-tc), pt, sd, stand): s.put(S, q, a[0], a[1], t, act.FACE["neutral"], a[2], a[3], look=(0, .6), pit=a[4]-cam.pitch*.9, blink=1 if (t+a[5]*.3) % 3.4 < .1 else 0, stand=a[6], sd=a[5]), .05)
-        if kind in ("office", "interview"):
+        if sc.get("place") == "beach":
+            hp = s.pos(sc, sc["cast"][0])[0]; shell = lambda q: (PL.beach(q, -540*math.sin(ang(hp, cam.p))*.5, t),)
+            def chair(q): v = cam.v(hp); PL.deckchair(q, *cam.scr(v), cam.f/v[2]/1000)
+            tag((hp[0], .8, hp[2]+.4), chair, -.2)
+        elif kind in ("office", "interview"):
             call = next((l for l in sc["lines"] if l.get("call") and l["t0"]+.2 <= t < l["t1"]+1.8), None); att = (s.pos(sc, call["who"])[0], smooth((t-call["t0"]-.2)/.3)) if call else None
             for i, (x, z) in enumerate(G.EXTRA):
                 full = light != "night" or i == 6

@@ -48,13 +48,6 @@
      "acting": "voice jumping an octave",
      "gesture": "headgrab",
      "move": "shake"
-    },
-    {
-     "who": "migs",
-     "text": "May oras ang mga password, sir.",
-     "face": "deadpan",
-     "acting": "dry, wise, unbothered",
-     "label": "laging deadline"
     }
    ]
   },
@@ -84,12 +77,6 @@
       "text": "PAANO NILA|NALAMAN?!"
      },
      "sfx": "thud"
-    },
-    {
-     "who": "bea",
-     "face": "suspicious",
-     "beat": 1.2,
-     "move": "lean"
     },
     {
      "who": "jopay",
@@ -129,11 +116,6 @@
      "text": "Ginagamit na raw po. Ni Sir Rico.",
      "face": "neutral",
      "acting": "innocently reading the screen"
-    },
-    {
-     "who": "migs",
-     "face": "camera",
-     "beat": 1.3
     }
    ]
   },
@@ -269,7 +251,6 @@
    ],
    "light": "dusk",
    "card": "4:59 PM",
-   "warning": "1 MINUTE NA LANG",
    "music": "tense",
    "lines": [
     {
@@ -281,25 +262,12 @@
     },
     {
      "who": "migs",
-     "text": "Submitted na po.",
+     "text": "Submitted na, sir. Sa account n'yo.",
      "face": "deadpan",
-     "acting": "calm, one keystroke",
+     "acting": "calm, flat, zero guilt",
+     "to": "rico",
      "shot": "close",
      "sfx": "ding"
-    },
-    {
-     "who": "rico",
-     "text": "Ha? Kaninong account?",
-     "face": "suspicious",
-     "acting": "relief turning into suspicion",
-     "to": "migs"
-    },
-    {
-     "who": "migs",
-     "text": "Sa inyo po, sir.",
-     "face": "deadpan",
-     "acting": "flat, zero guilt",
-     "to": "rico"
     },
     {
      "who": "rico",

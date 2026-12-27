@@ -46,11 +46,6 @@
      "label": "di man lang|lumingon"
     },
     {
-     "who": "jopay",
-     "face": "suspicious",
-     "beat": 1.2
-    },
-    {
      "who": "migs",
      "face": "camera",
      "beat": 2.2,
@@ -141,28 +136,16 @@
     },
     {
      "who": "jopay",
-     "text": "'Dear Ma'am Cora...' Sino po si Ma'am Cora?",
+     "text": "Dear Ma'am Cora... Sino po si Ma'am Cora?",
      "face": "suspicious",
      "acting": "reading aloud, then confused",
      "shot": "close"
     },
     {
      "who": "dan",
-     "text": "HR natin.",
-     "face": "neutral",
-     "acting": "calm, obvious"
-    },
-    {
-     "who": "dan",
-     "face": "sideeye",
-     "beat": 1.1,
-     "gesture": "sip"
-    },
-    {
-     "who": "dan",
-     "text": "Dati. Nag-resign na siya.",
+     "text": "HR natin dati. Nag-resign na siya.",
      "face": "shy",
-     "acting": "quiet, slightly embarrassed",
+     "acting": "calm, then quietly embarrassed",
      "cut": {
       "kind": "splash",
       "text": "NAUNA PA|'YUNG HR"
@@ -200,12 +183,7 @@
      "text": "Pagkatapos ng increase, thirteenth month na ulit.",
      "face": "camera",
      "acting": "trapped forever, haunted",
-     "label": "hindi trabaho|bitag"
-    },
-    {
-     "who": "dan",
-     "face": "sad",
-     "beat": 1.5,
+     "label": "hindi trabaho|bitag",
      "fx": "bw"
     }
    ],
@@ -307,19 +285,13 @@
     },
     {
      "who": "rico",
-     "face": "sideeye",
-     "beat": 1.0
-    },
-    {
-     "who": "rico",
      "text": "Labing-isang taon na 'yung letter ko.",
      "face": "shy",
-     "acting": "lowered voice, confessing",
-     "move": "lean"
+     "acting": "lowered voice, confessing"
     },
     {
      "who": "rico",
-     "text": "'Dear Ma'am Cora' din.",
+     "text": "Dear Ma'am Cora rin.",
      "face": "camera",
      "acting": "tiny defeated whisper",
      "pause": 0.5
