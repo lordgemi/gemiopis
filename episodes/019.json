@@ -1,0 +1,363 @@
+{
+ "id": "019",
+ "title": "Magmukhang busy!",
+ "ask2": "Sino'ng best actor n'yo?",
+ "caption": "Totoong busy kahapon, walang nakakita. Ngayon, may audience. 🎬 I-tag ang best actor ng opisina. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "9:58 AM",
+   "wide": true,
+   "warning": "MAY BISITA!",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Nasa lobby na ang client! Magmukhang busy!",
+     "face": "panic",
+     "acting": "shouting a fire alarm",
+     "call": true,
+     "to": "migs",
+     "move": "jump"
+    },
+    {
+     "who": "migs",
+     "text": "Sir, busy po talaga kami.",
+     "face": "deadpan",
+     "acting": "tired, factual",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Hindi halata!",
+     "face": "angry",
+     "acting": "director yelling at bad actors",
+     "to": "migs",
+     "cut": {
+      "kind": "splash",
+      "text": "BUSY KA NGA|PANGIT NAMAN"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.5,
+     "move": "slump"
+    },
+    {
+     "who": "rico",
+     "text": "Jopay, kunot-noo! 'Yung parang may bayarin!",
+     "face": "excited",
+     "acting": "film director giving notes",
+     "to": "jopay",
+     "gesture": "point"
+    },
+    {
+     "who": "jopay",
+     "face": "angry",
+     "beat": 1.5,
+     "fx": "fire",
+     "label": "petsa de peligro"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "bea"
+   ],
+   "light": "day",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Bea, humawak ka ng papel. Lakad!",
+     "face": "excited",
+     "acting": "urgent whisper, pushing her on",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Saan po ako pupunta?",
+     "face": "suspicious",
+     "acting": "reasonable question",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Kahit saan! Basta galit!",
+     "face": "panic",
+     "acting": "as if it were obvious",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 1.2,
+     "gesture": "cross"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Labing-apat na ikot. Blangko 'yung papel.",
+     "face": "deadpan",
+     "acting": "dry, exhausted dignity"
+    },
+    {
+     "who": "bea",
+     "text": "May nagpapirma pa sa akin.",
+     "face": "camera",
+     "acting": "still cannot believe it",
+     "pause": 0.4,
+     "label": "pinirmahan niya"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "dan"
+   ],
+   "light": "day",
+   "card": "10:02 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Kuya, mag-drawing ka ng boxes! May arrow!",
+     "face": "panic",
+     "acting": "rushing, pointing at the board",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Ano'ng ilalagay ko sa loob?",
+     "face": "neutral",
+     "acting": "calm, marker in hand",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Kahit ano! Basta English!",
+     "face": "excited",
+     "acting": "desperate shortcut",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Soy sauce. Arrow. Vinegar.",
+     "face": "proud",
+     "acting": "slow, like a grand strategy",
+     "cut": {
+      "kind": "splash",
+      "text": "PORK ADOBO|PHASE ONE"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "dizzy"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "10:05 AM",
+   "warning": "NANDITO NA SILA",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Yes! Ten million? Sige, approved!",
+     "face": "proud",
+     "acting": "booming fake phone call",
+     "shot": "close"
+    },
+    {
+     "who": "rico",
+     "face": "panic",
+     "beat": 1.4,
+     "sfx": "ding",
+     "move": "shake",
+     "label": "nag-ring bigla|sa tenga niya"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, tumatawag po 'yung kausap n'yo.",
+     "face": "neutral",
+     "acting": "helpful, far too loud",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 1.4,
+     "fx": "crickets"
+    },
+    {
+     "who": "rico",
+     "text": "Jopay! Patay ang monitor mo!",
+     "face": "panic",
+     "acting": "hissing through a fake smile",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Kaya nga po walang error.",
+     "face": "happy",
+     "acting": "sincerely pleased with herself",
+     "to": "rico"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.3,
+     "fx": "punch"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Isang oras akong nag-type ng kahit ano.",
+     "face": "deadpan",
+     "acting": "monotone confession"
+    },
+    {
+     "who": "migs",
+     "text": "Gumana. Nasa production na.",
+     "face": "camera",
+     "acting": "frightened by his own success",
+     "pause": 0.5
+    },
+    {
+     "who": "migs",
+     "face": "worried",
+     "beat": 1.4,
+     "fx": "spotlight"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "light": "day",
+   "card": "11:30 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Ano, humanga ba ang client?",
+     "face": "excited",
+     "acting": "breathless, hungry for praise",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Hindi po nila tayo tiningnan, sir.",
+     "face": "neutral",
+     "acting": "gentle, reporting facts",
+     "to": "rico"
+    },
+    {
+     "who": "jopay",
+     "text": "Nakikitago lang daw po sila.",
+     "face": "suspicious",
+     "acting": "lowering her voice",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Nakikitago? Kanino?",
+     "face": "suspicious",
+     "acting": "offended and curious",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "May bisita raw po sila. Client nila.",
+     "face": "neutral",
+     "acting": "dropping the bomb politely",
+     "cut": {
+      "kind": "splash",
+      "text": "'YUNG CLIENT|MAY CLIENT"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.6,
+     "fx": "lightning"
+    },
+    {
+     "who": "rico",
+     "text": "Bigyan n'yo sila ng papel! Palakarin n'yo!",
+     "face": "panic",
+     "acting": "sudden brotherly solidarity",
+     "gesture": "headgrab"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "May kasabay na akong umikot.",
+     "face": "happy",
+     "acting": "oddly touched",
+     "label": "ikot number fifteen"
+    },
+    {
+     "who": "bea",
+     "text": "Mas magaling siyang magalit.",
+     "face": "shy",
+     "acting": "grudging professional respect",
+     "pause": 0.4
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 1.3
+    }
+   ],
+   "music": "off"
+  }
+ ]
+}

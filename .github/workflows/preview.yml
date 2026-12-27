@@ -28,7 +28,9 @@ jobs:
           rm -f out/voices/*.lite.wav
           for f in $(cat preview/retake.txt 2>/dev/null); do rm -f out/voices/$f; done   # lines to record again
           N=$(grep -oE '^[0-9]{3}' preview/request.txt); ok=""
+          export LINES_PER_REQUEST=$(grep -oP '^batch=\K\d+' preview/request.txt || echo 1)
           python run.py voices $N 2>&1 | tee out/voices/log.txt || grep -q DailyLimit out/voices/log.txt || touch out/failed
+          if grep -q "^voices only" preview/request.txt; then N=""; fi   # record now, render after the check
           for n in $N; do GEMINI_API_KEY=none python run.py ready $n && ok="$ok\"$n\"," ; done
           echo "list=[${ok%,}]" >> "$GITHUB_OUTPUT"
           [ -n "$ok" ] || echo "::notice::No episode has all its voices yet. Finished lines are saved."

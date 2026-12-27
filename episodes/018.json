@@ -1,0 +1,377 @@
+{
+ "id": "018",
+ "title": "Password expired",
+ "ask2": "Pang-ilang password mo na?",
+ "caption": "Bawal ang birthday, bawal ang aso, bawal ang luma. Ano pa'ng natira? 🔐 I-tag ang laging naka-lock out. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "rico",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "DEADLINE DAY, 4:40 PM",
+   "hud": {
+    "who": "jopay",
+    "label": "ORAS NI JOPAY",
+    "from": 100,
+    "to": 70
+   },
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Isang click na lang, sir! Submit na!",
+     "face": "excited",
+     "acting": "triumphant, almost singing",
+     "move": "bounce",
+     "to": "rico"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.4,
+     "fx": "lightning",
+     "label": "PASSWORD|EXPIRED"
+    },
+    {
+     "who": "jopay",
+     "text": "Ay. Expired po ang password ko.",
+     "face": "worried",
+     "acting": "tiny, terrified"
+    },
+    {
+     "who": "rico",
+     "text": "Ngayon pa? Five o'clock ang deadline!",
+     "face": "panic",
+     "acting": "voice jumping an octave",
+     "gesture": "headgrab",
+     "move": "shake"
+    },
+    {
+     "who": "migs",
+     "text": "May oras ang mga password, sir.",
+     "face": "deadpan",
+     "acting": "dry, wise, unbothered",
+     "label": "laging deadline"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "bea",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "4:46 PM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Bawal po ang birthday. Bawal ang dating password.",
+     "face": "worried",
+     "acting": "reading the rules, overwhelmed"
+    },
+    {
+     "who": "jopay",
+     "text": "Bawal po ang birthday ng dating ko.",
+     "face": "shocked",
+     "acting": "disbelief, almost offended",
+     "cut": {
+      "kind": "splash",
+      "text": "PAANO NILA|NALAMAN?!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "suspicious",
+     "beat": 1.2,
+     "move": "lean"
+    },
+    {
+     "who": "jopay",
+     "text": "Weak daw po.",
+     "face": "sad",
+     "acting": "voice trembling"
+    },
+    {
+     "who": "bea",
+     "text": "'Yung password?",
+     "face": "neutral",
+     "acting": "gentle, checking on her",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Pati po yata ako.",
+     "face": "sad",
+     "acting": "giving up on life"
+    },
+    {
+     "who": "jopay",
+     "face": "sad",
+     "beat": 1.5,
+     "move": "slump",
+     "fx": "gloom"
+    },
+    {
+     "who": "migs",
+     "text": "Subukan mo, 'password'.",
+     "face": "deadpan",
+     "acting": "lazy genius suggestion",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Ginagamit na raw po. Ni Sir Rico.",
+     "face": "neutral",
+     "acting": "innocently reading the screen"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.3
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Naubos ko na po ang pangalan ng aso ko.",
+     "face": "deadpan",
+     "acting": "tired but honest"
+    },
+    {
+     "who": "jopay",
+     "text": "Kaya nag-ampon po ako ng bago.",
+     "face": "camera",
+     "acting": "completely serious",
+     "pause": 0.4,
+     "label": "si Bantay123!"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "rico",
+    "dan"
+   ],
+   "light": "dusk",
+   "card": "4:53 PM",
+   "music": "tense",
+   "hud": {
+    "who": "jopay",
+    "label": "ORAS NI JOPAY",
+    "from": 45,
+    "to": 20
+   },
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Helpdesk po? Hindi po ako maka-log in.",
+     "face": "worried",
+     "acting": "polite, on the phone"
+    },
+    {
+     "who": "jopay",
+     "text": "Mag-file daw po ako ng ticket.",
+     "face": "neutral",
+     "acting": "relaying the answer, hopeful",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "E di mag-file ka! Bilis!",
+     "face": "panic",
+     "acting": "frantic, clapping hands",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Kailangan daw pong mag-log in.",
+     "face": "sad",
+     "acting": "slow realization",
+     "cut": {
+      "kind": "splash",
+      "text": "LOG IN MUNA|BAGO LOG IN"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "face": "angry",
+     "beat": 1.5,
+     "fx": "steam"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "bea",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "4:57 PM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Security question po. Sino ang first crush ko.",
+     "face": "shy",
+     "acting": "whispering, embarrassed",
+     "shot": "close"
+    },
+    {
+     "who": "jopay",
+     "text": "Mali raw po 'yung crush ko.",
+     "face": "shocked",
+     "acting": "personally insulted by a computer"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.4,
+     "fx": "crack"
+    },
+    {
+     "who": "bea",
+     "text": "Okay lang 'yan. Mali rin 'yung akin.",
+     "face": "sideeye",
+     "acting": "comforting, glancing at Migs",
+     "to": "jopay"
+    },
+    {
+     "who": "migs",
+     "face": "shy",
+     "beat": 1.4,
+     "fx": "hearts"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "4:59 PM",
+   "warning": "1 MINUTE NA LANG",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "One minute na lang! Tapos na tayo!",
+     "face": "panic",
+     "acting": "full doomsday panic",
+     "fx": "punch"
+    },
+    {
+     "who": "migs",
+     "text": "Submitted na po.",
+     "face": "deadpan",
+     "acting": "calm, one keystroke",
+     "shot": "close",
+     "sfx": "ding"
+    },
+    {
+     "who": "rico",
+     "text": "Ha? Kaninong account?",
+     "face": "suspicious",
+     "acting": "relief turning into suspicion",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Sa inyo po, sir.",
+     "face": "deadpan",
+     "acting": "flat, zero guilt",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Imposible! Walang nakakaalam ng password ko!",
+     "face": "angry",
+     "acting": "outraged, very sure",
+     "to": "migs"
+    },
+    {
+     "who": "jopay",
+     "text": "Pati po si Manong Guard, alam.",
+     "face": "neutral",
+     "acting": "helpful, innocent",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "cringe",
+     "beat": 1.5,
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Kaya humigpit ang rules, dahil sa isang tao.",
+     "face": "deadpan",
+     "acting": "slow, naming no names"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.2,
+     "gesture": "sip"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Pinalitan ko na. Secure na secure na.",
+     "face": "proud",
+     "acting": "smug, very pleased"
+    },
+    {
+     "who": "rico",
+     "text": "'Password two.'",
+     "face": "smug",
+     "acting": "leaning in, whispering a secret",
+     "pause": 0.5,
+     "move": "lean"
+    },
+    {
+     "who": "rico",
+     "face": "panic",
+     "beat": 1.4,
+     "label": "naka-on ang mic"
+    }
+   ],
+   "music": "off"
+  }
+ ]
+}

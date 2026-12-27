@@ -1,0 +1,337 @@
+{
+ "id": "017",
+ "title": "Last day ko na 'to",
+ "ask2": "Sino'ng ganito sa inyo?",
+ "caption": "Sampung taon nang last day. Nauna pa 'yung HR. 👋 I-tag ang laging \"magre-resign na\". #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "WEDNESDAY, 10:00 AM",
+   "wide": true,
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Ayoko na! Magre-resign na ako!",
+     "face": "angry",
+     "acting": "exploding, fed up, very dramatic",
+     "call": true,
+     "to": "migs",
+     "fx": "fire"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.3,
+     "move": "jump"
+    },
+    {
+     "who": "jopay",
+     "text": "Kuya Dan! Huwag po!",
+     "face": "panic",
+     "acting": "near tears, begging",
+     "to": "dan"
+    },
+    {
+     "who": "migs",
+     "text": "Ah. Miyerkules na pala.",
+     "face": "deadpan",
+     "acting": "bored, not even looking up",
+     "shot": "close",
+     "label": "di man lang|lumingon"
+    },
+    {
+     "who": "jopay",
+     "face": "suspicious",
+     "beat": 1.2
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.2,
+     "define": "RESIGN|(pandiwa)|Sinasabi linggo-linggo./Hindi ginagawa."
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "First day ko, last day na raw niya.",
+     "face": "deadpan",
+     "acting": "flat, remembering"
+    },
+    {
+     "who": "migs",
+     "text": "Umiyak pa ako noon.",
+     "face": "camera",
+     "acting": "slightly betrayed",
+     "pause": 0.5,
+     "label": "sampung taon na|ang nakalipas"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "bea"
+   ],
+   "light": "day",
+   "card": "12:10 PM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Ate Bea, magpagawa po tayo ng tarpaulin!",
+     "face": "sad",
+     "acting": "sniffling but determined"
+    },
+    {
+     "who": "bea",
+     "text": "Meron na. Twenty sixteen pa.",
+     "face": "neutral",
+     "acting": "casual, sipping her coffee"
+    },
+    {
+     "who": "bea",
+     "text": "'Yung taon lang ang pinapalitan.",
+     "face": "grin",
+     "acting": "practical, proud of the savings",
+     "cut": {
+      "kind": "splash",
+      "text": "BYE KUYA DAN|(REUSABLE)"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.5,
+     "move": "recoil",
+     "fx": "dizzy"
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "dan",
+    "jopay",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "DESPEDIDA, 4:00 PM",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Iba na ngayon. May letter na ako.",
+     "face": "proud",
+     "acting": "solemn, a man of destiny",
+     "fx": "spotlight"
+    },
+    {
+     "who": "jopay",
+     "text": "'Dear Ma'am Cora...' Sino po si Ma'am Cora?",
+     "face": "suspicious",
+     "acting": "reading aloud, then confused",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "HR natin.",
+     "face": "neutral",
+     "acting": "calm, obvious"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.1,
+     "gesture": "sip"
+    },
+    {
+     "who": "dan",
+     "text": "Dati. Nag-resign na siya.",
+     "face": "shy",
+     "acting": "quiet, slightly embarrassed",
+     "cut": {
+      "kind": "splash",
+      "text": "NAUNA PA|'YUNG HR"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.5,
+     "move": "stone"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Aalis na dapat ako. Kaso, may bonus.",
+     "face": "deadpan",
+     "acting": "slow, reasonable"
+    },
+    {
+     "who": "dan",
+     "text": "Pagkatapos ng bonus, may increase.",
+     "face": "deadpan",
+     "acting": "still sounding reasonable"
+    },
+    {
+     "who": "dan",
+     "text": "Pagkatapos ng increase, thirteenth month na ulit.",
+     "face": "camera",
+     "acting": "trapped forever, haunted",
+     "label": "hindi trabaho|bitag"
+    },
+    {
+     "who": "dan",
+     "face": "sad",
+     "beat": 1.5,
+     "fx": "bw"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "rico",
+    "jopay"
+   ],
+   "light": "dusk",
+   "card": "5:30 PM",
+   "warning": "TOTOO NA YATA",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Sir, eto na po talaga.",
+     "face": "proud",
+     "acting": "brave, handing over his letter",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Sige, Kuya. Approved.",
+     "face": "happy",
+     "acting": "light, cheerful, instant",
+     "to": "dan",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "face": "shocked",
+     "beat": 1.6,
+     "fx": "lightning",
+     "gesture": "headgrab"
+    },
+    {
+     "who": "dan",
+     "text": "Ha? Wala man lang pipigil sa akin?",
+     "face": "worried",
+     "acting": "deeply hurt, voice cracking",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Kailan ang last day mo?",
+     "face": "neutral",
+     "acting": "friendly, businesslike",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Pagkatapos po ng go-live.",
+     "face": "sad",
+     "acting": "still wounded"
+    },
+    {
+     "who": "rico",
+     "text": "Ah, sa Biyernes na 'yon!",
+     "face": "excited",
+     "acting": "totally confident promise"
+    },
+    {
+     "who": "jopay",
+     "text": "'Yan din po ang sabi n'yo noong Marso.",
+     "face": "neutral",
+     "acting": "sweet, innocent, deadly",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 1.5,
+     "fx": "crickets"
+    },
+    {
+     "who": "dan",
+     "text": "Ay. Matagal pa pala!",
+     "face": "happy",
+     "acting": "huge relief, suddenly young again",
+     "move": "bounce"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Bakit ko in-approve? Naiintindihan ko siya.",
+     "face": "neutral",
+     "acting": "unusually gentle and sincere"
+    },
+    {
+     "who": "rico",
+     "face": "sideeye",
+     "beat": 1.0
+    },
+    {
+     "who": "rico",
+     "text": "Labing-isang taon na 'yung letter ko.",
+     "face": "shy",
+     "acting": "lowered voice, confessing",
+     "move": "lean"
+    },
+    {
+     "who": "rico",
+     "text": "'Dear Ma'am Cora' din.",
+     "face": "camera",
+     "acting": "tiny defeated whisper",
+     "pause": 0.5
+    },
+    {
+     "who": "rico",
+     "face": "sad",
+     "beat": 1.6,
+     "fx": "soul"
+    }
+   ],
+   "music": "off"
+  }
+ ]
+}

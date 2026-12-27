@@ -1,0 +1,347 @@
+{
+ "id": "015",
+ "title": "Pumasok para mag-online",
+ "ask2": "Ilang oras commute mo?",
+ "caption": "Tatlong oras sa biyahe para mag-\"can you hear me?\" sa katabi. 🚌💻 I-tag ang kasabay mo! #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "bea",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Alas kuwatro ako gumising para dito.",
+     "face": "sigh",
+     "acting": "barely alive, voice cracking",
+     "shot": "close",
+     "move": "slump"
+    },
+    {
+     "who": "bea",
+     "text": "Tatlong sakay ako. Nakatayo lahat.",
+     "face": "deadpan",
+     "acting": "hollow, survivor's voice",
+     "to": "migs"
+    },
+    {
+     "who": "rico",
+     "text": "Team! Iba talaga 'pag magkakasama!",
+     "face": "excited",
+     "acting": "booming motivational speaker",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "rico",
+     "text": "O, mag-online na tayo!",
+     "face": "happy",
+     "acting": "cheerful, sees no problem",
+     "cut": {
+      "kind": "splash",
+      "text": "MAGKATABI|TAYO, SIR"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "move": "stone",
+     "fx": "crack"
+    }
+   ],
+   "light": "day",
+   "card": "MONDAY, 8:59 AM",
+   "hud": {
+    "who": "migs",
+    "label": "BATERYA NI MIGS",
+    "from": 20,
+    "to": 3
+   }
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Hello? Naririnig n'yo ba ako?",
+     "face": "neutral",
+     "acting": "shouting at his laptop"
+    },
+    {
+     "who": "migs",
+     "text": "Opo. Dalawang beses.",
+     "face": "deadpan",
+     "acting": "dry, defeated",
+     "label": "live|at may replay"
+    },
+    {
+     "who": "rico",
+     "text": "May echo! Sino'ng naka-unmute?",
+     "face": "suspicious",
+     "acting": "annoyed detective"
+    },
+    {
+     "who": "bea",
+     "text": "Sir, boses n'yo po 'yan. Sa personal.",
+     "face": "eyeroll",
+     "acting": "polite, patience running out",
+     "to": "rico",
+     "react": {
+      "rico": "shocked"
+     }
+    }
+   ],
+   "light": "day",
+   "card": "9:05 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Noong araw, sa meeting, nagtitinginan kami.",
+     "face": "deadpan",
+     "acting": "old man telling a ghost story"
+    },
+    {
+     "who": "dan",
+     "text": "Sa mata.",
+     "face": "camera",
+     "acting": "haunted whisper",
+     "pause": 0.6,
+     "fx": "spotlight"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Masyado kayong magkakalapit. Maghiwa-hiwalay muna!",
+     "face": "excited",
+     "acting": "announcing a genius solution",
+     "shot": "wide"
+    },
+    {
+     "who": "rico",
+     "text": "Migs, meeting room. Jopay, sa hagdan.",
+     "face": "proud",
+     "acting": "general deploying his troops",
+     "gesture": "point"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, may pila na po sa hagdan.",
+     "face": "worried",
+     "acting": "sincere, reporting a real problem",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 1.3,
+     "fx": "crickets"
+    }
+   ],
+   "light": "day",
+   "card": "9:20 AM"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "migs",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Isang sakay na lang, nasa bahay na ako.",
+     "face": "sad",
+     "acting": "talking to himself, tragic",
+     "fx": "gloom"
+    },
+    {
+     "who": "migs",
+     "text": "Sir, choppy po kayo.",
+     "face": "deadpan",
+     "acting": "into the laptop, bored"
+    },
+    {
+     "who": "rico",
+     "text": "Ganito? Okay na ba?",
+     "face": "happy",
+     "acting": "suddenly right beside him",
+     "to": "migs",
+     "shot": "two",
+     "pause": 0.3
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.3,
+     "move": "recoil"
+    },
+    {
+     "who": "migs",
+     "text": "Ang linaw po, Sir. Parang totoo.",
+     "face": "camera",
+     "acting": "stunned, deadpan"
+    },
+    {
+     "who": "rico",
+     "text": "Ayos! Balik na ako sa call!",
+     "face": "excited",
+     "acting": "thrilled, already leaving"
+    }
+   ],
+   "light": "day",
+   "card": "9:40 AM"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "rico",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Sir, bakit pa ba kami pinapapasok araw-araw?!",
+     "face": "angry",
+     "acting": "finally exploding",
+     "to": "rico",
+     "fx": "steam"
+    },
+    {
+     "who": "rico",
+     "text": "Kayo ang may gusto! Nasa survey!",
+     "face": "shocked",
+     "acting": "genuinely hurt",
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "KAMI|PA RAW?!"
+     }
+    },
+    {
+     "who": "rico",
+     "text": "May sumagot dito ng Strongly Agree!",
+     "face": "proud",
+     "acting": "waving the evidence"
+    },
+    {
+     "who": "bea",
+     "text": "Sino?! Ilabas n'yo!",
+     "face": "angry",
+     "acting": "ready to fight someone",
+     "gesture": "cross"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 1.5,
+     "move": "sink",
+     "label": "kilala niya"
+    }
+   ],
+   "light": "dusk",
+   "card": "5:00 PM",
+   "music": "tense"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Forty questions 'yon. Isa lang ang buhay ko.",
+     "face": "worried",
+     "acting": "confession, begging for mercy"
+    },
+    {
+     "who": "migs",
+     "text": "Puro Strongly Agree na lang. Para tapos agad.",
+     "face": "shy",
+     "acting": "ashamed mumble"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team! May bagong survey!",
+     "face": "excited",
+     "acting": "sing-song across the floor",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Tapos na po!",
+     "face": "smug",
+     "acting": "proud, record speed",
+     "to": "rico",
+     "gesture": "cheer"
+    },
+    {
+     "who": "bea",
+     "text": "Migs. Binasa mo ba?",
+     "face": "suspicious",
+     "acting": "slow, dangerous",
+     "to": "migs"
+    },
+    {
+     "who": "bea",
+     "text": "Gusto kong pumasok pati Sabado.",
+     "face": "shocked",
+     "acting": "reading aloud in horror",
+     "cut": {
+      "kind": "splash",
+      "text": "STRONGLY|AGREE"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.6,
+     "move": "faint",
+     "fx": "soul"
+    }
+   ],
+   "light": "dusk",
+   "card": "5:30 PM"
+  }
+ ]
+}

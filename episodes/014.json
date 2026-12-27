@@ -1,0 +1,372 @@
+{
+ "id": "014",
+ "title": "Secret lang ha",
+ "ask2": "Sino'ng Marites n'yo?",
+ "caption": "\"Huwag mong sasabihin kahit kanino.\" Alam na ng buong building. 🤫 I-tag ang source! #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Jopay, huwag mong sasabihin kahit kanino.",
+     "face": "suspicious",
+     "acting": "urgent whisper, thrilled",
+     "shot": "two",
+     "move": "lean",
+     "to": "jopay"
+    },
+    {
+     "who": "bea",
+     "text": "Si Migs... ngumiti sa phone niya.",
+     "face": "shocked",
+     "acting": "whispering like it is a crime",
+     "pause": 0.4,
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "lightning"
+    },
+    {
+     "who": "jopay",
+     "text": "Promise po. Walang makakaalam.",
+     "face": "proud",
+     "acting": "solemn oath, hand on heart",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 2.2,
+     "define": "SECRET|(pangngalan)|Balitang ikinakalat/nang pabulong."
+    }
+   ],
+   "light": "day",
+   "card": "MONDAY, 9:00 AM"
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya, secret lang po. May jowa na si Migs.",
+     "face": "excited",
+     "acting": "whispering far too loudly",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Si Migs? Paano mo nalaman?",
+     "face": "suspicious",
+     "acting": "slow, not buying it",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Ngumiti raw po.",
+     "face": "worried",
+     "acting": "grave, as if presenting evidence",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Naku. Ikakasal na 'yan.",
+     "face": "deadpan",
+     "acting": "absolutely certain, like a doctor",
+     "cut": {
+      "kind": "splash",
+      "text": "KASAL|AGAD?!"
+     },
+     "sfx": "thud"
+    }
+   ],
+   "light": "day",
+   "card": "9:04 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Si Kuya Dan lang po ang sinabihan ko.",
+     "face": "shy",
+     "acting": "innocent, defending herself"
+    },
+    {
+     "who": "jopay",
+     "text": "Hindi naman po siya kahit kanino.",
+     "face": "proud",
+     "acting": "airtight logic, very pleased",
+     "pause": 0.4,
+     "label": "may point"
+    }
+   ],
+   "music": "off"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Sir, sa atin lang 'to. Ikakasal na si Migs.",
+     "face": "suspicious",
+     "acting": "low, out of the corner of his mouth",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Biglaan? Canada 'yan!",
+     "face": "excited",
+     "acting": "solving the case instantly",
+     "to": "dan",
+     "gesture": "point"
+    },
+    {
+     "who": "rico",
+     "face": "proud",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "rico",
+      "msgs": [
+       [
+        "rico",
+        "Secret lang ha",
+        0.2
+       ],
+       [
+        "rico",
+        "Migs to Canada na",
+        0.9
+       ],
+       [
+        "jopay",
+        "Nurse na po siya?!",
+        1.8
+       ]
+      ],
+      "status": "online"
+     }
+    }
+   ],
+   "light": "day",
+   "card": "9:15 AM"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "migs",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs! Congrats! Eto, kumot. Ambagan namin.",
+     "face": "happy",
+     "acting": "choked up, proud father",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Para saan po?",
+     "face": "suspicious",
+     "acting": "completely lost",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Secret! Alam na ng buong building!",
+     "face": "grin",
+     "acting": "loud whisper, winking",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "fx": "crickets",
+     "label": "may kumot na|walang alam"
+    }
+   ],
+   "light": "day",
+   "card": "1:00 PM"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "bea",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Bea, huwag mong sasabihin kahit kanino.",
+     "face": "suspicious",
+     "acting": "passing on top secret news",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Uy! Ano 'yon?",
+     "face": "excited",
+     "acting": "hungry for gossip",
+     "to": "dan",
+     "move": "bounce"
+    },
+    {
+     "who": "dan",
+     "text": "Ikakasal na si Migs. Sa Canada. Nurse.",
+     "face": "sad",
+     "acting": "breaking it gently",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "sad",
+     "beat": 1.5,
+     "fx": "bw",
+     "move": "slump"
+    },
+    {
+     "who": "bea",
+     "text": "Sino'ng nagpakalat niyan?!",
+     "face": "angry",
+     "acting": "heartbroken, pretending to be angry",
+     "gesture": "headgrab"
+    },
+    {
+     "who": "jopay",
+     "text": "Kayo po.",
+     "face": "happy",
+     "acting": "sweet, helpful, deadly",
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "SIYA ANG|SOURCE"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.3,
+     "fx": "crack"
+    }
+   ],
+   "light": "dusk",
+   "card": "4:00 PM",
+   "music": "tense"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Migs, sino ba 'yung ka-chat mo kanina?",
+     "face": "worried",
+     "acting": "casual, failing badly",
+     "to": "migs",
+     "shot": "two"
+    },
+    {
+     "who": "migs",
+     "face": "shy",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "bea",
+      "msgs": [
+       [
+        "bea",
+        "Kumain ka na?",
+        0.3
+       ],
+       [
+        "bea",
+        "Ay wrong send",
+        1.4
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Ikaw 'yon.",
+     "face": "shy",
+     "acting": "soft, almost inaudible",
+     "to": "bea",
+     "pause": 0.5
+    },
+    {
+     "who": "bea",
+     "face": "shy",
+     "beat": 1.3,
+     "fx": "hearts"
+    },
+    {
+     "who": "bea",
+     "text": "Migs. Huwag mong sasabihin kahit kanino.",
+     "face": "panic",
+     "acting": "desperate whisper",
+     "to": "migs"
+    }
+   ],
+   "light": "dusk",
+   "card": "6:00 PM",
+   "music": "heart"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "dan",
+    "bea"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya Dan! Si Ma'am Bea po pala ang nurse!",
+     "face": "excited",
+     "acting": "screaming across the whole floor",
+     "call": true,
+     "to": "dan"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.4,
+     "move": "sink",
+     "fx": "punch"
+    }
+   ],
+   "light": "dusk",
+   "card": "6:01 PM"
+  }
+ ]
+}

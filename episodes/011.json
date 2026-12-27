@@ -1,0 +1,338 @@
+{
+ "id": "011",
+ "title": "Hanggang sweldo lang",
+ "ask2": "Sino'ng may utang sa 'yo?",
+ "caption": "Nangutang hanggang sweldo. Hindi sinabi kung kaninong sweldo. 🏖️ I-tag mo, baka maalala. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "light": "day",
+   "card": "PETSA DE PELIGRO",
+   "stand": {
+    "rico": "migs"
+   },
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs! May extra ka ba riyan?",
+     "face": "grin",
+     "acting": "sweet, whispery, clearly up to something",
+     "shot": "two"
+    },
+    {
+     "who": "migs",
+     "text": "Extra na ano, sir? Trabaho?",
+     "face": "suspicious",
+     "acting": "wary, holding his wallet"
+    },
+    {
+     "who": "rico",
+     "text": "Five hundred. Hanggang sweldo lang!",
+     "face": "happy",
+     "acting": "breezy, like it is nothing",
+     "label": "famous|last words"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.4,
+     "define": "HANGGANG SWELDO|(pang-abay)|Hindi sinabi kung/kaninong sweldo."
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "SWELDO DAY",
+   "lines": [
+    {
+     "who": "migs",
+     "face": "excited",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "rico",
+      "msgs": [
+       [
+        "migs",
+        "Sir, sweldo na po!",
+        0.3
+       ],
+       [
+        "rico",
+        "Oo nga! Congrats!",
+        1.4
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "jopay",
+     "text": "Kuya Migs! Nasa beach po si Sir!",
+     "face": "excited",
+     "acting": "thrilled, zero idea of the damage",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "lightning"
+    },
+    {
+     "who": "jopay",
+     "text": "Ang caption po, 'Deserve ko 'to!'",
+     "face": "happy",
+     "acting": "reading a post out loud, delighted",
+     "cut": {
+      "kind": "splash",
+      "text": "DESERVE|KO RAW"
+     },
+     "sfx": "thud"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Naka-jet ski na 'yung five hundred ko.",
+     "face": "deadpan",
+     "acting": "numb, staring far away"
+    },
+    {
+     "who": "migs",
+     "text": "Ako, naka-jeep.",
+     "face": "sad",
+     "acting": "quiet heartbreak",
+     "pause": 0.4,
+     "fx": "gloom"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "migs",
+    "dan"
+   ],
+   "light": "dusk",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Kuya, paano ba maningil? Nahihiya ako.",
+     "face": "shy",
+     "acting": "small and embarrassed"
+    },
+    {
+     "who": "dan",
+     "text": "'Yung utang niya sa akin, nasa Grade Four na.",
+     "face": "deadpan",
+     "acting": "old war story, dry",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "Honor student nga, e.",
+     "face": "proud",
+     "acting": "a proud father, almost tearful",
+     "gesture": "sip"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "MONDAY",
+   "warning": "PARATING ANG UTANG",
+   "hud": {
+    "who": "migs",
+    "label": "LAKAS NG LOOB",
+    "from": 60,
+    "to": 0
+   },
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sir, ang ganda po ng beach n'yo!",
+     "face": "happy",
+     "acting": "pure innocent admiration",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Ha? Late post 'yon! Last year pa!",
+     "face": "panic",
+     "acting": "caught, talking too fast",
+     "cut": {
+      "kind": "splash",
+      "text": "LATE POST|DAW"
+     }
+    },
+    {
+     "who": "jopay",
+     "text": "E bakit po may buhangin sa laptop n'yo?",
+     "face": "neutral",
+     "acting": "honestly curious",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "cringe",
+     "beat": 1.4,
+     "move": "sink"
+    },
+    {
+     "who": "migs",
+     "text": "Sir, 'yung five hundred po sana...",
+     "face": "shy",
+     "acting": "tiny voice, almost a prayer",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Grabe ka, Migs. Five hundred lang, pinapaalala mo pa?",
+     "face": "sad",
+     "acting": "deeply wounded, teleserye betrayal",
+     "fx": "bw",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "text": "Sorry po, sir.",
+     "face": "panic",
+     "acting": "ashamed, automatic",
+     "move": "shake"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "light": "day",
+   "card": "12:00 NN",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Quits na tayo! Libre kita ng lunch!",
+     "face": "proud",
+     "acting": "generous king, arms wide"
+    },
+    {
+     "who": "rico",
+     "text": "Migs... may extra ka ba riyan?",
+     "face": "grin",
+     "acting": "sweet, whispery, same as before",
+     "sfx": "thud",
+     "shot": "close",
+     "label": "kinakapa|ang bulsa"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.6,
+     "fx": "soul"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "light": "dusk",
+   "card": "3 SWELDO LATER",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "O, Migs. Five hundred mo. Kumpleto!",
+     "face": "proud",
+     "acting": "noble, expecting applause",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Himala! Bayad na!",
+     "face": "excited",
+     "acting": "euphoric, voice cracking",
+     "move": "dance",
+     "fx": "confetti"
+    },
+    {
+     "who": "bea",
+     "text": "Migs! 'Yung five hundred ko, March pa 'yon!",
+     "face": "angry",
+     "acting": "sharp, arms crossed, long overdue",
+     "to": "migs",
+     "gesture": "cross",
+     "cut": {
+      "kind": "splash",
+      "text": "MAY UTANG|DIN PALA"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.4,
+     "fx": "punch"
+    },
+    {
+     "who": "migs",
+     "text": "Grabe ka, Bea. Five hundred lang, pinapaalala mo pa?",
+     "face": "sad",
+     "acting": "deeply wounded, copying Rico exactly",
+     "to": "bea",
+     "shot": "close"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Hanggang sweldo lang naman 'yon.",
+     "face": "deadpan",
+     "acting": "calm, slightly offended"
+    },
+    {
+     "who": "migs",
+     "text": "Hindi ko sinabi kung kaninong sweldo.",
+     "face": "smug",
+     "acting": "slow, guilty little smile",
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

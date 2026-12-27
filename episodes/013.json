@@ -1,0 +1,351 @@
+{
+ "id": "013",
+ "title": "Naka-CC si boss",
+ "ask2": "Sino'ng mahilig mag-CC?",
+ "caption": "Stapler lang ang hinihingi, naka-CC pati guard. 📧 I-tag ang mahilig mag-CC. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "light": "day",
+   "card": "9:00 AM",
+   "note": "CC: SIR RICO",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Bea! Bakit naka-CC si Sir Rico?!",
+     "face": "panic",
+     "acting": "whisper-screaming at his laptop",
+     "move": "jump"
+    },
+    {
+     "who": "bea",
+     "text": "For visibility.",
+     "face": "smug",
+     "acting": "serene corporate angel, typing"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "FOR VISIBILITY|(pananakot)|Para makita ng boss/na kasalanan mo."
+    },
+    {
+     "who": "migs",
+     "text": "Stapler mo lang 'to! O, ayan na!",
+     "face": "worried",
+     "acting": "begging her to just take it",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Paki-reply sa email. Thanks.",
+     "face": "deadpan",
+     "acting": "polite and ice cold, not looking",
+     "to": "migs"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "light": "day",
+   "warning": "GISING NA SI BOSS",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs! Bakit ako naka-CC? Ano'ng ginawa mo?!",
+     "face": "angry",
+     "acting": "booming across the whole floor",
+     "call": true,
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Nabasa n'yo na po ba, sir?",
+     "face": "worried",
+     "acting": "small, hopeful",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Hindi pa. Pero disappointed na ako.",
+     "face": "sad",
+     "acting": "solemn, let-down father",
+     "cut": {
+      "kind": "splash",
+      "text": "DI BINASA|GALIT NA"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "move": "slump"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "migs",
+    "dan"
+   ],
+   "light": "day",
+   "card": "11:00 AM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Kuya, ano'ng ibig sabihin ng 'Per my last email'?",
+     "face": "worried",
+     "acting": "patient asking the doctor"
+    },
+    {
+     "who": "dan",
+     "face": "shocked",
+     "beat": 1.3,
+     "fx": "lightning"
+    },
+    {
+     "who": "dan",
+     "text": "'Marunong ka bang magbasa?'",
+     "face": "deadpan",
+     "acting": "translating an ancient curse",
+     "cut": {
+      "kind": "splash",
+      "text": "GALIT PALA|SIYA"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "E 'yung 'Thanks,' tapos may tuldok?",
+     "face": "shy",
+     "acting": "afraid of the answer"
+    },
+    {
+     "who": "dan",
+     "text": "May tuldok? Umuwi ka na, Migs.",
+     "face": "panic",
+     "acting": "urgent, trying to save his life",
+     "gesture": "headgrab"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "bea",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "2:00 PM",
+   "hud": {
+    "who": "migs",
+    "label": "MGA NAKA-CC",
+    "from": 10,
+    "to": 100
+   },
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Bakit pati 'yung guard, naka-CC?!",
+     "face": "angry",
+     "acting": "losing his grip on reality",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Stakeholder siya, Migs.",
+     "face": "neutral",
+     "acting": "patient, explaining the obvious",
+     "to": "migs"
+    },
+    {
+     "who": "jopay",
+     "text": "Pati po 'yung nagde-deliver ng tubig?",
+     "face": "worried",
+     "acting": "innocent, counting names",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Key stakeholder.",
+     "face": "proud",
+     "acting": "even more serious",
+     "cut": {
+      "kind": "splash",
+      "text": "KEY|STAKEHOLDER"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.4,
+     "move": "stone",
+     "fx": "crack"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Hinarang ako ng guard kanina.",
+     "face": "deadpan",
+     "acting": "hollow, reliving it"
+    },
+    {
+     "who": "migs",
+     "text": "Sabi niya, 'Per my last email, sir.'",
+     "face": "camera",
+     "acting": "dead inside, slow",
+     "pause": 0.5,
+     "fx": "gloom"
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "jopay",
+    "bea",
+    "migs"
+   ],
+   "light": "dusk",
+   "music": "tense",
+   "card": "4:00 PM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Ate, alin po 'yung 'last email'? Wala po, e.",
+     "face": "neutral",
+     "acting": "scrolling, honestly confused",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Meron 'yan. Monday ko pa pinadala!",
+     "face": "smug",
+     "acting": "totally sure, arms crossed",
+     "gesture": "cross"
+    },
+    {
+     "who": "jopay",
+     "text": "Naka-draft pa po, Ate. O.",
+     "face": "worried",
+     "acting": "gentle, accidentally deadly",
+     "cut": {
+      "kind": "splash",
+      "text": "NASA|DRAFTS PA"
+     },
+     "sfx": "thud",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.5,
+     "fx": "soul"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Technically, may nakabasa no'n.",
+     "face": "deadpan",
+     "acting": "lawyer defending a lost case"
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 1.1
+    },
+    {
+     "who": "bea",
+     "text": "Ako lang.",
+     "face": "shy",
+     "acting": "tiny, defeated",
+     "pause": 0.5,
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "5:30 PM",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Migs... sorry na.",
+     "face": "shy",
+     "acting": "soft, sincere, hates this",
+     "to": "migs",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "text": "Paki-email.",
+     "face": "smug",
+     "acting": "polite and ice cold, not looking",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.3,
+     "move": "recoil"
+    },
+    {
+     "who": "migs",
+     "text": "CC mo si Sir. Pati 'yung guard.",
+     "face": "smug",
+     "acting": "slow, savoring every word",
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "PATI|'YUNG GUARD"
+     }
+    },
+    {
+     "who": "bea",
+     "face": "angry",
+     "beat": 1.5,
+     "fx": "fire"
+    },
+    {
+     "who": "migs",
+     "text": "For visibility.",
+     "face": "happy",
+     "acting": "serene corporate angel, typing",
+     "to": "bea",
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

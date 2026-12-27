@@ -1,0 +1,373 @@
+{
+ "id": "016",
+ "title": "Last na 'to, promise",
+ "ask2": "Sino'ng tumatawag sa'yo?",
+ "caption": "Naka-leave ka. Hindi alam ng phone mo. 🏖️📞 I-tag ang \"last na 'to\" ng buhay mo! #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "rico",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Approved na ang leave ko! Isang buong araw!",
+     "face": "excited",
+     "acting": "like he won the lottery",
+     "move": "dance",
+     "gesture": "cheer"
+    },
+    {
+     "who": "rico",
+     "text": "Enjoy! Promise, walang tatawag sa'yo.",
+     "face": "happy",
+     "acting": "warm, far too sincere",
+     "to": "migs"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.3,
+     "gesture": "sip",
+     "label": "narinig na niya|'yan dati"
+    },
+    {
+     "who": "migs",
+     "face": "happy",
+     "beat": 2.2,
+     "define": "LEAVE|(pangngalan)|Trabaho pa rin,/pero nakatsinelas."
+    }
+   ],
+   "light": "dusk",
+   "card": "THURSDAY, 5:59 PM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "face": "worried",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "rico",
+      "msgs": [
+       [
+        "rico",
+        "Good morning Migs!",
+        0.2
+       ],
+       [
+        "rico",
+        "Alam kong leave ka",
+        1.0
+       ],
+       [
+        "rico",
+        "PERO",
+        1.9
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Hindi pa ako nakakapagtsinelas.",
+     "face": "deadpan",
+     "acting": "dead inside",
+     "move": "shake"
+    }
+   ],
+   "music": "off",
+   "card": "FRIDAY, 8:01 AM",
+   "place": "beach"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs! Last na 'to, promise! Nasaan 'yung stapler?",
+     "face": "worried",
+     "acting": "on the phone, national emergency",
+     "shot": "close"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, hawak n'yo po.",
+     "face": "deadpan",
+     "acting": "gentle, pointing it out",
+     "to": "rico",
+     "react": {
+      "rico": "shocked"
+     }
+    },
+    {
+     "who": "rico",
+     "text": "Ah... Migs! Kumusta ang dagat?",
+     "face": "grin",
+     "acting": "smooth recovery, fooling nobody"
+    }
+   ],
+   "light": "day",
+   "card": "9:30 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Lumalangoy ako noon. Isang kamay lang.",
+     "face": "deadpan",
+     "acting": "flat, still traumatized"
+    },
+    {
+     "who": "migs",
+     "text": "'Yung isa, naka-speaker.",
+     "face": "camera",
+     "acting": "dry, staring at the camera",
+     "pause": 0.5,
+     "label": "muntik nang|malunod"
+    }
+   ],
+   "music": "off",
+   "place": "beach"
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "bea",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team, dapat kaya natin kahit wala si Migs!",
+     "face": "proud",
+     "acting": "inspiring leader speech"
+    },
+    {
+     "who": "rico",
+     "text": "Tawagan natin siya. Para ma-discuss.",
+     "face": "excited",
+     "acting": "delighted with his own idea",
+     "cut": {
+      "kind": "splash",
+      "text": "WALA SIYA|KASAMA SIYA"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "bea",
+     "face": "cringe",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "lightning"
+    }
+   ],
+   "light": "day",
+   "card": "11:00 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "face": "angry",
+     "beat": 2.8,
+     "cut": {
+      "kind": "chat",
+      "with": "rico",
+      "msgs": [
+       [
+        "rico",
+        "Last na 'to",
+        0.2
+       ],
+       [
+        "rico",
+        "Last na talaga",
+        1.0
+       ],
+       [
+        "rico",
+        "Last_FINAL_v2",
+        1.8
+       ]
+      ],
+      "status": "online"
+     }
+    },
+    {
+     "who": "migs",
+     "text": "Pinatay ko 'yung phone.",
+     "face": "smug",
+     "acting": "savouring his small victory",
+     "gesture": "cross"
+    },
+    {
+     "who": "migs",
+     "text": "Tinawagan niya 'yung lifeguard.",
+     "face": "camera",
+     "acting": "horror, very quiet",
+     "pause": 0.6,
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.5,
+     "fx": "bw",
+     "gesture": "headgrab"
+    }
+   ],
+   "music": "off",
+   "card": "1:15 PM",
+   "place": "beach"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "rico"
+   ],
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Sir! Naka-leave 'yung tao! Maawa kayo!",
+     "face": "angry",
+     "acting": "scolding her own boss",
+     "to": "rico",
+     "fx": "fire"
+    },
+    {
+     "who": "rico",
+     "text": "Sige na nga. Hindi na ako tatawag.",
+     "face": "sad",
+     "acting": "small, like a scolded child",
+     "to": "bea"
+    },
+    {
+     "who": "rico",
+     "face": "sad",
+     "beat": 1.4,
+     "move": "slump",
+     "fx": "gloom"
+    }
+   ],
+   "light": "day",
+   "card": "2:00 PM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Alas tres, binuksan ko ulit ang phone. Tahimik.",
+     "face": "happy",
+     "acting": "blissful, long exhale"
+    },
+    {
+     "who": "migs",
+     "face": "suspicious",
+     "beat": 1.2
+    },
+    {
+     "who": "migs",
+     "text": "Bakit ang tahimik? Kaya na nila?!",
+     "face": "panic",
+     "acting": "spiralling, voice rising",
+     "move": "lean",
+     "fx": "punch"
+    }
+   ],
+   "music": "off",
+   "hud": {
+    "who": "migs",
+    "label": "KAPAYAPAAN NI MIGS",
+    "from": 100,
+    "to": 0
+   },
+   "place": "beach"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "rico",
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs?! Naka-leave ka, ah!",
+     "face": "shocked",
+     "acting": "truly scandalized",
+     "to": "migs",
+     "move": "jump",
+     "call": true
+    },
+    {
+     "who": "migs",
+     "text": "Dumaan lang, Sir. May kailangan ba kayo?",
+     "face": "grin",
+     "acting": "needy, pretending to be casual",
+     "to": "rico",
+     "label": "apat na oras|ang biyahe"
+    },
+    {
+     "who": "rico",
+     "text": "Wala na. Nahanap ko na ulit 'yung stapler.",
+     "face": "proud",
+     "acting": "kind, very pleased with himself",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "sad",
+     "beat": 1.5,
+     "move": "stone",
+     "fx": "crack"
+    },
+    {
+     "who": "migs",
+     "text": "Kahit ano na, Sir. Last na 'to, promise.",
+     "face": "worried",
+     "acting": "begging, voice breaking",
+     "to": "rico",
+     "pause": 0.4
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.5,
+     "gesture": "sip"
+    }
+   ],
+   "light": "night",
+   "card": "7:00 PM",
+   "music": "heart"
+  }
+ ]
+}

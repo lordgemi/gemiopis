@@ -1,0 +1,353 @@
+{
+ "id": "012",
+ "title": "Nawawala ang baon",
+ "ask2": "Sino'ng magnanakaw sa ref?",
+ "caption": "Hindi 'yung ulam ang masakit. 'Yung baunan. Kay Mama 'yon. 🍱 I-tag ang suspek. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "light": "day",
+   "card": "12:00 NN",
+   "warning": "MAY NAWAWALA",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya Dan! Nawawala po 'yung baon ko!",
+     "face": "panic",
+     "acting": "crying out like a kidnapping",
+     "call": true,
+     "to": "dan",
+     "gesture": "headgrab"
+    },
+    {
+     "who": "dan",
+     "text": "Ano'ng itsura niya?",
+     "face": "deadpan",
+     "acting": "weary police officer taking a report"
+    },
+    {
+     "who": "jopay",
+     "text": "Adobo po. May itlog. Mabait.",
+     "face": "sad",
+     "acting": "describing a lost loved one",
+     "cut": {
+      "kind": "splash",
+      "text": "MISSING:|ADOBO"
+     }
+    },
+    {
+     "who": "jopay",
+     "text": "At kay Mama po 'yung baunan!",
+     "face": "panic",
+     "acting": "the real tragedy, voice breaking"
+    },
+    {
+     "who": "dan",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "recoil",
+     "fx": "lightning"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "BAUNAN|(pangngalan)|Mas mahal ni Mama/kaysa sa 'yo."
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sa ref na 'yon, walang inosente.",
+     "face": "suspicious",
+     "acting": "film noir detective, low and slow",
+     "fx": "bw"
+    },
+    {
+     "who": "jopay",
+     "text": "May yogurt doon, mas senior pa sa akin.",
+     "face": "deadpan",
+     "acting": "hard-boiled, dead serious",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "rico"
+   ],
+   "light": "day",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sir, may sulat po 'yung magnanakaw!",
+     "face": "shocked",
+     "acting": "breathless, holding up evidence"
+    },
+    {
+     "who": "jopay",
+     "text": "'Masarap. Kulang sa suka.'",
+     "face": "angry",
+     "acting": "reading, more insulted every word",
+     "cut": {
+      "kind": "splash",
+      "text": "NI-REVIEW|PA!"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "text": "At least, may feedback!",
+     "face": "grin",
+     "acting": "bright, useless manager optimism"
+    },
+    {
+     "who": "jopay",
+     "face": "angry",
+     "beat": 1.2,
+     "fx": "steam"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "light": "day",
+   "card": "KINABUKASAN",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Nilagyan ko na po ng note. 'May laway na 'to.'",
+     "face": "proud",
+     "acting": "sure she has already won",
+     "gesture": "cross"
+    },
+    {
+     "who": "dan",
+     "text": "O, may sagot.",
+     "face": "suspicious",
+     "acting": "peering into the fridge, low"
+    },
+    {
+     "who": "jopay",
+     "text": "'Okay lang.'",
+     "face": "shocked",
+     "acting": "reading in slow horror",
+     "fx": "punch",
+     "pause": 0.5
+    },
+    {
+     "who": "dan",
+     "text": "E ano'ng kinain mo kahapon?",
+     "face": "suspicious",
+     "acting": "casual, but something is off",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "'Yung isa pa pong baon sa ref.",
+     "face": "happy",
+     "acting": "cheerful, no guilt at all"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.4,
+     "gesture": "sip",
+     "label": "teka lang..."
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "STAKEOUT, 6:00 AM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Jopay? Bakit nakatayo ka riyan?",
+     "face": "suspicious",
+     "acting": "sleepy, confused"
+    },
+    {
+     "who": "jopay",
+     "text": "Halaman po ako, Kuya.",
+     "face": "deadpan",
+     "acting": "whispering without moving her lips",
+     "label": "undercover",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.3,
+     "fx": "crickets"
+    },
+    {
+     "who": "migs",
+     "text": "Didiligan ba kita?",
+     "face": "neutral",
+     "acting": "sincere, too tired to question it"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "bea",
+    "migs"
+   ],
+   "light": "day",
+   "card": "12:00 NN",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Huli ka! Ate Bea?!",
+     "face": "shocked",
+     "acting": "triumph turning into heartbreak",
+     "gesture": "point",
+     "move": "jump",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Ikaw ang nauna! Inuubos mo 'yung baon ko!",
+     "face": "angry",
+     "acting": "cornered, exploding with her mouth full",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "'Yung may letter M po? Akala ko, 'Mine'!",
+     "face": "worried",
+     "acting": "honest, slowly realizing",
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "M FOR|MINE?"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "jopay",
+     "text": "Heart pa nga 'yung itlog. Kinilig po ako.",
+     "face": "shy",
+     "acting": "sweet confession, making it worse"
+    },
+    {
+     "who": "migs",
+     "text": "M? As in... Migs?",
+     "face": "shy",
+     "acting": "soft, suddenly wide awake",
+     "to": "bea",
+     "fx": "hearts"
+    },
+    {
+     "who": "bea",
+     "text": "M for Monday!",
+     "face": "panic",
+     "acting": "blurted out, far too loud",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Bea, Thursday ngayon.",
+     "face": "smug",
+     "acting": "gentle, enjoying this",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "panic",
+     "beat": 1.5,
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Natural na hugis heart 'yung itlog.",
+     "face": "deadpan",
+     "acting": "firm, scientific, lying"
+    },
+    {
+     "who": "bea",
+     "text": "Depende sa manok.",
+     "face": "shy",
+     "acting": "tiny, knows it is hopeless",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "jopay",
+    "dan"
+   ],
+   "light": "dusk",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "O, ayan na 'yung baunan ng Mama mo.",
+     "face": "sigh",
+     "acting": "grudging surrender",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Ate... nasaan po 'yung takip?",
+     "face": "worried",
+     "acting": "quiet, terrified",
+     "to": "bea",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "Bea, takbo!",
+     "face": "panic",
+     "acting": "shouting like a bomb warning",
+     "call": true,
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "faint"
+    }
+   ]
+  }
+ ]
+}
