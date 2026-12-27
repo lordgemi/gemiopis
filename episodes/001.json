@@ -158,6 +158,74 @@
    "set": "office",
    "light": "night",
    "cast": [
+    "bea",
+    "migs"
+   ],
+   "stand": {
+    "bea": "migs"
+   },
+   "card": "FRIDAY, 8:47 PM",
+   "hud": {
+    "who": "migs",
+    "label": "PASENSYA NI MIGS",
+    "from": 12,
+    "to": 0
+   },
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Migs, may idadagdag lang ako.",
+     "face": "shy",
+     "shot": "two"
+    },
+    {
+     "who": "migs",
+     "text": "Akala ko ba one field?",
+     "face": "suspicious"
+    },
+    {
+     "who": "bea",
+     "text": "One field nga. Per company code.",
+     "face": "grin",
+     "label": "heto na"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.2
+    },
+    {
+     "who": "migs",
+     "text": "Ilan ang company code?",
+     "face": "worried",
+     "pause": 0.4
+    },
+    {
+     "who": "bea",
+     "face": "sideeye",
+     "beat": 0.9
+    },
+    {
+     "who": "bea",
+     "text": "Forty-seven. Small lang.",
+     "face": "grin",
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "47 PIRASO|SMALL DAW"
+     }
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.3
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "night",
+   "cast": [
     "migs"
    ],
    "card": "SATURDAY, 2:03 AM",

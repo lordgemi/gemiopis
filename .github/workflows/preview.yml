@@ -27,6 +27,7 @@ jobs:
           git fetch -q --depth 1 origin preview && mkdir -p out/voices && git archive FETCH_HEAD voices | tar x -C out || true
           rm -f out/voices/*.lite.wav
           [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY is missing from the repository secrets" | tee out/log.txt; exit 1; }
+          python run.py voices $(grep -oE '^[0-9]{3}' preview/request.txt) 2>&1 | tee -a out/log.txt || grep -q "DailyLimit" out/log.txt || exit 1
           for n in $(grep -oE '^[0-9]{3}' preview/request.txt); do
             if ! python run.py render $n 2>&1 | tee -a out/log.txt; then
               grep -q "DailyLimit" out/log.txt || exit 1

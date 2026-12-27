@@ -4,7 +4,7 @@ from voice import ROOT
 import act
 MOODS=set(act.FACE); SETS={"office","meeting","pantry","interview"}; LIGHT={"day","dusk","night"}; SFX={"thud","ding"}
 BANNED=re.compile(r"accenture|deloitte|capgemini|infosys|\btcs\b|wipro|cognizant|\bibm\b|\bpwc\b|\bkpmg\b|\bey\b|globe|smart|ayala|\bsm\b|jollibee|meralco|duterte|marcos|robredo|putang|gago|tanga|bobo|puta|\bsex",re.I)
-BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 25-35 seconds.
+BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 62-75 seconds.
 CHARACTERS (never change them):
 - migs: ABAPer. Tired, deadpan, teal hoodie. Excuse for everything: "Works in DEV naman."
 - bea: FI functional. Polished, asks for a "small change lang". Secretly soft for Migs and always denies it.
@@ -29,7 +29,7 @@ FORMAT: JSON object {"title": max 26 chars, "ask2": question for the comments, m
 Spoken line: {"who":id,"text":"...","face":FACE,"to":"id they talk to","call":true only when shouting across the office,"shot":"optional wide|two|close|over (over = the listener in front, the speaker behind)","sfx":"optional thud (after a painful reveal) or ding","pause":optional 0.2-1.0,"acting":"voice direction, 3-8 English words","label":"optional","react":{"other id":FACE} optional}
 Silent beat: {"who":id,"face":FACE,"beat":seconds 0.8-1.5,"to":"optional id they look at","gesture":"optional sip (dan only) or facepalm","define":"optional"}
 FACE is one of: """+", ".join(sorted(act.FACE))+"""
-RULES: 4-6 scenes, 7-11 spoken lines, 35-65 words in total, max 11 words per line, 4-8 silent beats. The first scene is office with 2-3 people and has a card. At least 2 interview scenes. One "call" across the office in most episodes. Spell numbers as words. At most 2 thuds."""
+RULES: 6-8 scenes, 17-22 spoken lines, 80-115 words in total, max 11 words per line, 9-14 silent beats. The first scene is office with 2-3 people and has a card. At least 2 interview scenes. One "call" across the office in most episodes. Spell numbers as words. At most 2 thuds."""
 
 def check(e):
     bad=[]; cast={"migs","bea","dan","rico","jopay"}
@@ -38,10 +38,10 @@ def check(e):
         if not 3<=len(e["title"])<=30: bad.append("title must be 3-26 characters")
         if not 4<=len(e["ask2"])<=30: bad.append("ask2 max 24 characters")
         if not 10<=len(e["caption"])<=300: bad.append("caption length")
-        if not 4<=len(e["scenes"])<=7: bad.append("need 4-6 scenes")
-        if not 4<=len(L)<=14: bad.append(f"need 7-11 spoken lines, got {len(L)}")
-        if not 16<=words<=72: bad.append(f"need 35-65 words, got {words}")
-        if not 3<=len(BT)<=10: bad.append(f"need 4-8 silent beats, got {len(BT)}")
+        if not 4<=len(e["scenes"])<=9: bad.append("need 6-8 scenes")
+        if not 4<=len(L)<=26: bad.append(f"need 17-22 spoken lines, got {len(L)}")
+        if not 16<=words<=135: bad.append(f"need 80-115 words, got {words}")
+        if not 3<=len(BT)<=20: bad.append(f"need 9-14 silent beats, got {len(BT)}")
         if e["scenes"][0]["set"]=="interview" or not e["scenes"][0].get("card"): bad.append("first scene must be office with a card")
         for s in e["scenes"]:
             if s.get("music","light") not in {"light","tense","heart","off"}: bad.append("unknown music")

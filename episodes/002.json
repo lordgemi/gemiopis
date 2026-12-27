@@ -116,6 +116,98 @@
    "music": "tense"
   },
   {
+   "set": "office",
+   "light": "day",
+   "cast": [
+    "rico",
+    "migs",
+    "dan"
+   ],
+   "stand": {
+    "rico": "migs"
+   },
+   "card": "MONDAY, 10:30 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Migs, gaano katagal ang fix?",
+     "face": "worried",
+     "shot": "two"
+    },
+    {
+     "who": "migs",
+     "text": "Five minutes lang, sir.",
+     "face": "grin",
+     "label": "walang basehan"
+    },
+    {
+     "who": "dan",
+     "face": "sideeye",
+     "beat": 1.1
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "light": "dusk",
+   "cast": [
+    "dan",
+    "migs",
+    "jopay"
+   ],
+   "card": "MONDAY, 6:45 PM",
+   "hud": {
+    "who": "dan",
+    "label": "PASENSYA NI DAN",
+    "from": 25,
+    "to": 0
+   },
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Migs, naayos mo na?",
+     "face": "suspicious",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Opo! Pero may tatlong bagong dump.",
+     "face": "grin"
+    },
+    {
+     "who": "jopay",
+     "text": "Kanina po, isa lang 'yung dump.",
+     "face": "worried"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.2
+    },
+    {
+     "who": "migs",
+     "text": "Works in QA naman.",
+     "face": "shy",
+     "cut": {
+      "kind": "splash",
+      "text": "WORKS IN QA|NAMAN!"
+     }
+    },
+    {
+     "who": "dan",
+     "text": "Production, Migs. Nasa production ang client!",
+     "face": "angry",
+     "to": "migs",
+     "sfx": "thud"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 0.9
+    }
+   ]
+  },
+  {
    "set": "interview",
    "cast": [
     "migs"
@@ -167,6 +259,31 @@
     }
    ],
    "music": "off"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Sinabi ko sa client, scheduled maintenance.",
+     "face": "proud"
+    },
+    {
+     "who": "rico",
+     "text": "Hindi lang na-schedule.",
+     "face": "cringe",
+     "pause": 0.4
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 1.0
+    }
+   ]
   },
   {
    "set": "interview",

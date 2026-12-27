@@ -23,7 +23,8 @@
      "shot": "wide",
      "cut": {
       "kind": "splash",
-      "text": "FIVE MINUTES|DAW", "y": 1130
+      "text": "FIVE MINUTES|DAW",
+      "y": 1130
      }
     },
     {
@@ -45,6 +46,119 @@
     "from": 100,
     "to": 5
    }
+  },
+  {
+   "set": "meeting",
+   "light": "dusk",
+   "cast": [
+    "rico",
+    "bea",
+    "migs"
+   ],
+   "card": "6:20 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Hintayin lang natin 'yung iba, ha.",
+     "face": "happy",
+     "shot": "wide"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 0.9
+    },
+    {
+     "who": "bea",
+     "text": "Sir, tayo lang po ang invited.",
+     "face": "deadpan"
+    },
+    {
+     "who": "rico",
+     "text": "Share ko na ang screen. Kita n'yo na ba?",
+     "face": "excited",
+     "label": "maling screen"
+    },
+    {
+     "who": "bea",
+     "text": "Hindi pa po, sir.",
+     "face": "camera"
+    },
+    {
+     "who": "rico",
+     "text": "Ngayon?",
+     "face": "excited"
+    },
+    {
+     "who": "bea",
+     "text": "Hindi pa rin po.",
+     "face": "sigh",
+     "pause": 0.4
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.0
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "light": "night",
+   "cast": [
+    "rico",
+    "bea",
+    "migs"
+   ],
+   "card": "7:45 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Okay, last na lang 'to.",
+     "face": "proud"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "LAST NA LANG|(babala)|May kasunod pa./At may kasunod pa 'yon."
+    },
+    {
+     "who": "bea",
+     "text": "Sir, pang-apat na last na 'yan.",
+     "face": "angry",
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "face": "grin",
+     "beat": 1.0
+    },
+    {
+     "who": "rico",
+     "text": "May questions ba kayo?",
+     "face": "happy"
+    },
+    {
+     "who": "bea",
+     "text": "Wala po!",
+     "face": "panic"
+    },
+    {
+     "who": "rico",
+     "text": "Sige, ulitin ko na lang lahat.",
+     "face": "excited",
+     "cut": {
+      "kind": "splash",
+      "text": "WALA|NA NGA E!"
+     }
+    },
+    {
+     "who": "bea",
+     "face": "sigh",
+     "beat": 1.2
+    }
+   ]
   },
   {
    "set": "meeting",
