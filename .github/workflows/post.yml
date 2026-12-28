@@ -2,7 +2,7 @@ name: Post
 # Looks a few times a day whether an episode is due (the plan is in cast.json) and posts it to each connected platform.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       what: { type: choice, options: [check, test, post, daily], default: check, description: "check = connections only, test = upload but nothing public, post = publish now, daily = publish if the plan says so" }
