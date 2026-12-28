@@ -22,10 +22,11 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg libcairo2 fontconfig
           pip install -r requirements.txt
       - uses: actions/cache@v4
-        with: { path: models, key: whisper-small-1 }
+        with: { path: models, key: ear-and-times-2 }
       - name: The automatic ear
         run: |
-          pip install sherpa-onnx
+          pip install sherpa-onnx onnxruntime
+          ls models/align/*/model*.onnx 2>/dev/null || { mkdir -p models/align && curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05.tar.bz2 | tar xj -C models/align; }
           [ -f models/sherpa-onnx-whisper-small/small-tokens.txt ] || { mkdir -p models && curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C models && rm -f models/sherpa-onnx-whisper-small/small-*coder.onnx; }
       - id: v
         name: Record and check the missing lines
@@ -38,6 +39,7 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ] && [ $todo = 0 ]; then echo "Nothing left to do."; echo "list=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
           export LINES_PER_REQUEST=$(grep -oP '^batch=\K\d+' preview/request.txt || echo 5)
           set -o pipefail; python run.py voices $N 2>&1 | tee out/voices/log.txt
+          python run.py times $N && cp voices/times.json out/voices/times.json
           for n in $N; do GEMINI_API_KEY=none python run.py ready $n && ok="$ok\"$n\"," ; done
           echo "list=[${ok%,}]" >> "$GITHUB_OUTPUT"
       - if: always()
@@ -60,7 +62,7 @@ jobs:
           pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with: { name: voices, path: out/voices }
-      - run: python run.py render ${{ matrix.ep }} && python run.py qa ${{ matrix.ep }}
+      - run: cp out/voices/times.json voices/times.json && python run.py render ${{ matrix.ep }} && python run.py qa ${{ matrix.ep }}
       - uses: actions/upload-artifact@v4
         with: { name: "ep-${{ matrix.ep }}", path: "out/${{ matrix.ep }}.*", retention-days: 5, compression-level: 0 }
   save:
@@ -85,6 +87,7 @@ jobs:
               if l["status"] == "ok": shutil.copy("dl/voices/"+l["file"], "voices/"+l["file"])
               if l["status"] != "missing" and os.path.exists("preview/retake.txt"): t = open("preview/retake.txt").read().split(); open("preview/retake.txt", "w").write("".join(x+"\n" for x in t if x != l["file"]))
           P
+          [ -f dl/voices/times.json ] && cp dl/voices/times.json voices/times.json
           git config user.name episode-bot && git config user.email episode-bot@users.noreply.github.com
           git add voices preview/retake.txt && git diff --cached --quiet || { git commit -qm "Approved recordings (checked automatically)" && git pull -q --rebase origin main && git push -q origin HEAD:main; }
           cd /tmp/p && git init -q -b preview && git config user.name episode-bot && git config user.email episode-bot@users.noreply.github.com

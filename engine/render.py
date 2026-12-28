@@ -100,10 +100,14 @@ def caption_chunks(l):
             cur.append(x)
             if len(" ".join(cur)) >= goal-2 and len(" ".join(w[i+1:])) > 5: ch.append(" ".join(cur)); cur = []
         if cur: ch.append(" ".join(cur))
+    if l.get("words") and len(l["words"]) == len(l["text"].split()) == sum(len(x.split()) for x in ch):   # measured on the recording
+        out = []; i = 0
+        for x in ch: n = len(x.split()); W = [l["t0"]+w for w in l["words"][i:i+n]]; i += n; out.append((l["t0"] if not out else W[0]-.05, 0, x, W))
+        end = l["t1"]+min(l["gap"], .5); return [(a, out[j+1][0] if j+1 < len(out) else end, x, W) for j, (a, _, x, W) in enumerate(out)]
     tot = sum(len(x)+3 for x in ch); t = l["t0"]; out = []
     for x in ch:
-        d = (l["t1"]-l["t0"])*(len(x)+3)/tot; out.append((t, t+d, x)); t += d
-    out[-1] = (out[-1][0], l["t1"]+min(l["gap"], .5), out[-1][2]); return out
+        d = (l["t1"]-l["t0"])*(len(x)+3)/tot; out.append((t, t+d, x, None)); t += d
+    out[-1] = (out[-1][0], l["t1"]+min(l["gap"], .5), out[-1][2], None); return out
 
 
 def sc_x(sc): return INT[sc['cast'][0]][0]
@@ -478,12 +482,12 @@ class Renderer:
             p = s.cast[sc["cast"][0]]; e = ease((lt-.1)/.3); c.save(); c.translate((1-e)*-700, 0); D.rr(c, -30, 1330, 520, 128, 20); D.fill(c, p["color"], 7)
             D.text(c, p["name"], 60, 1392, 56, "#ffffff", anchor="l", outline=8); D.text(c, p["role"], 60, 1438, 36, "#ffffff", anchor="l", outline=6); c.restore()
         if line and line.get('text'):
-            for a, b, x in caption_chunks(line):
+            for a, b, x, wt in caption_chunks(line):
                 if a <= t < b:
                     e = .86+.14*ease((t-a)/.1); col = s.cast[line["who"]]["color"]; big = 1.28 if line.get("call") else 1; e *= big; c.save(); c.translate(540, 1548); c.scale(e, e); size = 78 if len(x) < 20 else 64
                     c.set_line_join(cairo.LINE_JOIN_ROUND); words = x.split(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); sp = c.text_extents("n n")[4]-c.text_extents("nn")[4]; ww = [c.text_extents(q)[4] for q in words]; x0 = -(sum(ww)+sp*(len(words)-1))/2
                     tot = sum(len(q)+1 for q in words); now = max(0, min(.999, (t-a)/max(.05, min(b, line["t1"])-a)))*tot; acc = 0; D.text(c, x, 0, 0, size, "#ffffff", outline=22)
-                    for q, wq in zip(words, ww): on = acc <= now < acc+len(q)+1; acc += len(q)+1; on and D.text(c, q, x0, 0, size, "#FFD84D", anchor="l"); x0 += wq+sp
+                    for j, (q, wq) in enumerate(zip(words, ww)): on = wt[j]-.03 <= t < (wt[j+1]-.03 if j+1 < len(wt) else 1e9) if wt else acc <= now < acc+len(q)+1; acc += len(q)+1; on and D.text(c, q, x0, 0, size, "#FFD84D", anchor="l"); x0 += wq+sp
                     c.restore()
                     D.rr(c, 470, 1580, 140, 12, 6); D.fill(c, col, 0)
     def pill(s, c, q, y, bg, fg, e, size=52):
@@ -509,7 +513,12 @@ class Renderer:
 
 def build(ep, cast_file, out, stills=None):
     cast = cast_file["characters"]; items = [(l["text"], l["who"], l) for s in ep["scenes"] for l in s["lines"] if not is_beat(l)]
-    clips = voice.speak(items, cast_file); scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
+    clips = voice.speak(items, cast_file)
+    import times; S = times.load()
+    for x, a in zip(items, clips):   # when each word is spoken, for the subtitles
+        w = S.get(voice.line_file(*x, cast_file)); x[2].pop("words", None)
+        if w and w["t"] and w["n"] == len(a): x[2]["words"] = w["t"]
+    scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
     a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = 2.9
     if stills:
         for i, t in enumerate(stills): R.frame(min(t, total+END-.1)).write_to_png(out.replace(".mp4", f"_{i}.png"))

@@ -36,6 +36,8 @@ elif cmd=="report":   # python run.py report FOLDER: one page with everything a 
     print("\n".join(out))
 elif cmd=="join":   # python run.py join NAME 001 002 003: one long video, no quality loss
     import subprocess; t=os.path.join(R,"out","join.txt"); open(t,"w").write("".join(f"file '{os.path.join(R,'out',n+'.mp4')}'\n" for n in sys.argv[3:])); subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",t,"-c","copy",os.path.join(R,"out",sys.argv[2]+".mp4")],check=True)
+elif cmd=="times":   # measure when every word is spoken, for the subtitles (all episodes, or the ones named)
+    import times; N=sys.argv[2:] or sorted(os.path.basename(f)[:3] for f in glob.glob(os.path.join(R,"episodes","*.json"))); times.fill([(l["text"],l["who"],l) for n in N for s in load("episodes",n+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json"))
 elif cmd=="ready":   # exit 0 when every line of this episode is recorded
     import voice; ok=voice.ready([(l["text"],l["who"],l) for s in load("episodes",sys.argv[2]+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json")); print(sys.argv[2],"ready" if ok else "still needs voices",file=sys.stderr); sys.exit(0 if ok else 1)
 else: print(__doc__)
