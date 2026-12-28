@@ -17,6 +17,7 @@ if cmd=="make":
     if not ep: import write; ep=write.new_episode()
     render(ep,"site")
 elif cmd=="live": print("live="+str(bool(load("cast.json").get("live"))).lower())
+elif cmd=="due": import post; print("true" if post.any_due() else "false")
 elif cmd=="post": import post; a=sys.argv[2:]+["","",""]; post.run(a[0] or "check",a[1],a[2],"daily" in sys.argv)
 elif cmd=="video":   # python run.py video [NNN] FOLDER: the video TikTok gets next
     import post, shutil; h=post.finished(); q=[sys.argv[2]] if sys.argv[2] else post.queue("TikTok",post.load(),h)

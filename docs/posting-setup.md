@@ -35,6 +35,6 @@ Connect **only TikTok** in Buffer, make an API key there, save it as secret `BUF
 Open [the Post workflow](https://github.com/lordgemi/gemiopis/actions/workflows/post.yml) > Run workflow:
 - `check` only looks whether the keys work and belong to Opis Nanaman.
 - `test` really uploads episode 1, but nothing public: private on YouTube, a draft on Facebook, checked but not published on Instagram. Delete the YouTube and Facebook test copies afterwards.
-- `post` publishes. It is locked until `"live"` is `true` in `cast.json`. After that, one episode a day goes out by itself at about 7 PM Manila time.
+- `post` publishes right now. `daily` publishes only if the plan in `cast.json` says an episode is due; GitHub does that by itself.
 
 If something needs a look, the robot opens an issue in this repository and GitHub emails you.

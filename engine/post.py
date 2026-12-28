@@ -166,6 +166,16 @@ def episode(n):
 PF=E("POSTED") or os.path.join(R,"posted.json")
 def load(): return json.load(open(PF,encoding="utf8")) if os.path.exists(PF) else {}
 def queue(name,done,have): return [n for n in have if name not in done.get(n,{})]
+PH=datetime.timezone(datetime.timedelta(hours=8))
+def due(name,done,cast,now=None):
+    """Is it this platform's turn? Launch day has several times, every other day has one (hours in Manila, see "plan" in cast.json).
+    A late or missed run catches up, but two episodes are never closer than 45 minutes."""
+    now=now or datetime.datetime.now(PH); P=cast["plan"]; L=P["launch"]
+    if now.date().isoformat()<L["date"]: return False
+    H=L["hours"] if now.date().isoformat()==L["date"] else P["daily"]; W=[datetime.datetime.fromisoformat(v[name]["when"]).astimezone(PH) for v in done.values() if name in v]
+    return sum(w.date()==now.date() for w in W)<sum(h<=now.hour for h in H) and (not W or now-max(W)>datetime.timedelta(minutes=45))
+def any_due(cast=None):
+    cast=cast or json.load(open(os.path.join(R,"cast.json"),encoding="utf8")); N=[x for x in E("CONNECTED","YouTube,Facebook,Instagram").split(",") if x]; return bool(cast.get("live")) and any(due(n,load(),cast) for n in N)
 def run(what,only="",want="",daily=False):
     """what: check (connections only), test (uploads, nothing public), post"""
     cast=json.load(open(E("CAST") or os.path.join(R,"cast.json"),encoding="utf8")); show=cast["show"]; have=finished(); done=load(); out=[]; ids=[x.strip().lower() for x in only.split(",") if x.strip()]
@@ -178,8 +188,7 @@ def run(what,only="",want="",daily=False):
         try:
             who=p.login(show)
             if what=="check": left=len(queue(p.name,done,have)); out.append(f"- **{p.name}**: connected as {who}, {left} episodes waiting"); print(out[-1]); continue
-            last=max((v[p.name]["when"] for v in done.values() if p.name in v),default=""); 
-            if daily and last and time.time()-datetime.datetime.fromisoformat(last).timestamp()<20*3600: out.append(f"- **{p.name}**: already posted in the last 20 hours"); print(out[-1]); continue
+            if daily and not due(p.name,done,cast): out.append(f"- **{p.name}**: not its turn yet"); print(out[-1]); continue
             q=[want] if want else (have if what=="test" else queue(p.name,done,have))
             if not q: out.append(f"- **{p.name}**: no finished episode left"); print(out[-1]); continue
             n=q[0]

@@ -1,11 +1,11 @@
 name: Post
-# Every evening: one finished episode to each connected platform. Does nothing while "live" is false in cast.json.
+# Looks a few times a day whether an episode is due (the plan is in cast.json) and posts it to each connected platform.
 on:
   schedule:
-    - cron: "7 11 * * *"   # 7:07 PM Manila (GitHub can start it later)
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
-      what: { type: choice, options: [check, test, post], default: check, description: "check = connections only, test = upload but nothing public, post = publish" }
+      what: { type: choice, options: [check, test, post, daily], default: check, description: "check = connections only, test = upload but nothing public, post = publish now, daily = publish if the plan says so" }
       platforms: { default: "", description: "empty = all, or for example: youtube,facebook" }
       episode: { default: "", description: "empty = next one, or for example: 001" }
 permissions: { contents: write, issues: write, pages: write, id-token: write }
@@ -16,15 +16,20 @@ jobs:
     timeout-minutes: 60
     environment: { name: github-pages }
     env:
-      WHAT: ${{ inputs.what || 'post' }}
+      WHAT: ${{ (inputs.what == 'daily' || !inputs.what) && 'post' || inputs.what }}
       PLATFORMS: ${{ inputs.platforms }}
       EPISODE: ${{ inputs.episode }}
-      DAILY: ${{ github.event_name == 'schedule' && 'daily' || '' }}
+      DAILY: ${{ (github.event_name == 'schedule' || inputs.what == 'daily') && 'daily' || '' }}
+      CONNECTED: YouTube,Facebook,Instagram${{ secrets.BUFFER_API_KEY != '' && ',TikTok' || '' }}
       HAS_BUFFER: ${{ secrets.BUFFER_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - id: live
-        run: echo "go=$([ "$WHAT" != post ] || python3 -c 'import json,sys;sys.exit(not json.load(open("cast.json"))["live"])' && echo true || echo false)" >> $GITHUB_OUTPUT
+        run: |
+          if [ "$DAILY" = daily ]; then go=$(python3 run.py due)
+          elif [ "$WHAT" = post ]; then go=$(python3 -c 'import json;print(str(json.load(open("cast.json"))["live"]).lower())')
+          else go=true; fi
+          echo "go=$go" >> $GITHUB_OUTPUT
       - if: steps.live.outputs.go == 'true'
         run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg > /dev/null
