@@ -1,8 +1,9 @@
 {
  "id": "018",
  "title": "Password expired",
+ "hook": "Password expired, kung kailan deadline na 🔐",
  "ask2": "Pang-ilang password mo na?",
- "caption": "Bawal ang birthday, bawal ang aso, bawal ang luma. Ano pa'ng natira? 🔐 I-tag ang laging naka-lock out. #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "caption": "Bawal birthday. Bawal ang aso. Pang-ilang password mo na? #opisnanaman #officelife #pinoymemes #password",
  "scenes": [
   {
    "set": "office",

@@ -1,8 +1,9 @@
 {
  "id": "015",
  "title": "Pumasok para mag-online",
+ "hook": "3 oras na commute para mag-online meeting sa office 🚌",
  "ask2": "Ilang oras commute mo?",
- "caption": "Tatlong oras sa biyahe para mag-\"can you hear me?\" sa katabi. 🚌💻 I-tag ang kasabay mo! #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "caption": "Naka-call ka sa katabi mo. Ilang oras ang biyahe mo? #opisnanaman #officelife #pinoymemes #commute",
  "scenes": [
   {
    "set": "office",

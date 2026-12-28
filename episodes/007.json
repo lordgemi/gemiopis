@@ -1,8 +1,9 @@
 {
  "id": "007",
  "title": "Pamilya tayo dito",
+ "hook": "\"Pamilya tayo dito\" = walang uuwi 🏠",
  "ask2": "Pamilya ba kayo sa work?",
- "caption": "\"Pamilya tayo dito.\" Kaya pala walang OT pay. 🏠 #opisnanaman #officelife #corporatehumor #pinoymemes",
+ "caption": "Walang mana, walang allowance, may isang pizza. Ano'ng red flag ang narinig mo sa work? #opisnanaman #officelife #pinoymemes #redflag",
  "scenes": [
   {
    "set": "office",

@@ -40,7 +40,7 @@ class YouTube:
         if show.lower() not in t.lower(): raise Refused(f"the key belongs to '{t}', not to a channel named '{show}'. Nothing is posted there.")
         return t
     def send(s,ep,f,secs,test,sure):
-        d=open(f,"rb").read(); n=len(d); title=("[TEST] " if test else "")+ep["title"]+" | Opis Nanaman #shorts"
+        d=open(f,"rb").read(); n=len(d); title=("[TEST] " if test else "")+ep["hook"]+" | Opis Nanaman #shorts"
         body={"snippet":{"title":title[:100],"description":ep["text"].replace("<","").replace(">",""),"tags":[w[1:] for w in ep["caption"].split() if w.startswith("#")],"categoryId":"23","defaultLanguage":"fil","defaultAudioLanguage":"fil"},"status":{"privacyStatus":"private" if test else "public","selfDeclaredMadeForKids":False,"containsSyntheticMedia":True}}
         _,h=call(YT+"/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(body).encode(),{**s.h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(n),"X-Upload-Content-Type":"video/mp4"}); u=h["Location"]; at=0; sure()
         for i in range(5):   # a broken upload goes on where it stopped, so it can never be posted twice
@@ -93,7 +93,7 @@ class Facebook(Meta):
             if secs>FB_MAX+2.3: raise Refused(f"{secs:.0f} s is too long for a Reel (90 s)")
             g=f[:-4]+"-fb.mp4"; subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-t",str(FB_MAX-.4),"-c","copy","-movflags","+faststart",g],check=True); f=g
         u=f"{FB}/{Meta.page['id']}/video_reels"; r,_=call(u,{"upload_phase":"start"},Meta.h); v=r["video_id"]; s.upload(r.get("upload_url") or f"{UP}/video-upload/v26.0/{v}",f); sure()
-        call(u,{"upload_phase":"finish","video_id":v,"video_state":"DRAFT" if test else "PUBLISHED","title":ep["title"],"description":ep["text"]},Meta.h)
+        call(u,{"upload_phase":"finish","video_id":v,"video_state":"DRAFT" if test else "PUBLISHED","title":ep["hook"],"description":ep["text"]},Meta.h)
         for i in range(40):
             try: q=call(f"{FB}/{v}?fields=status,permalink_url",head=Meta.h)[0]
             except Exception: q={}
@@ -156,7 +156,7 @@ def fetch(n):
         d=E("VIDEOS"); b=open(os.path.join(d,n+".mp4"),"rb").read() if d else git("show",f"origin/preview:{n}.mp4"); open(f,"wb").write(b)
     s=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f],check=True,capture_output=True,text=True).stdout); return f,s
 def episode(n):
-    e=json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")); e["text"]=e["caption"]+"\n\nAI-generated cartoon. Fictional team, real pain."; return e
+    e=json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")); e.setdefault("hook",e["title"]); e["text"]=e["hook"]+"\n\n"+e["caption"]+"\n\nAI-generated cartoon. Fictional team, real pain."; return e
 PF=E("POSTED") or os.path.join(R,"posted.json")
 def load(): return json.load(open(PF,encoding="utf8")) if os.path.exists(PF) else {}
 def queue(name,done,have): return [n for n in have if name not in done.get(n,{})]

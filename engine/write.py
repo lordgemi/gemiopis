@@ -34,10 +34,11 @@ FROM EPISODE 021 ON:
 - One line per episode that people would want to send to an officemate.
 - Every fifth episode moves the slow Migs and Bea story one small step; the others may have one glance at most.
 - Use viewers' comments as topics when there are any (topics.json, "from": "comment").
-- "caption" starts with the words people would search for (for example "utang sa officemate", "naka-leave pero tinatawagan"), then the joke.
+- "hook" is the title people see when it is posted, max 70 characters. Name the officemate or moment everyone knows, so viewers think of one person right away ("Yung kawork mong ...", "May kawork kang ...", "Sino'ng ..."), with the words people would search for and one emoji. Do not start every hook the same way.
+- "caption" is one joke that does not spoil the ending, then a question that is easy and fun to answer. NEVER ask to tag, like, share, comment or follow in the hook or caption: Facebook shows such posts to fewer people. Make them want to, do not tell them to.
 - A scene with set "interview" may have "place": "beach". A scene may have "wear": {"migs": "ring"} for a swimming ring.
 THE OFFICE is one open floor. Front row: migs, then bea beside him. Row behind: jopay, dan (right behind migs), rico at a standing desk far right. People shout across rows with "call": the whole floor turns to look.
-FORMAT: JSON object {"title": max 26 chars, "ask2": question for the comments, max 24 chars, "caption": 1 funny line ending in a question that makes people tag an officemate, plus 4 hashtags, "summary": 1-2 English sentences for continuity, "scenes":[{"set":"office|meeting|pantry|interview","light":"day|dusk|night","music":"light|tense|heart|off","wide":true to open on the whole floor,"cast":[1-3 ids; interview has exactly 1],"card":"optional time card, max 22 chars","note":"optional laptop notification as 'Label: VALUE', only in office scenes","stand":{"id":"id whose desk they walk up to"} optional, office only,"lines":[spoken line or silent beat]}]}
+FORMAT: JSON object {"title": max 26 chars, shown inside the video, "hook": max 70 chars, "ask2": question for the comments, max 24 chars, "caption": 1 funny line and 1 question, plus 4 hashtags, "summary": 1-2 English sentences for continuity, "scenes":[{"set":"office|meeting|pantry|interview","light":"day|dusk|night","music":"light|tense|heart|off","wide":true to open on the whole floor,"cast":[1-3 ids; interview has exactly 1],"card":"optional time card, max 22 chars","note":"optional laptop notification as 'Label: VALUE', only in office scenes","stand":{"id":"id whose desk they walk up to"} optional, office only,"lines":[spoken line or silent beat]}]}
 Spoken line: {"who":id,"text":"...","face":FACE,"to":"id they talk to","call":true only when shouting across the office,"shot":"optional wide|two|close|over (over = the listener in front, the speaker behind)","sfx":"optional thud (after a painful reveal) or ding","pause":optional 0.2-1.0,"acting":"voice direction, 3-8 English words","label":"optional","react":{"other id":FACE} optional}
 Silent beat: {"who":id,"face":FACE,"beat":seconds 0.8-1.5,"to":"optional id they look at","gesture":"optional sip (dan only) or facepalm","define":"optional"}
 FACE is one of: """+", ".join(sorted(act.FACE))+"""
@@ -52,6 +53,8 @@ def check(e):
         if not 3<=len(e["title"])<=30: bad.append("title must be 3-26 characters")
         if not 4<=len(e["ask2"])<=30: bad.append("ask2 max 24 characters")
         if not 10<=len(e["caption"])<=300: bad.append("caption length")
+        if not 10<=len(e["hook"])<=70: bad.append("hook must be 10-70 characters")
+        if re.search(r"\b(i-?)?tag (mo|n'yo|niyo|ang|a )|\b(like|share|comment) (mo|if|kung)|i-(like|share|comment)",(e["hook"]+" "+e["caption"]).lower()): bad.append("hook and caption must not ask to tag, like, share or comment")
         if not 4<=len(e["scenes"])<=10: bad.append("need 6-8 scenes")
         if not 4<=len(L)<=30: bad.append(f"need 17-22 spoken lines, got {len(L)}")
         if not 16<=words<=165: bad.append(f"need 80-115 words, got {words}")
@@ -112,7 +115,7 @@ def ask(prompt,temp):
         except (KeyError,IndexError,json.JSONDecodeError):
             if n==4: raise
 def tidy(e):
-    e={k:e[k] for k in ("title","ask2","caption","summary","scenes")}
+    e={k:e[k] for k in ("title","hook","ask2","caption","summary","scenes")}
     e["scenes"]=[{k:v for k,v in s.items() if v not in (None,"",{})} for s in e["scenes"]]
     for s in e["scenes"]: s["lines"]=[{k:v for k,v in l.items() if v not in (None,"",{})} for l in s["lines"]]
     return e
