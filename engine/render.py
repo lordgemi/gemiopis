@@ -552,7 +552,7 @@ def build(ep, cast_file, out, stills=None):
         if s.get("note"): add(sfx("ding"), s["t0"]+(2.7 if s["t0"] == 0 else .5))
         for l in s["lines"]:
             cu = is_beat(l) and l.get("closeup")
-            if cu: add(sfx("whoosh")*.4, l["t0"]+cu["at"]-.16); add(sfx("thud")*.62, l["t0"]+cu["at"]-.01); add(RX.sound("lightning")*.30, l["t0"]+cu["at"])
+            if cu: add(sfx("whoosh")*.4, l["t0"]+cu["at"]-.16); add(sfx("thud")*.88, l["t0"]+cu["at"]-.01); add(RX.sound("lightning")*.40, l["t0"]+cu["at"])
             for q in ("move", "fx"):
                 if cu and not (cu["to"] < 5 and l.get(q) in ("faint", "soul")): continue
                 if l.get(q): add(RX.sound(l[q])*(.75 if not is_beat(l) else 1), l["t0"]+(.04 if q == "fx" else 0))
