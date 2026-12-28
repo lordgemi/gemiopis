@@ -1,0 +1,15 @@
+name: Website
+# The small public page Google and Meta ask for. Run it once after switching Pages on.
+on: { workflow_dispatch: }
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir site && cp docs/*.html brand/Profile_picture_all_platforms.png site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+        id: d
