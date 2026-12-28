@@ -34,8 +34,7 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "recoil",
-     "fx": "lightning",
-     "closeup": "shocked"
+     "fx": "lightning"
     },
     {
      "who": "jopay",

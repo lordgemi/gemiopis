@@ -264,8 +264,7 @@
      "who": "bea",
      "face": "shocked",
      "beat": 1.2,
-     "move": "jump",
-     "closeup": "shocked"
+     "move": "jump"
     },
     {
      "who": "bea",
@@ -448,7 +447,8 @@
      "face": "panic",
      "beat": 1.5,
      "move": "shake",
-     "fx": "punch"
+     "fx": "punch",
+     "closeup": "ako"
     }
    ]
   }

@@ -289,8 +289,8 @@ def show(c, line, u):
     """used by the renderer: punch in on a silent beat, with its hand-written label if it has one"""
     closeup(c, line["who"], u, zoom=1+.28*math.exp(-u*16)*math.cos(u*30)+.03*u, mood=line["closeup"])
     lab = line.get("label")
-    if lab and u > .25:
-        e = min(1, (u-.25)/.14); c.save(); c.translate(540, 1500); c.rotate(-.04); c.scale(e, e); L = lab.split("|"); c.set_line_join(1)
+    if lab and u > .03:
+        e = min(1, (u-.03)/.10); c.save(); c.translate(540, 1500); c.rotate(-.04); c.scale(e, e); L = lab.split("|"); c.set_line_join(1)
         for i, z in enumerate(L): D.text(c, z, 0, i*108, 108, "#ffffff", font="Patrick Hand", bold=False, outline=28)
         c.restore()
     if u < .07: src(c, "#ffffff", .75-u*8); c.paint()

@@ -25,8 +25,7 @@
      "who": "migs",
      "face": "panic",
      "beat": 1.2,
-     "move": "jump",
-     "closeup": "shocked"
+     "move": "jump"
     },
     {
      "who": "dan",

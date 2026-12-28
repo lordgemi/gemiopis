@@ -163,8 +163,7 @@
      "face": "panic",
      "beat": 1.2,
      "move": "jump",
-     "gesture": "headgrab",
-     "closeup": "ako"
+     "gesture": "headgrab"
     },
     {
      "who": "jopay",
