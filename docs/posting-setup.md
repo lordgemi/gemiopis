@@ -25,7 +25,7 @@ Do each part once. Keys go only into GitHub: [the repository's secrets page](htt
 3. In both use cases, Customize > add the permissions named in step 4.
 4. Open the [Graph API Explorer](https://developers.facebook.com/tools/explorer). Pick your app, "User token", and add: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`. **Generate Access Token**, and select the Opis Nanaman Page and Instagram account.
 5. Paste that token in the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken) > Debug > **Extend Access Token**. Copy the long one.
-6. Back in the Explorer, put the long token in the Access Token box, type `me/accounts` and Submit. Copy the `access_token` next to **Opis Nanaman**. (If the list is empty although you selected the Page, the Page belongs to a business portfolio. Only then make the token again with `business_management` added.) Save it as secret `META_TOKEN`.
+6. Back in the Explorer, put the long token in the Access Token box, type `me/accounts` and Submit. Copy the `access_token` next to **Opis Nanaman**. (If the list is empty: in the Access Token Debugger, Granular Scopes shows the Page ID next to `pages_manage_posts`. Type `PAGE_ID?fields=name,access_token` with that number instead of `me/accounts`. No number there means the Page was not ticked in the popup.) Save it as secret `META_TOKEN`.
 7. App settings > Basic: privacy policy address `https://lordgemi.github.io/gemiopis/privacy.html`, pick a category, save. Then switch the app to **Live** (or "Publish"). Until you do, only you can see the posts.
 
 ## 4. TikTok (through Buffer, optional)
