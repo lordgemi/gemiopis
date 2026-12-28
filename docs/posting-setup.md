@@ -1,10 +1,10 @@
 # Connecting the channels
 
-Do each part once. Keys go only into GitHub: **Settings > Secrets and variables > Actions > New repository secret**. Never paste one in a chat or a file, because this repository is public. Menu names at Google and Meta change now and then.
+Do each part once. Keys go only into GitHub: [the repository's secrets page](https://github.com/lordgemi/gemiopis/settings/secrets/actions) > **New repository secret**. Never paste one in a chat or a file, because this repository is public. Menu names at Google and Meta change now and then.
 
 ## 1. The small website (both ask for one)
-1. In this repository: Settings > Pages > Source: **GitHub Actions**.
-2. Actions > **Website** > Run workflow.
+1. Open [the repository's Pages settings](https://github.com/lordgemi/gemiopis/settings/pages) (not the Pages screen in your account settings). Under Build and deployment, set Source to **GitHub Actions**.
+2. Open [the Website workflow](https://github.com/lordgemi/gemiopis/actions/workflows/website.yml) > Run workflow.
 3. You now have `https://lordgemi.github.io/gemiopis/` and `https://lordgemi.github.io/gemiopis/privacy.html`.
 
 ## 2. YouTube
@@ -32,7 +32,7 @@ Do each part once. Keys go only into GitHub: **Settings > Secrets and variables 
 Connect **only TikTok** in Buffer, make an API key there, save it as secret `BUFFER_API_KEY`.
 
 ## 5. Check, test, go live
-Actions > **Post** > Run workflow:
+Open [the Post workflow](https://github.com/lordgemi/gemiopis/actions/workflows/post.yml) > Run workflow:
 - `check` only looks whether the keys work and belong to Opis Nanaman.
 - `test` really uploads episode 1, but nothing public: private on YouTube, a draft on Facebook, checked but not published on Instagram. Delete the YouTube and Facebook test copies afterwards.
 - `post` publishes. It is locked until `"live"` is `true` in `cast.json`. After that, one episode a day goes out by itself at about 7 PM Manila time.
