@@ -565,6 +565,6 @@ def build(ep, cast_file, out, stills=None):
         st = os.waitpid(work(i), 0)[1]
         if st: raise RuntimeError(f"render failed, status {st}")
     lst = out+".txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts)); tmp = out+".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", tmp], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", tmp], check=True)
     os.replace(tmp, out); [os.remove(p) for p in parts+[lst, wav]]; return n/FPS
 
