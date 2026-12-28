@@ -468,7 +468,7 @@ class Renderer:
             q = s.ep["title"].upper(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(66); w = c.text_extents(q)[4]; f = min(1, 860/w)
             D.rr(c, -w*f/2-44, -72, w*f+88, 124, 22); D.fill(c, "#FFD84D", 8); D.text(c, q, 0, 16, 66*f, "#22192B"); c.restore()
         elif sc.get("card") and lt < 2.0:
-            s.pill(c, sc["card"], 128 if cut else 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
+            s.pill(c, sc["card"], 112 if cut or any((l.get("cut") or {}).get("kind") == "chat" and l["t0"]-.3 <= t < l["t1"]+l["gap"]+.3 for l in sc["lines"]) else 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
         if k == 0 and sc.get("card") and t < 2.6: s.pill(c, sc["card"], 345, "#22192B", "#ffffff", ease((t-.15)/.2)*(1-ease((t-2.3)/.25)), 40)
         if sc.get("note") and lt > (2.7 if k == 0 else .5):  # laptop notification
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)

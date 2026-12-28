@@ -42,7 +42,7 @@ def versus(c,g,u,t):
         bust(c,k,540+sg*(1-e)*1100+sg*-90,(610 if sg<0 else 1330),1.28,t,act.FACE[g.get("faces",["excited","camera"])[0 if sg<0 else 1]],yaw=.35*-sg); c.restore()
         n=g.get("names",["",""])[0 if sg<0 else 1]; c.save(); c.translate(0,0); comic(c,n,790 if sg<0 else 300,(330 if sg<0 else 1700),92,"#ffffff",520,24); c.restore()
     c.set_line_width(34); c.set_source_rgb(*D.INK); c.move_to(-20,1168); c.line_to(W+20,752); c.stroke(); c.set_line_width(16); c.set_source_rgb(1,1,1); c.move_to(-20,1168); c.line_to(W+20,752); c.stroke()
-    if u>.2: z=back((u-.2)/.22); c.save(); c.translate(540,1030); c.rotate(-.08); c.scale(z,z); comic(c,"VS",0,0,300,"#FFD84D",out=44); c.restore()
+    if u>.2: z=back((u-.2)/.22); c.save(); c.translate(540,1030); c.rotate(-.08); c.scale(max(.01,z),max(.01,z)); comic(c,"VS",0,0,300,"#FFD84D",out=44); c.restore()
 def chat(c,g,cast,u,t):
     """phone in front of the lens; messages pop in one by one, then the dots nobody trusts"""
     c.set_source_rgba(.06,.05,.14,.62); c.paint(); e=back(u/.28); c.save(); c.translate(0,(1-e)*1500)
@@ -52,7 +52,7 @@ def chat(c,g,cast,u,t):
     for i,(who,txt,at) in enumerate(g["msgs"]):
         if u<at: break
         z=back((u-at)/.2); me=who!=g["with"]; c.select_font_face("Poppins",cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_NORMAL); c.set_font_size(50); w=c.text_extents(txt)[4]+70; x=(880-w) if me else 200
-        c.save(); c.translate(880 if me else 200,y+50); c.scale(z,z); c.translate(-(880 if me else 200),-(y+50)); D.rr(c,x,y,w,100,44); D.fill(c,"#24406F" if me else "#ffffff",0 if me else 4); D.text(c,txt,x+35,y+67,50,"#ffffff" if me else "#22192B",bold=False,anchor="l"); c.restore(); y+=126
+        c.save(); c.translate(880 if me else 200,y+50); c.scale(max(.01,z),max(.01,z)); c.translate(-(880 if me else 200),-(y+50)); D.rr(c,x,y,w,100,44); D.fill(c,"#24406F" if me else "#ffffff",0 if me else 4); D.text(c,txt,x+35,y+67,50,"#ffffff" if me else "#22192B",bold=False,anchor="l"); c.restore(); y+=126
     if g.get("typing") and u>g["typing"]:
         D.rr(c,200,y,190,96,44); D.fill(c,"#ffffff",4)
         for i in range(3): D.ell(c,250+i*45,y+48-max(0,math.sin(t*8-i*.9))*16,14,14); D.fill(c,"#9a93ab",0)
