@@ -10,3 +10,4 @@
 020
 batch=5
 # 28 Dec: episodes 11 to 20, automatic check
+# 28 Dec, after the reset
