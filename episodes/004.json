@@ -45,8 +45,7 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "recoil",
-     "fx": "punch",
-     "closeup": "shocked"
+     "fx": "punch"
     },
     {
      "who": "jopay",
@@ -253,8 +252,7 @@
      "face": "panic",
      "beat": 1.5,
      "move": "shake",
-     "gesture": "headgrab",
-     "closeup": "ako"
+     "gesture": "headgrab"
     },
     {
      "who": "jopay",

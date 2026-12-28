@@ -124,8 +124,7 @@
      "face": "shocked",
      "beat": 1.28,
      "move": "recoil",
-     "fx": "lightning",
-     "closeup": "shocked"
+     "fx": "lightning"
     },
     {
      "who": "dan",

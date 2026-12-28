@@ -301,8 +301,7 @@
      "face": "shocked",
      "beat": 1.8,
      "move": "stone",
-     "fx": "crack",
-     "closeup": "shocked"
+     "fx": "crack"
     },
     {
      "who": "jopay",

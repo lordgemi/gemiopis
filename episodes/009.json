@@ -241,8 +241,7 @@
      "face": "panic",
      "beat": 1.8,
      "move": "faint",
-     "fx": "lightning",
-     "closeup": "shocked"
+     "fx": "lightning"
     },
     {
      "who": "bea",

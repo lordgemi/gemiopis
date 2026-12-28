@@ -447,8 +447,7 @@
      "face": "panic",
      "beat": 1.5,
      "move": "shake",
-     "fx": "punch",
-     "closeup": "ako"
+     "fx": "punch"
     }
    ]
   }
