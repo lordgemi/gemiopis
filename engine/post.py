@@ -4,6 +4,7 @@ Keys come from GitHub secrets. A platform without a key is skipped."""
 import os, json, time, datetime, subprocess, urllib.request, urllib.parse, urllib.error
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E=os.environ.get
 YT=E("YT_API","https://www.googleapis.com"); GO=E("GO_API","https://oauth2.googleapis.com"); FB=E("FB_API","https://graph.facebook.com/v26.0"); UP=E("UP_API","https://rupload.facebook.com"); BU=E("BU_API","https://api.buffer.com")
+RAW=E("RAW_URL",f"https://raw.githubusercontent.com/{E('GITHUB_REPOSITORY','lordgemi/gemiopis')}/preview")
 WAIT=float(E("POLL","15")); FB_MAX=90.; SECRET=set(); NOTES=[]
 class Refused(Exception): "the platform said no, so nothing was posted"
 def hide(s):
@@ -105,18 +106,23 @@ class Facebook(Meta):
         return "https://www.facebook.com"+q["permalink_url"] if q.get("permalink_url","").startswith("/") else f"https://www.facebook.com/reel/{v}"
 class Instagram(Meta):
     name="Instagram"
+    def wait(s,c):
+        for k in range(60):
+            q=call(f"{FB}/{c}?fields=status_code,status",head=Meta.h)[0]; st=q.get("status_code")
+            if st=="FINISHED": return
+            if st in ("ERROR","EXPIRED"): raise Refused(f"Instagram could not read the video: {q.get('status')}")
+            time.sleep(WAIT)
+        raise Refused("Instagram was still working on the video after 15 minutes")
     def who(s):
         i=Meta.page.get("instagram_business_account")
         if not i: raise Refused("no Instagram professional account is linked to the Page yet.")
         return "@"+i.get("username","?")
     def send(s,ep,f,secs,test,sure):
-        i=Meta.page["instagram_business_account"]["id"]; r,_=call(f"{FB}/{i}/media",{"media_type":"REELS","upload_type":"resumable","caption":ep["text"],"share_to_feed":"true"},Meta.h); c=r["id"]; s.upload(r.get("uri") or f"{UP}/ig-api-upload/v26.0/{c}",f)
-        for k in range(60):
-            q=call(f"{FB}/{c}?fields=status_code,status",head=Meta.h)[0]; st=q.get("status_code")
-            if st=="FINISHED": break
-            if st in ("ERROR","EXPIRED"): raise Refused(f"Instagram could not read the video: {q.get('status')}")
-            time.sleep(WAIT)
-        else: raise Refused("Instagram was still working on the video after 15 minutes")
+        """Instagram fetches the video from its public address. Direct upload fails for longer Reels, so it is only the second try."""
+        i=Meta.page["instagram_business_account"]["id"]; base={"media_type":"REELS","caption":ep["text"],"share_to_feed":"true"}; url=RAW+"/"+ep["id"]+".mp4"
+        try: c=call(f"{FB}/{i}/media",{**base,"video_url":url},Meta.h)[0]["id"]; s.wait(c)
+        except Refused as e:
+            print("  by address:",hide(e),"- trying a direct upload"); r,_=call(f"{FB}/{i}/media",{**base,"upload_type":"resumable"},Meta.h); c=r["id"]; s.upload(r.get("uri") or f"{UP}/ig-api-upload/v26.0/{c}",f); s.wait(c)
         if test: return "accepted by Instagram, not published"
         sure(); m=call(f"{FB}/{i}/media_publish",{"creation_id":c},Meta.h)[0]["id"]
         try: return call(f"{FB}/{m}?fields=permalink",head=Meta.h)[0]["permalink"]
