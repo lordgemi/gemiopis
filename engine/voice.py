@@ -76,7 +76,7 @@ def call(path,key,body=None):
         try: return json.load(urllib.request.urlopen(req,timeout=180))
         except urllib.error.HTTPError as e:
             msg=e.read().decode("utf8","replace")
-            if e.code==429 and re.search(r"PerDay|per day",msg): raise DailyLimit("Gemini's free daily limit is used up for "+path.split(":")[0]+". It resets at midnight Pacific time; finished lines are kept.")
+            if e.code==429 and re.search(r"PerDay|per day",msg): raise DailyLimit("Gemini's daily limit is used up for "+path.split(":")[0]+". It resets at midnight Pacific time; finished lines are kept.")
             if e.code not in (429,500,503) or n==5: raise RuntimeError(f"Gemini failed: {e.code} {msg[:1500]}")
             time.sleep(25*(n+1))
 WANT={"migs":("male","medium"),"bea":("female","medium"),"dan":("male","low"),"rico":("male","high"),"jopay":("female","high")}
@@ -183,3 +183,45 @@ def speak(items,cast_file):
 
 def line_file(t,w,l,cast_file): return hashlib.sha1(json.dumps(["gemini",t,w,style(l),cast_file["characters"][w].get("gemini")]).encode()).hexdigest()[:16]+".wav"
 def ready(items,cast_file): return all(any(os.path.exists(os.path.join(ROOT,d,line_file(*x,cast_file))) for d in ("voices","out/voices")) for x in items)
+
+def record(items,cast_file,batch=5,takes=2,budget=95):
+    """Record what is missing, listen to it, and make bad lines again one by one. Only lines that passed are written to out/voices (names in checked.txt).
+    Returns a report: [{file, who, text, score, heard, sec, status}] with status ok, listen (best of several takes, a person should hear it) or missing."""
+    import listen
+    cd=os.path.join(ROOT,"out","voices"); os.makedirs(cd,exist_ok=True); ok=set(open(cd+"/checked.txt").read().split()) if os.path.exists(cd+"/checked.txt") else set()
+    name=lambda x: line_file(*x,cast_file); miss=[]; seen=set(); rep=[]; ch=cast_file["characters"]; model=os.environ.get("GEMINI_TTS_MODEL") or "gemini-3.8-flash-tts"; key=os.environ.get("GEMINI_API_KEY","")
+    for f in os.listdir(cd):
+        if f.endswith(".wav") and f not in ok: os.remove(os.path.join(cd,f))   # never heard, never used
+    for x in items:
+        f=name(x)
+        if f in seen: continue
+        seen.add(f)
+        if not os.path.exists(os.path.join(ROOT,"voices",f)) and not (f in ok and os.path.exists(os.path.join(cd,f))): miss.append(x)
+    print(len(seen),"lines,",len(miss),"to record",flush=True); left=[budget]; again=[]; best={}
+    def ask(xs): left[0]-=1; return gemini_say([(t,l) for t,w,l in xs],ch[xs[0][1]],key,model)
+    def keep(x,a,s,h,status):
+        f=name(x); a=trim(a); sf.write(os.path.join(cd,f),a,SR); ok.add(f); open(cd+"/checked.txt","w").write("\n".join(sorted(ok))+"\n"); rep.append(dict(file=f,who=x[1],text=x[0],score=s,heard=h.strip(),sec=round(len(a)/SR,2),status=status))
+    stop=None
+    try:
+        for w in dict.fromkeys(x[1] for x in miss):
+            xs=[x for x in miss if x[1]==w]
+            for i in range(0,len(xs),batch):
+                b=xs[i:i+batch]
+                if left[0]<=0: raise DailyLimit("the request budget of this run is used up")
+                for x,(a,s,h) in zip(b,listen.align(ask(b),[t for t,_,_ in b])):
+                    if a is not None and listen.good(s,len(tighten(a))/SR,x[0]): keep(x,a,s,h,"ok")
+                    else: again.append(x); best[name(x)]=(a,s,h) if a is not None and listen.fits(len(tighten(a))/SR,x[0]) else (None,-1.,"")
+                print("recorded",w,len(b),"lines, retakes so far:",len(again),flush=True)
+        for x in list(again):   # one line per request
+            a0,s0,h0=best[name(x)]
+            for n in range(takes):
+                if left[0]<=0: raise DailyLimit("the request budget of this run is used up")
+                a=ask([x]); s,h=listen.score(a,x[0]); fit=listen.fits(len(tighten(a))/SR,x[0]); v=s-(0 if fit else .5)
+                if v>s0 or a0 is None: a0,s0,h0=a,v,h
+                if listen.good(s,len(tighten(a))/SR,x[0]): break
+            good=s0>0 and listen.good(s0,len(tighten(a0))/SR,x[0]); keep(x,a0,round(max(s0,0),2),h0,"ok" if good else "listen"); again.remove(x)
+    except DailyLimit as e: stop=str(e); print("STOPPED:",e,flush=True)
+    have={r["file"] for r in rep}
+    for x in miss:
+        if name(x) not in have: rep.append(dict(file=name(x),who=x[1],text=x[0],score=0,heard="",sec=0,status="missing"))
+    print("requests used:",budget-left[0],"| ok:",sum(r["status"]=="ok" for r in rep),"| listen:",sum(r["status"]=="listen" for r in rep),"| missing:",sum(r["status"]=="missing" for r in rep)); return rep,stop,budget-left[0]

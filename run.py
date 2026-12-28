@@ -19,8 +19,23 @@ if cmd=="make":
 elif cmd=="live": print("live="+str(bool(load("cast.json").get("live"))).lower())
 elif cmd=="post": import post; ep=next_ep(); post.post(ep,sys.argv[2].rstrip("/")+f"/{ep['id']}.mp4")
 elif cmd=="render": render(load("episodes",sys.argv[2]+".json"),"out")
-elif cmd=="voices":   # all lines of several episodes at once: one request per character, not one per character per episode
-    import voice; voice.speak([(l["text"],l["who"],l) for n in sys.argv[2:] for s in load("episodes",n+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json"))
+elif cmd=="voices":   # record what is missing for these episodes, listen to every line, make bad ones again
+    import voice, write
+    N=sys.argv[2:]; E=[load("episodes",n+".json") for n in N]; wrong={e["id"]:b for e in E for b in [write.check(e)] if b}
+    if wrong: sys.exit(f"Script problems, nothing recorded: {wrong}")
+    rep,stop,used=voice.record([(l["text"],l["who"],l) for e in E for s in e["scenes"] for l in s["lines"] if l.get("text")],load("cast.json"),int(os.environ.get("LINES_PER_REQUEST") or 5)); json.dump(dict(lines=rep,stopped=stop,requests=used),open(os.path.join(R,"out","voices","report.json"),"w",encoding="utf8"),ensure_ascii=False,indent=1)
+elif cmd=="qa": import qa; o=os.path.join(R,"out",sys.argv[2]); q=qa.video(o+".mp4",o+".jpg"); json.dump(q,open(o+".json","w")); print(sys.argv[2],q)
+elif cmd=="report":   # python run.py report FOLDER: one page with everything a person still has to look at
+    D=sys.argv[2]; g=lambda f: json.load(open(f,encoding="utf8")) if os.path.exists(f) else {}; v=g(os.path.join(D,"voices","report.json")); L=v.get("lines",[]); out=["# Preview report","",f"Voice requests used: {v.get('requests',0)}. Lines recorded: {sum(l['status']=='ok' for l in L)}."]
+    if v.get("stopped"): out+=["",f"Stopped early: {v['stopped']} The rest is recorded by itself after the next reset (4 PM in Manila)."]
+    for k,t in (("listen","Please listen to these"),("missing","Still to record")):
+        X=[l for l in L if l["status"]==k]
+        if X: out+=["",f"## {t} ({len(X)})",""]+[f"- **{l['who']}**: {l['text']}"+(f" (heard: {l['heard']})" if k=="listen" else "") for l in X]
+    out+=["","## Videos",""]
+    for f in sorted(glob.glob(os.path.join(D,"ep-*","*.json"))): q=g(f); out.append(f"- **{os.path.basename(f)[:3]}**: {q['seconds']} s, "+("; ".join(q["problems"]) or "all checks passed"))
+    print("\n".join(out))
+elif cmd=="join":   # python run.py join NAME 001 002 003: one long video, no quality loss
+    import subprocess; t=os.path.join(R,"out","join.txt"); open(t,"w").write("".join(f"file '{os.path.join(R,'out',n+'.mp4')}'\n" for n in sys.argv[3:])); subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",t,"-c","copy",os.path.join(R,"out",sys.argv[2]+".mp4")],check=True)
 elif cmd=="ready":   # exit 0 when every line of this episode is recorded
     import voice; ok=voice.ready([(l["text"],l["who"],l) for s in load("episodes",sys.argv[2]+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json")); print(sys.argv[2],"ready" if ok else "still needs voices",file=sys.stderr); sys.exit(0 if ok else 1)
 else: print(__doc__)

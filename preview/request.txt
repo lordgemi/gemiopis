@@ -9,5 +9,4 @@
 019
 020
 batch=5
-voices only
-# 28 Dec: episodes 11 to 20
+# 28 Dec: episodes 11 to 20, automatic check
