@@ -29,7 +29,8 @@
      "who": "jopay",
      "face": "shocked",
      "beat": 1.3,
-     "move": "jump"
+     "move": "jump",
+     "closeup": "shocked"
     },
     {
      "who": "jopay",
@@ -222,7 +223,8 @@
      "face": "shocked",
      "beat": 1.6,
      "fx": "lightning",
-     "gesture": "headgrab"
+     "gesture": "headgrab",
+     "closeup": "shocked"
     },
     {
      "who": "dan",

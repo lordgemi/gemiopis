@@ -202,7 +202,8 @@
      "beat": 1.4,
      "sfx": "ding",
      "move": "shake",
-     "label": "nag-ring bigla|sa tenga niya"
+     "label": "nag-ring bigla|sa tenga niya",
+     "closeup": "ako"
     },
     {
      "who": "jopay",
@@ -309,7 +310,8 @@
      "who": "rico",
      "face": "shocked",
      "beat": 1.6,
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "rico",

@@ -200,7 +200,8 @@
      "who": "migs",
      "face": "shocked",
      "beat": 1.3,
-     "move": "recoil"
+     "move": "recoil",
+     "closeup": "shocked"
     },
     {
      "who": "migs",

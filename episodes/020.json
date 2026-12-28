@@ -38,7 +38,8 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "jump",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "rico",
@@ -271,7 +272,8 @@
      "face": "panic",
      "beat": 1.6,
      "move": "stone",
-     "fx": "crack"
+     "fx": "crack",
+     "closeup": "ako"
     },
     {
      "who": "rico",

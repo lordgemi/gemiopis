@@ -34,7 +34,8 @@
      "face": "shocked",
      "beat": 1.4,
      "fx": "lightning",
-     "label": "PASSWORD|EXPIRED"
+     "label": "PASSWORD|EXPIRED",
+     "closeup": "shocked"
     },
     {
      "who": "jopay",
@@ -337,7 +338,8 @@
      "who": "rico",
      "face": "panic",
      "beat": 1.4,
-     "label": "naka-on ang mic"
+     "label": "naka-on ang mic",
+     "closeup": "ako"
     }
    ],
    "music": "off"

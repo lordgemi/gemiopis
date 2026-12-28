@@ -112,7 +112,8 @@
      "who": "dan",
      "face": "shocked",
      "beat": 1.3,
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "dan",
@@ -319,7 +320,8 @@
      "who": "bea",
      "face": "shocked",
      "beat": 1.3,
-     "move": "recoil"
+     "move": "recoil",
+     "closeup": "shocked"
     },
     {
      "who": "migs",

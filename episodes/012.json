@@ -50,7 +50,8 @@
      "face": "shocked",
      "beat": 1.27,
      "move": "recoil",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "dan",
@@ -282,7 +283,8 @@
      "who": "bea",
      "face": "panic",
      "beat": 1.37,
-     "move": "sink"
+     "move": "sink",
+     "closeup": "ako"
     }
    ]
   },

@@ -34,7 +34,8 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "recoil",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "jopay",
@@ -272,7 +273,8 @@
      "who": "bea",
      "face": "panic",
      "beat": 1.3,
-     "fx": "crack"
+     "fx": "crack",
+     "closeup": "ako"
     }
    ],
    "light": "dusk",

@@ -177,7 +177,8 @@
      "face": "shocked",
      "beat": 1.5,
      "move": "stone",
-     "fx": "frost"
+     "fx": "frost",
+     "closeup": "shocked"
     }
    ]
   },

@@ -27,6 +27,7 @@ ACTING, as in a mockumentary: the FACE is often the reply. After an absurd line,
 BODY REACTIONS: any line or beat may have "move" (the whole body reacts) and "fx" (an effect around that person). Use 7-10 per episode, matched to the joke, never the same one twice in a row.
 - move: jump (startled leap), shake (trembling: cold, rage, panic), recoil (thrown back), slump (melts down), faint (falls over sideways), lean (leans into the lens), bounce (happy hops), sink (slowly disappears below the frame), dance, stone (turns grey and cracks).
 - fx: lightning (dark flash, bolts: terrible news), gloom (private raincloud), fire (rage), steam (from the ears), soul (the ghost leaves the body), crack (the screen shatters), punch (three zooms, DUN DUN DUN), confetti, hearts, spotlight (dramatic confession), frost (snow, cold stare), crickets (awkward silence, tumbleweed), bw (teleserye black and white), dizzy (stars round the head).
+- "closeup" on a SILENT beat of 1.2-1.6 seconds: cuts to a huge, detailed, dramatic drawing of that face. It replaces move, fx and gesture on that beat ("label" still shows). Exactly 1 or 2 per episode, only right after a line that truly shocks, scares or exposes someone, never two in one scene. Faces: shocked (screaming), ako ("Ako?!", accused or betrayed), and only when the feeling is just as extreme: cry (waterfall tears), rage, fake (cracking fake smile), dead (dead inside), side (side-eye), smug.
 - "gesture": headgrab (both hands on the head), cheer (arms up), shrug, cross (arms crossed), point, facepalm, sip (dan only).
 FROM EPISODE 021 ON:
 - COLD OPEN: start in the middle of the disaster. The first spoken line is the most absurd sentence of the episode or an accusation, said by a face in close-up. No greetings, no setup.
@@ -58,6 +59,7 @@ def check(e):
         if not 4<=len(e["scenes"])<=10: bad.append("need 6-8 scenes")
         if not 4<=len(L)<=30: bad.append(f"need 17-22 spoken lines, got {len(L)}")
         if not 16<=words<=165: bad.append(f"need 80-115 words, got {words}")
+        if sum(bool(l.get("closeup")) for s in e["scenes"] for l in s["lines"])>2: bad.append("at most 2 closeups")
         if not 3<=len(BT)<=26: bad.append(f"need 9-14 silent beats, got {len(BT)}")
         if e["scenes"][0]["set"]=="interview" or not e["scenes"][0].get("card"): bad.append("first scene must be office with a card")
         for s in e["scenes"]:
@@ -90,6 +92,7 @@ def check(e):
                 if len(l.get("acting") or "")>90: bad.append("acting too long")
                 if l.get("label") and (l["label"].count("|")>2 or max(len(z) for z in l["label"].split("|"))>22): bad.append("label too long: "+l["label"])
                 if l.get("gesture") and (l["gesture"] not in {"sip","facepalm","headgrab","cheer","shrug","cross","point"} or l["gesture"]=="sip" and l["who"]!="dan"): bad.append("unknown gesture")
+                if l.get("closeup") and (l["closeup"] not in {"shocked","ako","cry","rage","fake","dead","side","smug"} or l.get("text") or l.get("cut") or l.get("define")): bad.append("closeup: known face, on a plain silent beat only")
                 if l.get("move") and l["move"] not in MOVES: bad.append("unknown move: "+l["move"])
                 if l.get("fx") and l["fx"] not in FX: bad.append("unknown fx: "+l["fx"])
                 if not l.get("text"):

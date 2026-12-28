@@ -264,7 +264,8 @@
      "who": "bea",
      "face": "shocked",
      "beat": 1.2,
-     "move": "jump"
+     "move": "jump",
+     "closeup": "shocked"
     },
     {
      "who": "bea",

@@ -163,7 +163,8 @@
      "face": "panic",
      "beat": 1.2,
      "move": "jump",
-     "gesture": "headgrab"
+     "gesture": "headgrab",
+     "closeup": "ako"
     },
     {
      "who": "jopay",
@@ -241,7 +242,8 @@
      "face": "panic",
      "beat": 1.8,
      "move": "faint",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "bea",

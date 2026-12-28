@@ -178,7 +178,8 @@
      "face": "cringe",
      "beat": 1.4,
      "move": "recoil",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     }
    ],
    "light": "day",

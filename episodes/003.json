@@ -157,7 +157,8 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "jump",
-     "fx": "punch"
+     "fx": "punch",
+     "closeup": "shocked"
     },
     {
      "who": "rico",

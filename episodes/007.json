@@ -45,7 +45,8 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "jump",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": "shocked"
     },
     {
      "who": "jopay",
@@ -336,7 +337,8 @@
      "who": "migs",
      "face": "shocked",
      "beat": 1.4,
-     "fx": "crack"
+     "fx": "crack",
+     "closeup": "shocked"
     },
     {
      "who": "jopay",

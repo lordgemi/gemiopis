@@ -1,7 +1,7 @@
 {
   "show": "Opis Nanaman",
   "live": true,
-  "plan": {"launch": {"date": "2026-12-29", "hours": [12, 14, 16, 18, 20, 22]}, "daily": [19]},
+  "plan": {"launch": {"date": "2026-12-29", "hours": [8, 10, 12, 14, 16, 18]}, "daily": [8]},
   "voice_engine": "gemini",
   "characters": {
     "migs": {
