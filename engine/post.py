@@ -141,14 +141,17 @@ class TikTok:
         if len(C)!=1: raise Refused(f"Buffer has {len(C)} TikTok accounts connected, I need exactly one.")
         s.ch=C[0]; return s.ch["name"]
     def send(s,ep,f,secs,test,sure):
-        url=E("SITE_URL","").rstrip("/")+f"/{ep['id']}.mp4"
-        if test: return "Buffer connection works, no post was made"
-        try: call(url,method="HEAD")
-        except Exception as e: raise Refused(f"the video is not reachable for Buffer at {url} ({hide(e)})")
-        due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z"); sure()
-        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":ep["text"],"channelId":s.ch["id"],"schedulingType":"automatic","mode":"customScheduled","dueAt":due,"assets":[{"video":{"url":url}}]}})["createPost"]
+        url=(E("SITE_URL") or RAW).rstrip("/")+f"/{ep['id']}.mp4"   # our page, or the same file straight from GitHub
+        for k in range(8):   # a new file on Pages needs a moment
+            try: call(url,method="HEAD"); break
+            except Exception as e:
+                if k==7: raise Refused(f"the video is not reachable for Buffer at {url} ({hide(e)})")
+                time.sleep(WAIT)
+        due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z"); when={"mode":"addToQueue","saveToDraft":True} if test else {"mode":"customScheduled","dueAt":due}
+        sure()
+        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":ep["text"],"channelId":s.ch["id"],"schedulingType":"automatic",**when,"assets":[{"video":{"url":url}}]}})["createPost"]
         if "post" not in r: raise Refused(r.get("message") or r)
-        return "given to Buffer"
+        return "saved as a draft in Buffer" if test else "given to Buffer"
 
 ALL=[YouTube(),Facebook(),Instagram(),TikTok()]
 # ---- the queue
