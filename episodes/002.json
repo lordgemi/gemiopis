@@ -157,7 +157,12 @@
      "face": "shocked",
      "beat": 1.3,
      "move": "recoil",
-     "fx": "punch"
+     "fx": "punch",
+     "closeup": {
+      "face": "shocked",
+      "at": 0.38,
+      "to": 9
+     }
     },
     {
      "who": "dan",

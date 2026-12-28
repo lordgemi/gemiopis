@@ -246,7 +246,13 @@
      "who": "migs",
      "face": "camera",
      "beat": 1.48,
-     "fx": "soul"
+     "fx": "soul",
+     "closeup": {
+      "face": "shocked",
+      "at": 0.42,
+      "to": 1.02,
+      "pre": "camera"
+     }
     }
    ]
   },

@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf, cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2; cv2.setNumThreads(1)   # worker processes are forked, so no thread pools
 import draw as D, voice, act, views as V, world as G, props as P, gags
-import react as RX, places as PL
+import react as RX, places as PL, closeup as CU
 ROOT = voice.ROOT; FPS = 30; SR = 24000; W, H = D.W, D.H
 def ease(x): x = max(0, min(1, x)); return 1-(1-x)**3
 def smooth(x): x = max(0, min(1, x)); return x*x*(3-2*x)
@@ -382,6 +382,16 @@ class Renderer:
             else:
                 j = min(int(u*FPS), len(line["env"])-1); m = float(line["env"][j]) if t < line["t1"] else 0; F = dict(act.FACE[face_of(line)]); gags.splash(c, cut, line, u, t, F, 0 if m < .12 else m, min(1, u/.15) if t < line["t1"] else 0)
             s.overlay(c, sc, line, t, t-sc["t0"], k, True); return im
+        near = next((l for l in reversed(sc["lines"]) if t >= l["t0"]-.12), None); near = near if near and is_beat(near) and near.get("closeup") else line
+        cu = near and is_beat(near) and near.get("closeup")
+        if cu:   # a frozen moment first, then the big face, then (sometimes) back to the room
+            u = t-near["t0"]; d = near["t1"]-near["t0"]+near["gap"]; stop = d-(.16 if near.get("fx") == "soul" else .02)
+            if cu["at"] <= u < cu["to"]: CU.show(c, near, u-cu["at"]); s.overlay(c, sc, near, t, t-sc["t0"], k, True); return im
+            if u >= cu["to"] and u > stop+.001: return s.frame(near["t0"]+stop)   # hold the last pose until the scene ends
+            if u < cu["at"]:
+                old = dict(near); near["face"] = cu.get("pre", "deadpan"); [near.pop(q, None) for q in ("move", "fx", "gesture", "closeup", "label")]
+                try: return s.frame(t)
+                finally: near.clear(); near.update(old)
         cam, blur, shot = s.camera(sc, t); s.stage(c, sc, t, cam, shot)
         if abs(blur) > .1:   # whip-pan streaks
             im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); n = int(abs(blur)*150) | 1; b = cv2.blur(a, (n, 1)); c.save(); c.set_source_surface(cairo.ImageSurface(cairo.FORMAT_RGB24, W, H, data=bytearray(b.tobytes()), stride=W*4)); c.paint(); c.restore()
@@ -541,7 +551,10 @@ def build(ep, cast_file, out, stills=None):
             for q in g.get("msgs", []): add(sfx("pop"), l["t0"]+q[2])
         if s.get("note"): add(sfx("ding"), s["t0"]+(2.7 if s["t0"] == 0 else .5))
         for l in s["lines"]:
+            cu = is_beat(l) and l.get("closeup")
+            if cu: add(sfx("whoosh")*.4, l["t0"]+cu["at"]-.16); add(sfx("thud")*.62, l["t0"]+cu["at"]-.01); add(RX.sound("lightning")*.30, l["t0"]+cu["at"])
             for q in ("move", "fx"):
+                if cu and not (cu["to"] < 5 and l.get(q) in ("faint", "soul")): continue
                 if l.get(q): add(RX.sound(l[q])*(.75 if not is_beat(l) else 1), l["t0"]+(.04 if q == "fx" else 0))
             if is_beat(l):
                 if l.get("sfx"): add(sfx(l["sfx"]), l["t0"])

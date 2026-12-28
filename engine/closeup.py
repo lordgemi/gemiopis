@@ -287,7 +287,7 @@ def tears(c, k, q, t):
     for d in (-.35, .25): taper(c, [(x+d*w+o(y+(y1-y)*i/6)+q*i*2, y+10+(y1-y-18)*i/6) for i in range(7)], 5, "#ffffff", .9)
 def show(c, line, u):
     """used by the renderer: punch in on a silent beat, with its hand-written label if it has one"""
-    closeup(c, line["who"], u, zoom=1+.28*math.exp(-u*16)*math.cos(u*30)+.03*u, mood=line["closeup"])
+    closeup(c, line["who"], u, zoom=1+.28*math.exp(-u*16)*math.cos(u*30)+.03*u, mood=line["closeup"]["face"])
     lab = line.get("label")
     if lab and u > .03:
         e = min(1, (u-.03)/.10); c.save(); c.translate(540, 1500); c.rotate(-.04); c.scale(e, e); L = lab.split("|"); c.set_line_join(1)

@@ -447,7 +447,12 @@
      "face": "panic",
      "beat": 1.5,
      "move": "shake",
-     "fx": "punch"
+     "fx": "punch",
+     "closeup": {
+      "face": "ako",
+      "at": 0.42,
+      "to": 9
+     }
     }
    ]
   }

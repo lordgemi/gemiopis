@@ -45,7 +45,12 @@
      "face": "shocked",
      "beat": 1.4,
      "move": "recoil",
-     "fx": "punch"
+     "fx": "punch",
+     "closeup": {
+      "face": "shocked",
+      "at": 0.38,
+      "to": 9
+     }
     },
     {
      "who": "jopay",
@@ -189,7 +194,12 @@
      "face": "panic",
      "beat": 1.7,
      "move": "faint",
-     "fx": "lightning"
+     "fx": "lightning",
+     "closeup": {
+      "face": "shocked",
+      "at": 0.3,
+      "to": 1.14
+     }
     }
    ]
   },
