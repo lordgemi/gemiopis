@@ -47,7 +47,7 @@
     {
      "who": "dan",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 1.27,
      "move": "recoil",
      "fx": "lightning"
     },
@@ -116,7 +116,7 @@
     {
      "who": "jopay",
      "face": "angry",
-     "beat": 1.2,
+     "beat": 1.07,
      "fx": "steam"
     }
    ]
@@ -167,7 +167,7 @@
     {
      "who": "dan",
      "face": "sideeye",
-     "beat": 1.4,
+     "beat": 1.27,
      "gesture": "sip",
      "label": "teka lang..."
     }
@@ -199,7 +199,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.3,
+     "beat": 1.17,
      "fx": "crickets"
     },
     {
@@ -280,7 +280,7 @@
     {
      "who": "bea",
      "face": "panic",
-     "beat": 1.5,
+     "beat": 1.37,
      "move": "sink"
     }
    ]
@@ -343,7 +343,7 @@
     {
      "who": "bea",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 1.27,
      "move": "faint"
     }
    ]

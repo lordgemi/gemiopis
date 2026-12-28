@@ -59,7 +59,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.4,
+     "beat": 1.28,
      "move": "slump"
     }
    ],
@@ -121,14 +121,14 @@
     {
      "who": "migs",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 1.28,
      "move": "recoil",
      "fx": "lightning"
     },
     {
      "who": "dan",
      "face": "eyeroll",
-     "beat": 0.9
+     "beat": 0.78
     },
     {
      "who": "migs",
@@ -147,7 +147,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.4,
+     "beat": 1.28,
      "move": "stone"
     }
    ],
@@ -175,7 +175,7 @@
     {
      "who": "dan",
      "face": "camera",
-     "beat": 1.1,
+     "beat": 0.98,
      "gesture": "sip"
     }
    ]
@@ -218,7 +218,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.2
+     "beat": 1.08
     },
     {
      "who": "migs",
@@ -229,7 +229,7 @@
     {
      "who": "bea",
      "face": "sideeye",
-     "beat": 0.9
+     "beat": 0.78
     },
     {
      "who": "bea",
@@ -244,7 +244,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.6,
+     "beat": 1.48,
      "fx": "soul"
     }
    ]
@@ -296,7 +296,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.7,
+     "beat": 1.58,
      "move": "faint"
     }
    ]
@@ -319,7 +319,7 @@
     {
      "who": "migs",
      "face": "shy",
-     "beat": 1.4,
+     "beat": 1.28,
      "fx": "hearts"
     }
    ],
@@ -339,7 +339,7 @@
     {
      "who": "bea",
      "face": "sideeye",
-     "beat": 1.2,
+     "beat": 1.08,
      "sfx": "ding"
     },
     {
@@ -351,7 +351,7 @@
     {
      "who": "bea",
      "face": "camera",
-     "beat": 0.8
+     "beat": 0.68
     },
     {
      "who": "bea",
@@ -362,7 +362,7 @@
     {
      "who": "bea",
      "face": "panic",
-     "beat": 1.4,
+     "beat": 1.28,
      "move": "sink"
     }
    ],

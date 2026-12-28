@@ -5,7 +5,7 @@ Voices, animates and posts a Taglish office cartoon. Nothing runs on your PC.
 Our own poster (`engine/post.py`, workflow **Post**) puts one finished episode a day on YouTube, Facebook and Instagram. TikTok goes through Buffer, because TikTok allows public posts only from approved companies.
 - Connecting the channels: [docs/posting-setup.md](docs/posting-setup.md)
 - Each platform has its own queue and starts at episode 1, also when it is connected later. `posted.json` remembers what went where.
-- Facebook Reels stop at 90 seconds. Longer episodes lose the last moment of the end card there.
+- Length: aim for 72-85 seconds, never over 89, because Facebook Reels stop at 90 (YouTube Shorts allow 3 minutes, Instagram 15). The end card shortens itself by up to 1.6 s, and the video check flags anything longer.
 - To stop: set `"live"` to `false` in `cast.json`.
 
 ## Good to know

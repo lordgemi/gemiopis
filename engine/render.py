@@ -519,7 +519,7 @@ def build(ep, cast_file, out, stills=None):
         w = S.get(voice.line_file(*x, cast_file)); x[2].pop("words", None)
         if w and w["t"] and w["n"] == len(a): x[2]["words"] = w["t"]
     scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
-    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = 2.9
+    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = max(1.3, min(2.9, 89.3-total))   # the end card gets shorter before a video passes Facebook's 90 s
     if stills:
         for i, t in enumerate(stills): R.frame(min(t, total+END-.1)).write_to_png(out.replace(".mp4", f"_{i}.png"))
         return total+END

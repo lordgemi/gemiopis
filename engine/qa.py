@@ -1,9 +1,9 @@
 """Looks at a finished video the way a careful editor would: length, sound, black parts, broken frames; and makes one picture with moments from the whole episode."""
 import subprocess, re, json, os
 def run(*a): r=subprocess.run(a,capture_output=True,text=True); return r.stdout+r.stderr
-def video(f,sheet,least=70,most=100):
+def video(f,sheet,least=70,most=89.6):
     d=float(json.loads(run("ffprobe","-v","error","-show_entries","format=duration","-of","json",f))["format"]["duration"]); bad=[]
-    if not least<=d<=most: bad.append(f"length {d:.0f} s")
+    if not least<=d<=most: bad.append(f"length {d:.1f} s (Facebook stops at 90)")
     v=run("ffmpeg","-hide_banner","-i",f,"-af","volumedetect","-vf","blackdetect=d=0.4:pix_th=0.08","-f","null","-"); m=float(re.search(r"mean_volume: (-?[\d.]+)",v).group(1)); x=float(re.search(r"max_volume: (-?[\d.]+)",v).group(1))
     if not -24<m<-11: bad.append(f"average loudness {m} dB")
     if x>-.1: bad.append("sound clips")

@@ -4,7 +4,7 @@ from voice import ROOT
 import act
 MOODS=set(act.FACE); SETS={"office","meeting","pantry","interview"}; LIGHT={"day","dusk","night"}; SFX={"thud","ding"}
 BANNED=re.compile(r"accenture|deloitte|capgemini|infosys|\btcs\b|wipro|cognizant|\bibm\b|\bpwc\b|\bkpmg\b|\bey\b|globe|smart|ayala|\bsm\b|jollibee|meralco|duterte|marcos|robredo|putang|gago|tanga|bobo|puta|\bsex",re.I)
-BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 72-85 seconds.
+BIBLE="""You write "Opis Nanaman", a light Taglish cartoon sitcom about an SAP project team in Metro Manila. Vertical shorts, 72-85 seconds. Never over 89 seconds: Facebook refuses Reels longer than 90.
 CHARACTERS (never change them):
 - migs: ABAPer. Tired, deadpan, teal hoodie. Excuse for everything: "Works in DEV naman."
 - bea: FI functional. Polished, asks for a "small change lang". Secretly soft for Migs and always denies it.
