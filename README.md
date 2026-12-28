@@ -7,6 +7,7 @@ Our own poster (`engine/post.py`, workflow **Post**) puts one finished episode a
 - Each platform has its own queue and starts at episode 1, also when it is connected later. `posted.json` remembers what went where.
 - Length: aim for 72-85 seconds, never over 89, because Facebook Reels stop at 90 (YouTube Shorts allow 3 minutes, Instagram 15). The end card shortens itself by up to 1.6 s, and the video check flags anything longer.
 - The plan is in `cast.json`: 6 episodes on launch day (every two hours from 12 noon), then one a day at 7 PM Manila. Late runs catch up.
+- Every post carries the platform's own AI label, besides the line in the caption.
 - To stop: set `"live"` to `false` in `cast.json`.
 
 ## Good to know

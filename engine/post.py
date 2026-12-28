@@ -94,7 +94,7 @@ class Facebook(Meta):
             if secs>FB_MAX+2.3: raise Refused(f"{secs:.0f} s is too long for a Reel (90 s)")
             g=f[:-4]+"-fb.mp4"; subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-t",str(FB_MAX-.4),"-c","copy","-movflags","+faststart",g],check=True); f=g
         u=f"{FB}/{Meta.page['id']}/video_reels"; r,_=call(u,{"upload_phase":"start"},Meta.h); v=r["video_id"]; s.upload(r.get("upload_url") or f"{UP}/video-upload/v26.0/{v}",f); sure()
-        call(u,{"upload_phase":"finish","video_id":v,"video_state":"DRAFT" if test else "PUBLISHED","title":ep["hook"],"description":ep["text"]},Meta.h)
+        call(u,{"upload_phase":"finish","video_id":v,"video_state":"DRAFT" if test else "PUBLISHED","title":ep["hook"],"description":ep["text"],"is_ai_generated":"true"},Meta.h)
         for i in range(40):
             try: q=call(f"{FB}/{v}?fields=status,permalink_url",head=Meta.h)[0]
             except Exception: q={}
@@ -119,7 +119,7 @@ class Instagram(Meta):
         return "@"+i.get("username","?")
     def send(s,ep,f,secs,test,sure):
         """Instagram fetches the video from its public address. Direct upload fails for longer Reels, so it is only the second try."""
-        i=Meta.page["instagram_business_account"]["id"]; base={"media_type":"REELS","caption":ep["text"],"share_to_feed":"true"}; url=RAW+"/"+ep["id"]+".mp4"
+        i=Meta.page["instagram_business_account"]["id"]; base={"media_type":"REELS","caption":ep["text"],"share_to_feed":"true","is_ai_generated":"true"}; url=RAW+"/"+ep["id"]+".mp4"
         try: c=call(f"{FB}/{i}/media",{**base,"video_url":url},Meta.h)[0]["id"]; s.wait(c)
         except Refused as e:
             print("  by address:",hide(e),"- trying a direct upload"); r,_=call(f"{FB}/{i}/media",{**base,"upload_type":"resumable"},Meta.h); c=r["id"]; s.upload(r.get("uri") or f"{UP}/ig-api-upload/v26.0/{c}",f); s.wait(c)
@@ -149,7 +149,7 @@ class TikTok:
                 time.sleep(WAIT)
         due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z"); when={"mode":"addToQueue","saveToDraft":True} if test else {"mode":"customScheduled","dueAt":due}
         sure()
-        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":ep["text"],"channelId":s.ch["id"],"schedulingType":"automatic",**when,"assets":[{"video":{"url":url}}]}})["createPost"]
+        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":ep["text"],"channelId":s.ch["id"],"schedulingType":"automatic",**when,"metadata":{"tiktok":{"isAiGenerated":True}},"assets":[{"video":{"url":url}}]}})["createPost"]
         if "post" not in r: raise Refused(r.get("message") or r)
         return "saved as a draft in Buffer" if test else "given to Buffer"
 
