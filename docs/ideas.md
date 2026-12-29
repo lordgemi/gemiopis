@@ -8,3 +8,8 @@
 - Owner's idea (29 Dec), the main mechanic: the polite line is said to the person's face, then the speaker TURNS AWAY and shows the real face to the camera only. The other person never sees it. Chat version = short pause, then the face. Mix both.
 - Staging: the turn happens in the normal style; the big face lands when the head reaches the camera; then they turn back, smiling again as if nothing happened. The other person stays visible or audible behind them, still talking happily.
 - Running gag: the turns get faster and riskier, somebody almost sees it. Ending: somebody does see it (or the surprise video call).
+
+## Second channel: a Filipino family (owner's idea, 29 Dec; not approved for posting yet)
+- Toxic-but-relatable family habits, own characters, visitors from time to time (for example an uncle from abroad). Laugh at the habit, never at parents; everyone thinks they are showing love; no real abuse.
+- Draft cast: Ate Len 29 (breadwinner, main eyes), Nanay Baby, Tatay Boy, Jun-jun 24, Lola Charing. Visitors: Tito Boyet from Dubai, Tita Marivic, the perfect cousin (video call only), "Kamag-anak daw".
+- Later: a crossover with Opis Nanaman. Next step: character designs and one test episode for the owner to judge.
