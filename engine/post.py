@@ -41,7 +41,7 @@ class YouTube:
         if show.lower() not in t.lower(): raise Refused(f"the key belongs to '{t}', not to a channel named '{show}'. Nothing is posted there.")
         return t
     def send(s,ep,f,secs,test,sure):
-        d=open(f,"rb").read(); n=len(d); title=("[TEST] " if test else "")+ep["hook"]+" | Opis Nanaman #shorts"
+        d=open(f,"rb").read(); n=len(d); title=("[TEST] " if test else "")+ep["hook"]+" | Opis Nanaman"
         body={"snippet":{"title":title[:100],"description":ep["text"].replace("<","").replace(">",""),"tags":[w[1:] for w in ep["caption"].split() if w.startswith("#")],"categoryId":"23","defaultLanguage":"fil","defaultAudioLanguage":"fil"},"status":{"privacyStatus":"private" if test else "public","selfDeclaredMadeForKids":False,"containsSyntheticMedia":True}}
         _,h=call(YT+"/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(body).encode(),{**s.h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(n),"X-Upload-Content-Type":"video/mp4"}); u=h["Location"]; at=0; sure()
         for i in range(5):   # a broken upload goes on where it stopped, so it can never be posted twice
@@ -129,6 +129,12 @@ class Instagram(Meta):
         except Exception: return "media "+m
 
 # ---- TikTok allows public posts only from approved companies, so this one goes through Buffer
+def five(x):
+    """TikTok: reach grows with relevant hashtags up to five, so fill up to five"""
+    for h in ("#pinoycomedy","#pinoyanimation"):
+        if len([w for w in x.split() if w.startswith("#")])<5 and h not in x:
+            L=x.split("\n"); i=max(j for j,l in enumerate(L) if "#" in l) if "#" in x else len(L)-1; L[i]+=" "+h; x="\n".join(L)
+    return x
 class TikTok:
     name="TikTok"
     def on(s): return bool(E("BUFFER_API_KEY"))
@@ -149,7 +155,7 @@ class TikTok:
                 time.sleep(WAIT)
         due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z"); when={"mode":"addToQueue","saveToDraft":True} if test else {"mode":"customScheduled","dueAt":due}
         sure()
-        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":ep["text"],"channelId":s.ch["id"],"schedulingType":"automatic",**when,"metadata":{"tiktok":{"isAiGenerated":True}},"assets":[{"video":{"url":url}}]}})["createPost"]
+        r=s.gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",{"i":{"text":five(ep["text"]),"channelId":s.ch["id"],"schedulingType":"automatic",**when,"metadata":{"tiktok":{"isAiGenerated":True}},"assets":[{"video":{"url":url}}]}})["createPost"]
         if "post" not in r: raise Refused(r.get("message") or r)
         return "saved as a draft in Buffer" if test else "given to Buffer"
 
