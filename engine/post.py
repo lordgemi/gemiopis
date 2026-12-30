@@ -179,6 +179,17 @@ def due(name,done,cast,now=None):
     return sum(w.date()==now.date() for w in W)<sum(h<=now.hour for h in H) and (not W or now-max(W)>datetime.timedelta(minutes=45))
 def any_due(cast=None):
     cast=cast or json.load(open(os.path.join(R,"cast.json"),encoding="utf8")); N=[x for x in E("CONNECTED","YouTube,Facebook,Instagram").split(",") if x]; return bool(cast.get("live")) and any(due(n,load(),cast) for n in N)
+def numbers(p,done):
+    """how the posted episodes are doing (reads only)"""
+    I={u.rstrip("/").split("/")[-1]:n for n,v in sorted(done.items()) for u in [v.get(p.name,{}).get("link","")] if u.startswith("http")}; say=lambda *a: print("   #",p.name,*a)
+    if p.name=="YouTube" and I:
+        for v in call(YT+"/youtube/v3/videos?part=snippet,statistics,status,contentDetails&id="+",".join(I),head=p.h)[0].get("items",[]):
+            s=v.get("statistics",{}); q=v.get("status",{}); c=v.get("contentDetails",{}); say(I[v["id"]],"views",s.get("viewCount"),"likes",s.get("likeCount"),"comments",s.get("commentCount"),"|",q.get("privacyStatus"),q.get("uploadStatus"),"kids",q.get("madeForKids"),"blocked",c.get("regionRestriction"),"rating",c.get("contentRating"),c.get("duration"),v["snippet"]["publishedAt"])
+        c=call(YT+"/youtube/v3/channels?part=statistics,status&mine=true",head=p.h)[0]["items"][0]; say("channel",c.get("statistics"),c.get("status"))
+    if p.name=="Facebook":
+        for i,n in I.items(): j=call(FB+f"/{i}?fields=views,likes.summary(true).limit(0),comments.summary(true).limit(0)",head=Meta.h)[0]; say(n,"views",j.get("views"),"likes",j.get("likes",{}).get("summary",{}).get("total_count"),"comments",j.get("comments",{}).get("summary",{}).get("total_count"))
+    if p.name=="Instagram":
+        for v in call(FB+f"/{Meta.page['instagram_business_account']['id']}/media?fields=permalink,like_count,comments_count&limit=30",head=Meta.h)[0].get("data",[]): say(I.get(v.get("permalink","").rstrip("/").split("/")[-1],"?"),"likes",v.get("like_count"),"comments",v.get("comments_count"))
 def run(what,only="",want="",daily=False):
     """what: check (connections only), test (uploads, nothing public), post"""
     cast=json.load(open(E("CAST") or os.path.join(R,"cast.json"),encoding="utf8")); show=cast["show"]; have=finished(); done=load(); out=[]; ids=[x.strip().lower() for x in only.split(",") if x.strip()]
@@ -190,6 +201,9 @@ def run(what,only="",want="",daily=False):
         n=None
         try:
             who=p.login(show)
+            if what=="check":
+                try: numbers(p,done)
+                except Exception as e: print("   no numbers:",hide(e))
             if what=="check": left=len(queue(p.name,done,have)); out.append(f"- **{p.name}**: connected as {who}, {left} episodes waiting"); print(out[-1]); continue
             if daily and not due(p.name,done,cast): out.append(f"- **{p.name}**: not its turn yet"); print(out[-1]); continue
             q=[want] if want else (have if what=="test" else queue(p.name,done,have))
