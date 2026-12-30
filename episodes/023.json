@@ -292,6 +292,19 @@
      "text": "Hindi nga ako marunong magluto.",
      "face": "camera",
      "acting": "tiny voice, staring at the camera"
+    },
+    {
+     "who": "migs",
+     "face": "shy",
+     "beat": 1.0
+    },
+    {
+     "who": "migs",
+     "text": "Pero ang ganda niya sa lamesa.",
+     "face": "shy",
+     "acting": "soft, helplessly in love",
+     "pause": 0.4,
+     "fx": "hearts"
     }
    ]
   },

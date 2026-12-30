@@ -188,6 +188,29 @@
    ]
   },
   {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Legal 'yan hanggang January thirty-one.",
+     "face": "proud",
+     "acting": "like a lawyer, slow"
+    },
+    {
+     "who": "dan",
+     "text": "Pagkatapos no'n, kaso na.",
+     "face": "camera",
+     "acting": "flat, final",
+     "pause": 0.4,
+     "gesture": "sip"
+    }
+   ]
+  },
+  {
    "set": "meeting",
    "cast": [
     "rico",

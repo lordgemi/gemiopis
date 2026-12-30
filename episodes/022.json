@@ -159,6 +159,34 @@
   {
    "set": "interview",
    "cast": [
+    "rico"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Walang nag-attend.",
+     "face": "sad",
+     "acting": "small, honestly hurt"
+    },
+    {
+     "who": "rico",
+     "face": "suspicious",
+     "beat": 1.0
+    },
+    {
+     "who": "rico",
+     "text": "Nag-meeting ako kung bakit.",
+     "face": "camera",
+     "acting": "dead serious, sees nothing wrong",
+     "pause": 0.4,
+     "label": "mag-isa|siya"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
     "dan"
    ],
    "music": "off",
