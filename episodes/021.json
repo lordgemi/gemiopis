@@ -204,7 +204,11 @@
    "music": "off",
    "light": "night",
    "wear": {
-    "bea": "party"
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
    },
    "lines": [
     {
@@ -220,7 +224,8 @@
      "acting": "dry, slow, staring at the camera",
      "pause": 0.4
     }
-   ]
+   ],
+   "party": true
   },
   {
    "set": "office",
@@ -325,7 +330,11 @@
    "music": "heart",
    "light": "night",
    "wear": {
-    "rico": "party"
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
    },
    "lines": [
     {
@@ -346,7 +355,9 @@
      "face": "sad",
      "beat": 1.0
     }
-   ]
+   ],
+   "party": true,
+   "fireworks": true
   },
   {
    "set": "office",

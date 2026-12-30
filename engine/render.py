@@ -310,7 +310,7 @@ class Renderer:
     # ---- one picture
     def stage(s, c, sc, t, cam, shot):
         light = sc.get("light", "day"); real = light; kind = sc["set"]
-        if kind == "interview" and light == "night": light = "dusk"
+        if kind == "interview" and light == "night" and not sc.get("party"): light = "dusk"
         S = G.Scene(cam, light, lit=light == 'night' and (kind in ('meeting', 'pantry') or bool(sc.get('party') or sc.get('fireworks')))); S.show = t-sc['t0'] if sc.get('fireworks') else None; S.t = t; s.wear = sc.get("wear", {}); s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
         def bystander(w, p, stand, face_to=None):
             sd = sum(map(ord, w)); h = math.sin(t*.4+sd)*.22; pt = .3
@@ -389,7 +389,7 @@ class Renderer:
         if line and line.get("fx") == "bw":
             im.flush(); a = np.frombuffer(im.get_data(), np.uint8).reshape(H, W, 4); b = RX.colour(a, line, t-line["t0"], line["t1"]-line["t0"]+line["gap"])
             if b is not None: np.copyto(a, b); im.mark_dirty()
-        line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); sc["set"] in ("office", "interview", "pantry") and gags.air(c, t, light if (light := sc.get("light", "day")) != "night" or sc["set"] != "interview" else "dusk"); s.fx(c, sc, line, t)
+        line = next((l for l in reversed(sc["lines"]) if t >= l["t0"]), None); sc["set"] in ("office", "interview", "pantry") and gags.air(c, t, light if (light := sc.get("light", "day")) != "night" or sc["set"] != "interview" or sc.get("party") else "dusk"); s.fx(c, sc, line, t)
         if cut and cut["kind"] == "chat": gags.chat(c, cut, s.cast, t-line["t0"], t)
         s.overlay(c, sc, line, t, t-sc["t0"], k)
         if os.environ.get("MUTE_VOICES"): D.text(c, "VISUAL TEST: WALA PANG BOSES", 540, 1880, 30, "#ffffff", outline=8)
