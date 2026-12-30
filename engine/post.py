@@ -174,7 +174,10 @@ def episode(n):
     e=json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")); e.setdefault("hook",e["title"]); e["text"]=e["hook"]+"\n\n"+e["caption"]+"\n\nAI-generated cartoon. Fictional team, real pain."; return e
 PF=E("POSTED") or os.path.join(R,"posted.json")
 def load(): return json.load(open(PF,encoding="utf8")) if os.path.exists(PF) else {}
-def queue(name,done,have): return [n for n in have if name not in done.get(n,{})]
+def queue(name,done,have,today=None):
+    """in order of number; an episode with "on": "2027-01-04" waits for that day and then goes before the others"""
+    today=today or datetime.datetime.now(PH).date().isoformat(); on={n:json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")).get("on","") for n in have}
+    return sorted((n for n in have if name not in done.get(n,{}) and on[n]<=today),key=lambda n:(not on[n],on[n],n))
 PH=datetime.timezone(datetime.timedelta(hours=8))
 def due(name,done,cast,now=None):
     """Is it this platform's turn? Launch day has several times, every other day has one (hours in Manila, see "plan" in cast.json).

@@ -1,0 +1,346 @@
+{
+ "id": "023",
+ "on": "2027-01-02",
+ "title": "Nasaan ang 13th month?",
+ "hook": "May nagnakaw ng 13th month pay ko 😭💸",
+ "ask2": "Saan napunta 'yung sa'yo?",
+ "caption": "Huling nakita: December fifteen, tatlong minuto lang. Saan napunta 'yung 13th month mo? #opisnanaman #officelife #pinoymemes #13thmonth",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "jopay",
+    "dan"
+   ],
+   "light": "day",
+   "card": "JAN 2, WALANG PERA",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Ninakaw ang thirteenth month ko!",
+     "face": "shocked",
+     "acting": "horrified shout, crime victim",
+     "call": true,
+     "shot": "close",
+     "fx": "lightning"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.1,
+     "move": "jump"
+    },
+    {
+     "who": "dan",
+     "text": "Kailan mo siya huling nakita?",
+     "face": "suspicious",
+     "acting": "slow, film noir detective",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "December fifteen. Tatlong minuto.",
+     "face": "sad",
+     "acting": "broken, grieving",
+     "to": "dan",
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "TATLONG|MINUTO"
+     }
+    }
+   ],
+   "music": "tense"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Ang saya pa namin noon.",
+     "face": "sad",
+     "acting": "remembering a lost love"
+    },
+    {
+     "who": "migs",
+     "face": "sad",
+     "beat": 1.5,
+     "fx": "bw"
+    },
+    {
+     "who": "migs",
+     "text": "May screenshot pa ako.",
+     "face": "camera",
+     "acting": "quiet, pathetic",
+     "label": "wallpaper|niya"
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "dan",
+    "migs",
+    "bea"
+   ],
+   "light": "day",
+   "card": "9:00 AM",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Ilista natin ang mga suspek.",
+     "face": "suspicious",
+     "acting": "grave detective",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Pitong inaanak. Dalawa lang ang kilala ko.",
+     "face": "worried",
+     "acting": "confessing",
+     "to": "dan"
+    },
+    {
+     "who": "bea",
+     "text": "E 'yung lima?",
+     "face": "sideeye",
+     "acting": "suspicious, quick",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Kumaway lang ako. Tinawag na akong Ninong.",
+     "face": "deadpan",
+     "acting": "still traumatized, flat",
+     "to": "bea"
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "INAANAK|(pangngalan)|Batang lumilitaw lang/tuwing December."
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Ako, hindi ako gumastos. Puro sale 'yon.",
+     "face": "smug",
+     "acting": "proud, zero guilt"
+    },
+    {
+     "who": "bea",
+     "face": "grin",
+     "beat": 1.2,
+     "label": "nakatipid ng|twenty thousand"
+    },
+    {
+     "who": "bea",
+     "text": "Thirty thousand ko lang nabili.",
+     "face": "camera",
+     "acting": "realizing it mid-sentence",
+     "pause": 0.4,
+     "move": "slump"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "dan"
+   ],
+   "light": "day",
+   "card": "11:00 AM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Ako po, binigay ko lahat kay Nanay.",
+     "face": "happy",
+     "acting": "sweet, sincere",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "face": "happy",
+     "beat": 1.2,
+     "fx": "hearts"
+    },
+    {
+     "who": "jopay",
+     "text": "Pinautang niya po sa Tito ko.",
+     "face": "sad",
+     "acting": "small, still smiling a bit",
+     "to": "dan",
+     "sfx": "thud"
+    },
+    {
+     "who": "dan",
+     "face": "sigh",
+     "beat": 1.2,
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "2:00 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team! May natira pa sa thirteenth month ko!",
+     "face": "excited",
+     "acting": "bursting in with joy",
+     "fx": "confetti"
+    },
+    {
+     "who": "migs",
+     "text": "Talaga, Sir?!",
+     "face": "excited",
+     "acting": "sudden wild hope",
+     "to": "rico",
+     "move": "bounce"
+    },
+    {
+     "who": "rico",
+     "text": "'Yung resibo.",
+     "face": "grin",
+     "acting": "cheerful, holding it up",
+     "to": "migs",
+     "pause": 0.4
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.4,
+     "move": "faint"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "migs",
+    "bea"
+   ],
+   "light": "dusk",
+   "card": "5:00 PM",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Huli na ang salarin. Eleven PM, December fifteen.",
+     "face": "suspicious",
+     "acting": "case closed, slow",
+     "to": "migs"
+    },
+    {
+     "who": "dan",
+     "text": "Sino'ng bumili ng air fryer?",
+     "face": "sideeye",
+     "acting": "quiet, deadly question",
+     "to": "migs",
+     "pause": 0.4
+    },
+    {
+     "who": "migs",
+     "text": "Ako.",
+     "face": "shocked",
+     "acting": "whisper, horrible realization",
+     "cut": {
+      "kind": "splash",
+      "text": "ANG SALARIN|AY AKO"
+     },
+     "sfx": "thud",
+     "pause": 0.7
+    },
+    {
+     "who": "bea",
+     "face": "cringe",
+     "beat": 1.1
+    }
+   ],
+   "music": "tense"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Hindi nga ako marunong magluto.",
+     "face": "camera",
+     "acting": "tiny voice, staring at the camera"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "bea"
+   ],
+   "light": "day",
+   "card": "JAN 15, SAHOD DAY",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "May pera na ulit ako!",
+     "face": "excited",
+     "acting": "pure joy",
+     "move": "dance",
+     "gesture": "cheer"
+    },
+    {
+     "who": "bea",
+     "text": "Magtipid ka na, ha.",
+     "face": "worried",
+     "acting": "caring, trying to hide it",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Oo. Sale lang naman 'to.",
+     "face": "smug",
+     "acting": "distracted, looking at his phone",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 1.0
+    },
+    {
+     "who": "migs",
+     "text": "Ninakaw ang sahod ko!",
+     "face": "shocked",
+     "acting": "horrified shout, crime victim again",
+     "fx": "lightning",
+     "pause": 0.2
+    }
+   ]
+  }
+ ],
+ "summary": "Migs reports his thirteenth month pay as stolen. Kuya Dan investigates godchildren and sales; the thief is Migs himself, who bought an air fryer at eleven PM and cannot cook. On payday he does it again."
+}

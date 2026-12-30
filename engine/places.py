@@ -48,3 +48,44 @@ def ring(c,t):
     arc(-.12,math.pi+.12,100,D.INK); arc(-.12,math.pi+.12,82,"#FFFFFF"); c.set_line_cap(cairo.LINE_CAP_BUTT)
     for i in range(4): arc(.12+i*.82,.12+i*.82+.42,82,"#F0544F")
     c.set_line_cap(cairo.LINE_CAP_ROUND); c.save(); c.translate(0,196); c.scale(1,.42); c.new_path(); c.arc(0,0,196,.5,1.5); c.restore(); c.set_source_rgba(1,1,1,.55); c.set_line_width(12); c.stroke()
+
+# ---- New Year
+BURST=[(.15+i*.52+(.17 if i%3==1 else 0),((i*37)%34-17)*.9,1.6+(i*29)%40*.11,1.7+(i*13)%5*.32,("#FFD84D","#FF6B8A","#5CE1E6","#B78BFF","#7CF29A")[i%5]) for i in range(60)]
+def fireworks(S,c,u):
+    """far outside the windows; u = seconds since the scene started"""
+    cam=S.cam
+    def at(x,y,z):
+        v=cam.v((x,y,z)); return (cam.scr(v),cam.f/v[2]) if v[2]>1 else None
+    for side in (0,1):   # behind both window walls
+        for i,(t0,x,y,r,col) in enumerate(BURST):
+            a=u-t0
+            if not -.45<a<1.7: continue
+            W3=(lambda dx,dy: (x+dx,y+dy,26)) if side==0 else (lambda dx,dy: (-26,y+dy,x+dx))
+            if a<0:
+                p=at(*W3(0,(-6)*(-a/.45))); 
+                if p: D.ell(c,p[0][0],p[0][1],5,9); c.set_source_rgba(1,.95,.7,.9); c.fill()
+                continue
+            g=1-(1-min(1,a/.75))**3; al=max(0,1-a/1.6); q=D.rgb(col); c.set_line_cap(cairo.LINE_CAP_ROUND); m=at(*W3(0,0))
+            if m and a<.5: rr=r*1.5*m[1]; gr=cairo.RadialGradient(*m[0],0,*m[0],rr); gr.add_color_stop_rgba(0,*q,.55*(1-a/.5)); gr.add_color_stop_rgba(1,*q,0); c.set_source(gr); c.rectangle(m[0][0]-rr,m[0][1]-rr,2*rr,2*rr); c.fill()
+            for k in range(18):
+                for f in (1,.55):
+                    an=k/18*math.tau+f; d=r*g*f; drop=1.6*a*a*.7; b=at(*W3(math.cos(an)*d,math.sin(an)*d-drop)); e=at(*W3(math.cos(an)*d*.72,math.sin(an)*d*.72-drop*.8))
+                    if b and e: c.move_to(*e[0]); c.line_to(*b[0]); c.set_source_rgba(*(q if f==1 else (1,1,.9)),al); c.set_line_width(max(2,.085*b[1])); c.stroke()
+HAT={"migs":(-30,-150,"#F0544F","#FFD84D"),"bea":(26,-128,"#7CF29A","#FF6B8A"),"dan":(0,-118,"#5CE1E6","#F0544F"),"rico":(-52,-172,"#FFD84D","#2F5DA8"),"jopay":(0,-112,"#B78BFF","#FFD84D")}
+def partyhat(c,k,turn,t):
+    x,y,a,b=HAT[k]; c.save(); c.translate(x*math.cos(turn)+34*math.sin(turn),y+10); c.rotate((x/260 or -.10)+math.sin(turn)*.12); c.new_path()
+    D.poly(c,(-58,0),(58,0),(0,-158)); c.save(); c.clip_preserve(); c.set_source_rgb(*D.rgb(a)); c.paint(); c.new_path()
+    for i,(px,py) in enumerate(((-30,-20),(18,-14),(-6,-58),(26,-50),(2,-100),(-22,-84))): D.ell(c,px,py,11,11); c.set_source_rgb(*D.rgb(b)); c.fill()
+    c.restore(); c.new_path(); D.poly(c,(-58,0),(58,0),(0,-158)); D.stroke(c,7)
+    for i in range(7): D.ell(c,-54+i*18,2,11,9); D.fill(c,"#ffffff",4)
+    for i in range(6): an=i/6*math.tau+math.sin(t*3)*.2; c.move_to(0,-158); c.line_to(math.cos(an)*24,-162+math.sin(an)*24); D.stroke(c,8,b)
+    D.ell(c,0,-160,13,13); D.fill(c,b,5); c.restore()
+def boom():
+    """fireworks heard through the glass, one array for a whole scene of 20 s"""
+    import numpy as np
+    SR=24000; n=SR*20; x=np.zeros(n); r=np.random.RandomState(3)
+    for i,(t0,*_) in enumerate(BURST):
+        a=int(t0*SR); m=min(n-a,int(SR*1.1))
+        if m<=0: break
+        t=np.arange(m)/SR; w=r.randn(m); lo=np.convolve(w,np.ones(60)/60,"same"); x[a:a+m]+=(lo*np.exp(-t*7)*1.0+(r.rand(m)>.997)*w*.10*np.exp(-t*3))*(.8 if i%2 else .55)
+    return (x*.5).astype(np.float32)

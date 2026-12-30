@@ -1,0 +1,335 @@
+{
+ "id": "022",
+ "on": "2027-01-01",
+ "title": "New year, new me",
+ "hook": "Yung New Year's resolution na umabot lang ng 8:01 AM 🎯",
+ "ask2": "Ano'ng resolution mo?",
+ "caption": "\"Bukas na lang ulit.\" Ilang araw tumagal 'yung sa'yo? #opisnanaman #officelife #pinoymemes #newyearsresolution",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "migs",
+    "rico"
+   ],
+   "light": "day",
+   "card": "NEW YEAR, 8:00 AM",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Simula ngayon, hindi na ako magagalit sa inyo.",
+     "face": "smug",
+     "acting": "serene, yoga teacher calm",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 1.2,
+     "label": "8:00 AM|pa lang"
+    },
+    {
+     "who": "rico",
+     "text": "Bea, nabura ko yata 'yung report mo.",
+     "face": "worried",
+     "acting": "casual, slightly guilty",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "camera",
+     "beat": 1.4,
+     "move": "shake",
+     "fx": "steam"
+    },
+    {
+     "who": "bea",
+     "text": "Okay lang. Humihinga ako.",
+     "face": "grin",
+     "acting": "through clenched teeth, forced smile",
+     "to": "rico",
+     "label": "8:01 AM"
+    }
+   ],
+   "hud": {
+    "who": "bea",
+    "label": "BAIT NI BEA",
+    "from": 100,
+    "to": 30
+   }
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Ako, hindi na ako mag-o-overtime.",
+     "face": "proud",
+     "acting": "confident, a new man"
+    },
+    {
+     "who": "migs",
+     "text": "Uuwi ako nang may araw pa.",
+     "face": "smug",
+     "acting": "savouring it",
+     "gesture": "cross",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "dan"
+   ],
+   "light": "night",
+   "card": "9:30 PM",
+   "lines": [
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.2
+    },
+    {
+     "who": "dan",
+     "text": "O, may araw pa ba?",
+     "face": "sideeye",
+     "acting": "slow, dry teasing",
+     "to": "migs",
+     "gesture": "sip"
+    },
+    {
+     "who": "migs",
+     "text": "Meron, Kuya. Sa Canada.",
+     "face": "deadpan",
+     "acting": "dead tired, flat",
+     "to": "dan",
+     "sfx": "thud"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "light": "day",
+   "card": "DAY TWO, 10:00 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Ako naman, hindi na ako magpapa-meeting!",
+     "face": "proud",
+     "acting": "grand announcement"
+    },
+    {
+     "who": "jopay",
+     "text": "Talaga po, Sir?",
+     "face": "excited",
+     "acting": "hopeful, amazed",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Oo! Mag-meeting tayo para i-announce.",
+     "face": "excited",
+     "acting": "delighted with himself",
+     "to": "jopay",
+     "cut": {
+      "kind": "splash",
+      "text": "MEETING|ABOUT MEETING"
+     }
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 1.2,
+     "move": "recoil"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Ako, binawasan ko na ang kape.",
+     "face": "proud",
+     "acting": "calm, virtuous"
+    },
+    {
+     "who": "dan",
+     "face": "deadpan",
+     "beat": 1.4,
+     "gesture": "sip",
+     "label": "apat na litro"
+    },
+    {
+     "who": "dan",
+     "text": "Dati, dalawa 'yan.",
+     "face": "camera",
+     "acting": "dry, unbothered",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "12:00 NN",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Magda-diet na po ako!",
+     "face": "proud",
+     "acting": "cheerful, determined",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "May tirang lechon sa ref.",
+     "face": "deadpan",
+     "acting": "casually dropping a bomb",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "face": "panic",
+     "beat": 1.3,
+     "fx": "punch"
+    },
+    {
+     "who": "jopay",
+     "text": "Sa February na lang po mag-uumpisa ang January.",
+     "face": "shy",
+     "acting": "quick, guilty, negotiating",
+     "to": "migs"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "bea",
+    "migs"
+   ],
+   "light": "day",
+   "card": "DAY THREE, 8:00 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Bea, nabura ko ulit.",
+     "face": "worried",
+     "acting": "very small voice",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Sir! Tatlong araw na akong humihinga!",
+     "face": "angry",
+     "acting": "finally exploding",
+     "to": "rico",
+     "fx": "fire",
+     "move": "jump",
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "RESOLUTION|GAME OVER"
+     }
+    },
+    {
+     "who": "rico",
+     "face": "panic",
+     "beat": 1.2,
+     "move": "sink"
+    }
+   ],
+   "warning": "BAIT NI BEA: ZERO",
+   "music": "tense"
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "dan",
+    "bea"
+   ],
+   "light": "dusk",
+   "card": "5:00 PM",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Kuya, listahan po ba natin 'to?",
+     "face": "worried",
+     "acting": "puzzled, reading a paper",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "text": "Oo. Last year pa 'yan. Photocopy.",
+     "face": "deadpan",
+     "acting": "matter of fact, seen it all",
+     "to": "jopay",
+     "label": "since|two thousand twelve"
+    },
+    {
+     "who": "jopay",
+     "face": "shocked",
+     "beat": 1.2,
+     "fx": "crack"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "migs",
+    "rico"
+   ],
+   "light": "day",
+   "card": "NEXT DAY, 8:00 AM",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Simula ngayon, hindi na ako magagalit sa inyo.",
+     "face": "smug",
+     "acting": "serene again, exactly like the first time",
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "sideeye",
+     "beat": 1.0,
+     "label": "8:00 AM|ulit"
+    },
+    {
+     "who": "rico",
+     "text": "Bea, 'yung report...",
+     "face": "worried",
+     "acting": "small, trailing off",
+     "to": "bea",
+     "pause": 0.2
+    }
+   ]
+  }
+ ],
+ "summary": "Everyone at the office has a New Year's resolution: Bea will not get angry, Migs will not do overtime, Rico will hold no meetings, Dan drinks less coffee, Jopay diets. All of them die within three days, and the list is a photocopy of last year's."
+}

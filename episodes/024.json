@@ -1,0 +1,327 @@
+{
+ "id": "024",
+ "on": "2027-01-04",
+ "title": "After the holidays na",
+ "hook": "Unang araw ng balik-trabaho: \"Ano po ulit ang trabaho ko?\" 🫠",
+ "ask2": "Balik-trabaho ka na ba?",
+ "caption": "Lahat ng \"after the holidays na,\" ngayon na pala. Ilan ang unread emails mo? #opisnanaman #officelife #pinoymemes #balikopisina",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "dan",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "JAN 4, 8:00 AM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Excuse me po, saan dito ang desk ko?",
+     "face": "worried",
+     "acting": "polite, completely lost",
+     "to": "dan",
+     "shot": "close"
+    },
+    {
+     "who": "dan",
+     "text": "Migs. Nakaupo ka na.",
+     "face": "deadpan",
+     "acting": "flat, patient",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "shocked",
+     "beat": 1.2,
+     "move": "jump"
+    },
+    {
+     "who": "jopay",
+     "text": "Kuya, ano po ulit ang trabaho natin?",
+     "face": "worried",
+     "acting": "whispering, embarrassed",
+     "to": "dan"
+    },
+    {
+     "who": "dan",
+     "face": "suspicious",
+     "beat": 1.4,
+     "gesture": "sip",
+     "label": "iniisip|pa rin"
+    },
+    {
+     "who": "dan",
+     "text": "Tanungin natin si Bea.",
+     "face": "deadpan",
+     "acting": "giving up, covering it up",
+     "to": "jopay"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Two weeks akong walang email.",
+     "face": "happy",
+     "acting": "blissful, dreamy"
+    },
+    {
+     "who": "bea",
+     "text": "Nakalimutan ko nang galit ako.",
+     "face": "camera",
+     "acting": "peaceful, slightly confused",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "rico",
+    "migs"
+   ],
+   "light": "day",
+   "card": "8:30 AM",
+   "lines": [
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.2,
+     "move": "jump"
+    },
+    {
+     "who": "rico",
+     "text": "Basahin natin isa-isa!",
+     "face": "excited",
+     "acting": "far too fresh for a Monday",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "text": "Select all. Mark as read.",
+     "face": "smug",
+     "acting": "cold, elegant, unstoppable",
+     "cut": {
+      "kind": "splash",
+      "text": "SELECT ALL|BAHALA NA"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "rico",
+     "text": "E pa'no kung may importante?!",
+     "face": "panic",
+     "acting": "scandalized, voice cracking",
+     "to": "bea",
+     "move": "recoil"
+    }
+   ],
+   "note": "Inbox: 4,812 UNREAD"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Kung importante 'yan, mag-e-email ulit 'yan.",
+     "face": "proud",
+     "acting": "ancient wisdom"
+    },
+    {
+     "who": "dan",
+     "face": "smug",
+     "beat": 1.1,
+     "gesture": "sip",
+     "fx": "spotlight"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "rico",
+    "migs",
+    "jopay"
+   ],
+   "light": "day",
+   "card": "10:00 AM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Happy New Year!",
+     "face": "excited",
+     "acting": "huge greeting"
+    },
+    {
+     "who": "migs",
+     "text": "Pang-apat na 'yan ngayon, Sir.",
+     "face": "deadpan",
+     "acting": "exhausted",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "E ano ba dapat? Good morning?!",
+     "face": "shocked",
+     "acting": "truly lost without it",
+     "to": "migs"
+    },
+    {
+     "who": "jopay",
+     "face": "cringe",
+     "beat": 1.0,
+     "fx": "crickets"
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "light": "day",
+   "card": "1:00 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Lahat ng sinabing after the holidays na...",
+     "face": "proud",
+     "acting": "dramatic, building up"
+    },
+    {
+     "who": "rico",
+     "text": "Ngayon na!",
+     "face": "excited",
+     "acting": "triumphant",
+     "cut": {
+      "kind": "splash",
+      "text": "AFTER THE|HOLIDAYS NA!"
+     },
+     "sfx": "thud",
+     "pause": 0.4
+    },
+    {
+     "who": "bea",
+     "text": "Ilan lahat 'yon, Sir?",
+     "face": "worried",
+     "acting": "afraid of the answer",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "One hundred eighty-four.",
+     "face": "happy",
+     "acting": "reading cheerfully from a list",
+     "to": "bea"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.5,
+     "move": "faint"
+    }
+   ],
+   "music": "tense",
+   "warning": "UTANG NA TRABAHO"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Sino ba'ng nagsabi no'ng lahat ng 'yon?",
+     "face": "angry",
+     "acting": "outraged"
+    },
+    {
+     "who": "migs",
+     "face": "suspicious",
+     "beat": 1.0
+    },
+    {
+     "who": "migs",
+     "text": "Ako.",
+     "face": "camera",
+     "acting": "tiny voice, caught by himself",
+     "pause": 0.3,
+     "fx": "gloom"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "migs",
+    "rico",
+    "dan"
+   ],
+   "light": "dusk",
+   "card": "5:00 PM",
+   "lines": [
+    {
+     "who": "migs",
+     "text": "Sir, mag-le-leave po sana ako.",
+     "face": "sad",
+     "acting": "weak, begging",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Siyempre naman, Migs!",
+     "face": "happy",
+     "acting": "warm, generous",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "excited",
+     "beat": 1.0,
+     "fx": "confetti"
+    },
+    {
+     "who": "rico",
+     "text": "After the holidays na.",
+     "face": "grin",
+     "acting": "sweet, merciless",
+     "to": "migs",
+     "sfx": "thud",
+     "pause": 0.4
+    },
+    {
+     "who": "migs",
+     "face": "sad",
+     "beat": 1.4,
+     "move": "stone",
+     "fx": "crack"
+    },
+    {
+     "who": "migs",
+     "text": "Excuse me po, saan dito ang pinto?",
+     "face": "deadpan",
+     "acting": "polite, completely lost again",
+     "to": "dan"
+    }
+   ]
+  }
+ ],
+ "summary": "First day back after the holidays: nobody remembers their job, Bea marks four thousand emails as read, and Rico collects every task that was postponed until after the holidays, all by Migs. Migs asks for leave and gets the same answer."
+}

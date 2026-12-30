@@ -107,7 +107,7 @@ def wall_windows(S,c,axis,at,lo,hi,n,wins,col,top=2.9,sill=.95,head=2.45):
         Q(a-.1,b+.1,sill-.06,sill+.03,"#F4F1E8",1.8); Q(a-.05,b+.05,head-.03,head+.05,"#F4F1E8",1.6)
         S.poly(c,[P(a+.1,sill+.05),P(a+.45,sill+.05),P(a+.9,head-.05),P(a+.55,head-.05)],"#ffffff",n,0,alpha=.16,tone=False)
 def office_shell(S,c):
-    sky(S,c); buildings(S,c); X0,X1,Z0,Z1,T=-5.2,4.55,-6.2,6.6,2.9
+    sky(S,c); buildings(S,c); getattr(S,"show",None) is not None and __import__("places").fireworks(S,c,S.show); X0,X1,Z0,Z1,T=-5.2,4.55,-6.2,6.6,2.9
     S.poly(c,[(X0,0,-13),(9,0,-13),(9,0,Z1),(X0,0,Z1)],"#A5A3B5",(0,1,0),0)
     for i in range(14): x=X0+i*1.0; S.poly(c,[(x,.001,Z0),(x+.02,.001,Z0),(x+.02,.001,Z1),(x,.001,Z1)],"#8D8BA0",(0,1,0),0)
     for i in range(13): z=Z0+i*1.0; S.poly(c,[(X0,.001,z),(9,.001,z),(9,.001,z+.02),(X0,.001,z+.02)],"#8D8BA0",(0,1,0),0)

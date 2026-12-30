@@ -288,7 +288,7 @@ class Renderer:
             c.translate(x, y); c.rotate(cam.roll); c.scale(q, q)
             if abs(relh) < 1.0: act.extra(c, 0, -20, 1, extra, t, clip(relh/.9, 1))
             else: c.scale(1 if relh > 0 else -1, 1); V.extra_view(c, extra, t, relh, 0); c.scale(1 if relh > 0 else -1, 1)
-        else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q); s.wear.get(k) == "ring" and PL.ring(c, t)
+        else: V.person(c, k, x, y, q, t, F, relh, relb, cam.pitch, m, wide, tk, look, pit, blink, pop, ges, g, stand, cam.roll, sd); c.translate(x, y); c.scale(q, q); s.wear.get(k) == "ring" and PL.ring(c, t); s.wear.get(k) == "party" and PL.partyhat(c, k, clip(relh, 1.4), t)
         c.set_operator(cairo.OPERATOR_ATOP); tn = RX.tint(*mom) if mom else None
         if tn: c.set_source_rgba(*tn[0], tn[1]); c.paint(); mom[0].get("move") == "stone" and RX.cracks(c, mom[1]); c.set_operator(cairo.OPERATOR_ATOP)
         lx = -(G.LIGHT[0]*cam.rt[0]+G.LIGHT[2]*cam.rt[2]); sg = 1 if lx >= 0 else -1; gr = cairo.LinearGradient(-300*sg, -120, 300*sg, 160); shade = (.10, .06, .28)
@@ -311,7 +311,7 @@ class Renderer:
     def stage(s, c, sc, t, cam, shot):
         light = sc.get("light", "day"); real = light; kind = sc["set"]
         if kind == "interview" and light == "night": light = "dusk"
-        S = G.Scene(cam, light, lit=light == 'night' and kind in ('meeting', 'pantry')); S.t = t; s.wear = sc.get("wear", {}); s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
+        S = G.Scene(cam, light, lit=light == 'night' and (kind in ('meeting', 'pantry') or bool(sc.get('party') or sc.get('fireworks')))); S.show = t-sc['t0'] if sc.get('fireworks') else None; S.t = t; s.wear = sc.get("wear", {}); s.heads = {}; hide = shot["hide"]; tag = lambda p, fn, bias=0: S.add(p, fn, bias)
         def bystander(w, p, stand, face_to=None):
             sd = sum(map(ord, w)); h = math.sin(t*.4+sd)*.22; pt = .3
             if face_to: h = clip(wrap(ang(p, face_to[0])), 1.9)*face_to[1]+h*(1-face_to[1]); pt = .3*(1-face_to[1])
@@ -323,7 +323,7 @@ class Renderer:
         elif kind in ("office", "interview"):
             call = next((l for l in sc["lines"] if l.get("call") and l["t0"]+.2 <= t < l["t1"]+1.8), None); att = (s.pos(sc, call["who"])[0], smooth((t-call["t0"]-.2)/.3)) if call else None
             for i, (x, z) in enumerate(G.EXTRA):
-                full = light != "night" or i == 6
+                full = (light != "night" or i == 6) and not sc.get("party")
                 if math.dist((x, z-.56), (cam.p[0], cam.p[2])) > .75:
                     tag((x, .7, z-.56), lambda q, x=x, z=z, i=i: G.desk(S, q, x, z, None, i))
                     if math.dist((x, z-.56), (cam.p[0], cam.p[2])) > 1.1: tag((x, .8, z-.56), lambda q, x=x, z=z, i=i: G.deskstuff(S, q, x, z, None, i), .03)
@@ -336,7 +336,7 @@ class Renderer:
             for w, (x, z) in G.SEAT.items():
                 st = w == "rico"; tag((x, .7, z-.56), lambda q, x=x, z=z, w=w, st=st: G.desk(S, q, x, z, w, 0, st)); tag((x, .8, z-.56), lambda q, x=x, z=z, w=w, st=st: G.deskstuff(S, q, x, z, w, 0, st), .03)
                 if not st: tag((x, .6, z+.05), lambda q, x=x, z=z: G.chair(S, q, x, z)); (w in hide) or tag((x, .8, z+.30), lambda q, x=x, z=z: G.chairback(S, q, x, z))
-                if w not in sc["cast"] and w not in hide and light != "night": bystander(w, (x, G.STANDY if st else G.HEADY, z), st, att)
+                if w not in sc["cast"] and w not in hide and (light != "night" or sc.get("party")): bystander(w, (x, G.STANDY if st else G.HEADY, z), st, att)
             G.signs(S)
             tag((-4.5, .5, 5.9), lambda q: G.sprite(S, q, (-4.5, 0, 5.9), lambda k: G.plant(k, 3.2))); tag((4.1, .5, -2.4), lambda q: G.sprite(S, q, (4.1, 0, -2.4), lambda k: G.plant(k, 3.2)))
             shell = lambda q: G.office_shell(S, q)
@@ -474,7 +474,7 @@ class Renderer:
         elif sc.get("card") and lt < 2.0:
             s.pill(c, sc["card"], 112 if cut or any((l.get("cut") or {}).get("kind") == "chat" and l["t0"]-.3 <= t < l["t1"]+l["gap"]+.3 for l in sc["lines"]) else 250, "#22192B", "#ffffff", min(ease(lt/.18), 1-ease((lt-1.75)/.25)))
         if k == 0 and sc.get("card") and t < 2.6: s.pill(c, sc["card"], 345, "#22192B", "#ffffff", ease((t-.15)/.2)*(1-ease((t-2.3)/.25)), 40)
-        if sc.get("note") and lt > (2.7 if k == 0 else .5):  # laptop notification
+        if sc.get("note") and lt > (2.7 if k == 0 else .5) and not (line or {}).get("cut"):  # laptop notification
             e = ease((lt-.5)/.25); c.save(); c.translate(0, (1-e)*-260-190*smooth((lt-2.1)/.3)); D.rr(c, 110, 330, 860, 150, 28); D.fill(c, "#ffffff", 8); D.ell(c, 190, 405, 42, 42); D.fill(c, "#1FA39A", 6)
             D.poly(c, (170, 406), (185, 423), (212, 387), close=False); D.stroke(c, 10, "#ffffff"); a, _, b = sc["note"].partition(": ")
             D.text(c, a, 256, 392, 38, "#6b7080", anchor="l"); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54); D.text(c, b, 256, 450, 54*min(1, 680/c.text_extents(b)[4]), "#22192B", anchor="l"); c.restore()
@@ -485,7 +485,7 @@ class Renderer:
             for a, b, x, wt in caption_chunks(line):
                 if a <= t < b:
                     e = .86+.14*ease((t-a)/.1); col = s.cast[line["who"]]["color"]; big = 1.28 if line.get("call") else 1; e *= big; c.save(); c.translate(540, 1548); c.scale(e, e); size = 78 if len(x) < 20 else 64
-                    c.set_line_join(cairo.LINE_JOIN_ROUND); words = x.split(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); sp = c.text_extents("n n")[4]-c.text_extents("nn")[4]; ww = [c.text_extents(q)[4] for q in words]; x0 = -(sum(ww)+sp*(len(words)-1))/2
+                    c.set_line_join(cairo.LINE_JOIN_ROUND); words = x.split(); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); sp = c.text_extents("n n")[4]-c.text_extents("nn")[4]; ww = [c.text_extents(q)[4] for q in words]; fit = min(1, 1010/((sum(ww)+sp*(len(words)-1)+24)*e)); c.scale(fit, fit); x0 = -(sum(ww)+sp*(len(words)-1))/2
                     tot = sum(len(q)+1 for q in words); now = max(0, min(.999, (t-a)/max(.05, min(b, line["t1"])-a)))*tot; acc = 0; D.text(c, x, 0, 0, size, "#ffffff", outline=22)
                     for j, (q, wq) in enumerate(zip(words, ww)): on = wt[j]-.03 <= t < (wt[j+1]-.03 if j+1 < len(wt) else 1e9) if wt else acc <= now < acc+len(q)+1; acc += len(q)+1; on and D.text(c, q, x0, 0, size, "#FFD84D", anchor="l"); x0 += wq+sp
                     c.restore()
@@ -534,6 +534,7 @@ def build(ep, cast_file, out, stills=None):
     if scenes[-1].get("cliff"): add(riser(), total-1.5); add(sfx("thud")*1.25, total)
     for i, s in enumerate(scenes):
         if i and not s.get("cliff"): add(sfx("whoosh")*.6, s["t0"]-.05)
+        if s.get("fireworks"): b = PL.boom()[:int((s["t1"]-s["t0"])*24000)].copy(); b[-6000:] *= np.linspace(1, 0, 6000); add(b if SR == 24000 else np.interp(np.arange(int(len(b)*SR/24000))*24000/SR, np.arange(len(b)), b).astype(np.float32), s["t0"])
         if s.get("warning"): [add(sfx("alarm"), s["t0"]+.02+q*.26) for q in range(3)]
         for l in s["lines"]:
             g = l.get("cut") or {}

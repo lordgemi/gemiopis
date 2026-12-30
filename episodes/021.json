@@ -1,0 +1,447 @@
+{
+ "id": "021",
+ "on": "2026-12-31",
+ "title": "Skeleton force lang",
+ "hook": "Yung boss na nagpa-work ng New Year's Eve 🎆",
+ "ask2": "May pasok ka ngayon?",
+ "caption": "Skeleton force daw. Lima kami sa team, lima rin ang pumasok. Ikaw, may pasok ka ba sa New Year? #opisnanaman #officelife #pinoymemes #newyear",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "light": "dusk",
+   "card": "DEC 31, 5:58 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Sino'ng puwedeng mag-work mamayang midnight?!",
+     "face": "excited",
+     "acting": "shouting like it is a prize, thrilled",
+     "call": true,
+     "shot": "close"
+    },
+    {
+     "who": "bea",
+     "face": "shocked",
+     "beat": 1.5,
+     "move": "stone",
+     "label": "bawal gumalaw|bawal huminga"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, may tanong lang po...",
+     "face": "worried",
+     "acting": "small innocent voice, trailing off",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "May volunteer na tayo! Palakpakan!",
+     "face": "proud",
+     "acting": "game show host, overjoyed",
+     "to": "jopay",
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "SALAMAT SA|PAG-VOLUNTEER"
+     }
+    },
+    {
+     "who": "jopay",
+     "face": "panic",
+     "beat": 1.3,
+     "move": "recoil",
+     "fx": "lightning"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Itatanong ko lang po sana...",
+     "face": "sad",
+     "acting": "quiet, defeated"
+    },
+    {
+     "who": "jopay",
+     "text": "Kung nasaan 'yung CR.",
+     "face": "camera",
+     "acting": "tiny voice, dead serious",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "6:05 PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Skeleton force lang. Konting tao!",
+     "face": "happy",
+     "acting": "breezy, salesy, reassuring",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 2.3,
+     "define": "SKELETON FORCE|(pangngalan)|Konti ang tao,/buo ang trabaho."
+    },
+    {
+     "who": "migs",
+     "text": "Hindi po ako puwede, Sir. Lalagnatin ako bukas.",
+     "face": "worried",
+     "acting": "fake weak voice, bad acting",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Paano mo alam?",
+     "face": "suspicious",
+     "acting": "slow, narrowing eyes",
+     "to": "migs"
+    },
+    {
+     "who": "migs",
+     "text": "Nasa calendar ko po.",
+     "face": "deadpan",
+     "acting": "completely flat, honest",
+     "to": "rico",
+     "label": "recurring:|every year"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "bea"
+   ],
+   "light": "night",
+   "card": "11:40 PM",
+   "party": true,
+   "wear": {
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
+   },
+   "hud": {
+    "who": "bea",
+    "label": "PASENSYA NI BEA",
+    "from": 60,
+    "to": 4
+   },
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sir, akala ko po, konting tao lang?",
+     "face": "worried",
+     "acting": "polite, confused, looking around",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Konti nga! Lima lang tayo.",
+     "face": "proud",
+     "acting": "cheerful, sees no problem",
+     "to": "jopay",
+     "label": "lima lang talaga|ang buong team"
+    },
+    {
+     "who": "bea",
+     "face": "eyeroll",
+     "beat": 1.2,
+     "fx": "steam"
+    },
+    {
+     "who": "bea",
+     "text": "Ano ba'ng gagawin natin dito, Sir?",
+     "face": "angry",
+     "acting": "holding back her temper",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "text": "Babantayan natin kung magiging January one.",
+     "face": "excited",
+     "acting": "hushed, as if it were a secret mission",
+     "to": "bea"
+    },
+    {
+     "who": "bea",
+     "face": "sigh",
+     "beat": 1.4,
+     "move": "slump",
+     "gesture": "facepalm"
+    }
+   ],
+   "wide": true
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "light": "night",
+   "wear": {
+    "bea": "party"
+   },
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Automatic po ang January.",
+     "face": "deadpan",
+     "acting": "flat, exhausted patience"
+    },
+    {
+     "who": "bea",
+     "text": "Two thousand years nang walang nagbabantay.",
+     "face": "camera",
+     "acting": "dry, slow, staring at the camera",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "jopay"
+   ],
+   "light": "night",
+   "card": "11:59 PM",
+   "party": true,
+   "music": "tense",
+   "wear": {
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
+   },
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Talon, team! Para tumangkad!",
+     "face": "excited",
+     "acting": "shouting happily, counting down energy",
+     "move": "bounce",
+     "gesture": "cheer"
+    },
+    {
+     "who": "jopay",
+     "face": "excited",
+     "beat": 1.1,
+     "move": "jump",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "bea"
+   ],
+   "light": "night",
+   "card": "12:00 MIDNIGHT",
+   "fireworks": true,
+   "wear": {
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
+   },
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Happy New Year!",
+     "face": "excited",
+     "acting": "joyful shout, out of breath",
+     "fx": "confetti",
+     "gesture": "cheer",
+     "shot": "wide"
+    },
+    {
+     "who": "migs",
+     "text": "Sir. Natalunan n'yo 'yung plug.",
+     "face": "deadpan",
+     "acting": "flat, quiet bad news",
+     "to": "rico",
+     "sfx": "thud",
+     "pause": 0.5,
+     "cut": {
+      "kind": "splash",
+      "text": "HAPPY|NEW ERROR"
+     }
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.3,
+     "move": "shake",
+     "fx": "dizzy"
+    },
+    {
+     "who": "bea",
+     "text": "'Yon na nga lang ang babantayan natin!",
+     "face": "angry",
+     "acting": "exploding, end of patience",
+     "to": "rico",
+     "fx": "fire"
+    }
+   ],
+   "wide": true,
+   "party": true
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "rico"
+   ],
+   "music": "heart",
+   "light": "night",
+   "wear": {
+    "rico": "party"
+   },
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Alam ko namang automatic 'yon.",
+     "face": "sad",
+     "acting": "soft, quietly admitting it"
+    },
+    {
+     "who": "rico",
+     "text": "Ayoko lang mag-isa sa New Year.",
+     "face": "shy",
+     "acting": "small sincere voice, a little embarrassed",
+     "pause": 0.7
+    },
+    {
+     "who": "rico",
+     "face": "sad",
+     "beat": 1.0
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "bea",
+    "rico",
+    "dan"
+   ],
+   "light": "night",
+   "party": true,
+   "fireworks": true,
+   "card": "12:20 AM",
+   "music": "heart",
+   "wear": {
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
+   },
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Sana sinabi n'yo na lang, Sir.",
+     "face": "worried",
+     "acting": "gentle, suddenly kind",
+     "to": "rico"
+    },
+    {
+     "who": "dan",
+     "text": "May pansit ako. Kanina pa nasa bag.",
+     "face": "deadpan",
+     "acting": "slow, casual, warm underneath",
+     "to": "rico"
+    },
+    {
+     "who": "rico",
+     "face": "happy",
+     "beat": 1.3,
+     "fx": "hearts"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "jopay",
+    "migs"
+   ],
+   "light": "night",
+   "party": true,
+   "fireworks": true,
+   "card": "12:45 AM",
+   "wear": {
+    "rico": "party",
+    "migs": "party",
+    "bea": "party",
+    "dan": "party",
+    "jopay": "party"
+   },
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Team! Sino'ng puwede sa Valentine's?!",
+     "face": "excited",
+     "acting": "shouting like it is a prize again",
+     "call": true,
+     "shot": "close"
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.1,
+     "move": "stone"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, may tanong lang po...",
+     "face": "worried",
+     "acting": "small innocent voice, trailing off",
+     "to": "rico"
+    },
+    {
+     "who": "migs",
+     "text": "Jopay, 'wag!",
+     "face": "shocked",
+     "acting": "desperate shout, slow-motion hero",
+     "to": "jopay",
+     "move": "lean",
+     "fx": "punch",
+     "pause": 0.15
+    }
+   ]
+  }
+ ],
+ "summary": "New Year's Eve: Rico needs a skeleton force and Jopay volunteers by asking where the CR is. The whole team guards whether January comes; Rico jumps on the plug at midnight. He only did not want to be alone. Then he asks who is free on Valentine's."
+}
