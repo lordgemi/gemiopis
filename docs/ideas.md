@@ -13,3 +13,6 @@
 - Toxic-but-relatable family habits, own characters, visitors from time to time (for example an uncle from abroad). Laugh at the habit, never at parents; everyone thinks they are showing love; no real abuse.
 - Draft cast: Ate Len 29 (breadwinner, main eyes), Nanay Baby, Tatay Boy, Jun-jun 24, Lola Charing. Visitors: Tito Boyet from Dubai, Tita Marivic, the perfect cousin (video call only), "Kamag-anak daw".
 - Later: a crossover with Opis Nanaman. Next step: character designs and one test episode for the owner to judge.
+
+## Hashtags (owner, 31 Dec)
+- Seasonal episodes get hashtags that match the date and theme (for example #newyearnewme, #happynewyear), five in total. Regular episodes keep their own topic.
