@@ -74,6 +74,13 @@ def mouth(c,k,F,m,wide):
     if k=="dan": c.move_to(0,46); c.curve_to(-34,36,-74,54,-80,86); c.curve_to(-50,68,-20,68,0,64); c.curve_to(20,68,50,68,80,86); c.curve_to(74,54,34,36,0,46); c.close_path(); fill(c,"#6B6570",6)
 
 NEW={"headgrab","cheer","shrug","cross","point"}
+def tumbler(c,s,hx,hy,rot,lips):
+    """Kuya Dan's giant tumbler; lips = (x,y,how much) bends the straw into his mouth"""
+    arm(c,"dan",s,240,330,hx+20,hy+60); c.save(); c.translate(hx,hy); c.rotate(rot); lx,ly=-8,-172; tx,ty=-22,-250
+    if lips: q=lips[2]; dx,dy=lips[0]-hx,lips[1]-hy; tx,ty=tx+(dx*math.cos(-rot)-dy*math.sin(-rot)-tx)*q,ty+(dx*math.sin(-rot)+dy*math.cos(-rot)-ty)*q
+    for lw,col in((14,INK),(8,"#F25F5C")): c.move_to(lx,ly); c.curve_to(lx,ly-34,(lx+tx)/2,(ly+ty)/2,tx,ty); stroke(c,lw,col)
+    rr(c,-56,-150,112,250,22); fill(c,"#3FA7D6"); rr(c,-64,-172,128,40,14); fill(c,"#1D3557"); hand(c,34,10,s,1.5); c.restore()
+
 def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.,blink=0.,pop=0.,gesture=None,g=0.,props=True,seed=None):
     """x,y = head centre at rest; yaw -1..1 turns the head; pop = quick surprise bounce; gesture g = 0..1"""
     s=SPEC[k]; seed=sum(map(ord,k)) if seed is None else seed; yaw=max(-1.15,min(1.15,yaw+F["yaw"])); pit=max(-1,min(1,pit+F["pit"]))
@@ -83,10 +90,8 @@ def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.
     bob=talking*math.sin(t*7.3+seed)*7*amp-m*8*amp-pop*26+F["sh"]*.5+pit*8; tilt=talking*math.sin(t*3.7+seed)*.05*amp+math.sin(t*.9+seed)*.012+F["tilt"]+yaw*.05
     c.save(); c.translate(0,br+bob); c.rotate(tilt); c.translate(-yaw*13,0); D.hair_back(c,k); c.restore()
     c.save(); c.translate(0,br*.6+F["sh"]-pop*12); D.body(c,k,s)
-    if props and k=="dan" and gesture not in NEW:
-        sip=g if gesture=="sip" else 0; hx,hy=205-sip*120,400-sip*165; arm(c,k,s,240,330,hx+20,hy+60)
-        rr(c,hx-56,hy-150,112,250,22); fill(c,"#3FA7D6"); rr(c,hx-64,hy-172,128,40,14); fill(c,"#1D3557")
-        c.move_to(hx-8,hy-172); c.line_to(hx-22,hy-250); stroke(c,13); c.move_to(hx-8,hy-172); c.line_to(hx-22,hy-250); stroke(c,7,"#F25F5C"); hand(c,hx+34,hy+10,s,1.5)
+    sip=(g*g*(3-2*g))*(1-.75*min(1,talking*1.6)) if k=="dan" and gesture=="sip" else 0
+    if props and k=="dan" and gesture not in NEW and gesture!="sip": tumbler(c,s,205,400,0,None)
     if props and k=="jopay" and gesture not in("call","facepalm") and gesture not in NEW:
         rr(c,-112,470,224,190,14); fill(c,"#7BC8A4"); rr(c,-78,500,156,44,8); fill(c,"#ffffff",5); hand(c,-96,590,s,1.4); hand(c,96,590,s,-1.4)
     if gesture is None and props and talking>.03 and k in("rico","bea","migs"):
@@ -94,7 +99,10 @@ def character(c,k,x,y,scale,t,F,m=0.,wide=.5,talking=0.,look=(0,0),yaw=0.,pit=0.
         arm(c,k,s,s["sh"]*.86,330,xx,yy+gg); hand(c,xx+4,yy-8+gg,s,.35)
         if k=="rico": arm(c,k,s,-s["sh"]*.86,330,-xx,yy+40-gg); hand(c,-xx-4,yy+30-gg,s,-.35)
     c.restore()
+    if sip>.45: F=dict(F,mw=.34,mo=.22,mc=0,ma=0,mt=0); m=0; pit=pit*.4   # lips around the straw
     _head(c,k,s,t,F,m,wide,look,yaw,pit,blink,br+bob,tilt)
+    if props and k=="dan" and gesture=="sip":   # in front of the face, straw in the mouth
+        mx,my=yaw*34+math.sin(tilt)*-86,88+br+bob; tumbler(c,s,205-sip*128,400-sip*(30+4*math.sin(t*9))+br*.6,-.09*sip,(mx,my,sip))
     if gesture and g>.02:   # hands in front of the face
         e=g*g*(3-2*g)
         if gesture=="call":
