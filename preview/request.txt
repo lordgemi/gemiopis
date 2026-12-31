@@ -1,3 +1,10 @@
-021
+009
+010
+011
+012
+016
+018
+020
+024
 batch=5
-# 30 Dec: night outside in the late interviews
+# 1 Jan: Kuya Dan drinks from the straw
