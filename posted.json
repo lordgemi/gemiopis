@@ -142,5 +142,23 @@
    "when": "2026-12-31T00:05:14+00:00",
    "link": "given to Buffer"
   }
+ },
+ "022": {
+  "YouTube": {
+   "when": "2026-12-31T16:18:23+00:00",
+   "link": "https://youtube.com/shorts/CxEU0d2OJtE"
+  },
+  "Facebook": {
+   "when": "2026-12-31T16:18:36+00:00",
+   "link": "https://www.facebook.com/reel/2558155134954991/"
+  },
+  "Instagram": {
+   "when": "2026-12-31T16:20:27+00:00",
+   "link": "https://www.instagram.com/reel/DhnpBBuO6Qf/"
+  },
+  "TikTok": {
+   "when": "2026-12-31T16:20:39+00:00",
+   "link": "given to Buffer"
+  }
  }
 }
