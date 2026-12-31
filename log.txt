@@ -1,0 +1,85 @@
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 5 lines
+voiced rico 4 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+splitting migs into smaller requests
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 5 lines
+voiced migs 1 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 5 lines
+voiced jopay 1 lines
+splitting dan into smaller requests
+voiced dan 5 lines
+voiced dan 5 lines
+voiced dan 5 lines
+Traceback (most recent call last):
+  File "/home/runner/work/gemiopis/gemiopis/engine/voice.py", line 76, in call
+    try: return json.load(urllib.request.urlopen(req,timeout=180))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/gemiopis/gemiopis/run.py", line 23, in <module>
+    import voice; voice.speak([(l["text"],l["who"],l) for n in sys.argv[2:] for s in load("episodes",n+".json")["scenes"] for l in s["lines"] if l.get("text")],load("cast.json"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gemiopis/gemiopis/engine/voice.py", line 174, in speak
+    for i in range(0,len(xs),step): make(xs[i:i+step],model,lambda x: path(*x)); print("voiced",w,len(xs[i:i+step]),"lines",flush=True)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gemiopis/gemiopis/engine/voice.py", line 167, in make
+    a=gemini_say([(t,l) for t,w,l in xs],ch[xs[0][1]],key,m); got=split(a,[x[0] for x in xs]) if len(xs)>1 else [a]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gemiopis/gemiopis/engine/voice.py", line 115, in gemini_say
+    try: r=call(f"models/{model}:generateContent",key,{"contents":[{"role":"user","parts":parts}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"voice":ch["gemini"]}}}}); raw=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); break
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gemiopis/gemiopis/engine/voice.py", line 79, in call
+    if e.code==429 and re.search(r"PerDay|per day",msg): raise DailyLimit("Gemini's free daily limit is used up for "+path.split(":")[0]+". It resets at midnight Pacific time; finished lines are kept.")
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+voice.DailyLimit: Gemini's free daily limit is used up for models/gemini-3.8-flash-tts. It resets at midnight Pacific time; finished lines are kept.
