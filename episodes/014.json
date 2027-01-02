@@ -27,12 +27,13 @@
      "face": "shocked",
      "acting": "whispering like it is a crime",
      "pause": 0.4,
-     "to": "jopay"
+     "to": "jopay",
+     "fx": "punch"
     },
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 0.9,
      "move": "recoil",
      "fx": "lightning"
     },
@@ -42,12 +43,6 @@
      "face": "proud",
      "acting": "solemn oath, hand on heart",
      "to": "bea"
-    },
-    {
-     "who": "bea",
-     "face": "camera",
-     "beat": 2.2,
-     "define": "SECRET|(pangngalan)|Balitang ikinakalat/nang pabulong."
     }
    ],
    "light": "day",
@@ -97,29 +92,6 @@
    "card": "9:04 AM"
   },
   {
-   "set": "interview",
-   "cast": [
-    "jopay"
-   ],
-   "lines": [
-    {
-     "who": "jopay",
-     "text": "Si Kuya Dan lang po ang sinabihan ko.",
-     "face": "shy",
-     "acting": "innocent, defending herself"
-    },
-    {
-     "who": "jopay",
-     "text": "Hindi naman po siya kahit kanino.",
-     "face": "proud",
-     "acting": "airtight logic, very pleased",
-     "pause": 0.4,
-     "label": "may point"
-    }
-   ],
-   "music": "off"
-  },
-  {
    "set": "office",
    "cast": [
     "dan",
@@ -166,11 +138,36 @@
        ]
       ],
       "status": "online"
-     }
+     },
+     "long": true
     }
    ],
    "light": "day",
    "card": "9:15 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Si Kuya Dan lang po ang sinabihan ko.",
+     "face": "shy",
+     "acting": "innocent, defending herself"
+    },
+    {
+     "who": "jopay",
+     "text": "Hindi naman po siya kahit kanino.",
+     "face": "proud",
+     "acting": "airtight logic, very pleased",
+     "pause": 0.4,
+     "label": "may point"
+    }
+   ],
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -210,7 +207,8 @@
     }
    ],
    "light": "day",
-   "card": "1:00 PM"
+   "card": "1:00 PM",
+   "long": true
   },
   {
    "set": "office",
@@ -367,7 +365,8 @@
     }
    ],
    "light": "dusk",
-   "card": "6:01 PM"
+   "card": "6:01 PM",
+   "long": true
   }
  ]
 }

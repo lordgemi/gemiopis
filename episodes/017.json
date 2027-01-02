@@ -28,7 +28,7 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.3,
+     "beat": 0.9,
      "move": "jump"
     },
     {
@@ -45,37 +45,8 @@
      "acting": "bored, not even looking up",
      "shot": "close",
      "label": "di man lang|lumingon"
-    },
-    {
-     "who": "migs",
-     "face": "camera",
-     "beat": 2.2,
-     "define": "RESIGN|(pandiwa)|Sinasabi linggo-linggo./Hindi ginagawa."
     }
    ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "migs"
-   ],
-   "lines": [
-    {
-     "who": "migs",
-     "text": "First day ko, last day na raw niya.",
-     "face": "deadpan",
-     "acting": "flat, remembering"
-    },
-    {
-     "who": "migs",
-     "text": "Umiyak pa ako noon.",
-     "face": "camera",
-     "acting": "slightly betrayed",
-     "pause": 0.5,
-     "label": "sampung taon na|ang nakalipas"
-    }
-   ],
-   "music": "off"
   },
   {
    "set": "pantry",
@@ -112,11 +83,35 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.5,
+     "beat": 1.0,
      "move": "recoil",
      "fx": "dizzy"
     }
    ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "lines": [
+    {
+     "who": "migs",
+     "text": "First day ko, last day na raw niya.",
+     "face": "deadpan",
+     "acting": "flat, remembering"
+    },
+    {
+     "who": "migs",
+     "text": "Umiyak pa ako noon.",
+     "face": "camera",
+     "acting": "slightly betrayed",
+     "pause": 0.5,
+     "label": "sampung taon na|ang nakalipas"
+    }
+   ],
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -157,7 +152,8 @@
      "who": "jopay",
      "face": "camera",
      "beat": 1.5,
-     "move": "stone"
+     "move": "stone",
+     "long": true
     }
    ]
   },
@@ -188,7 +184,8 @@
      "fx": "bw"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
@@ -236,39 +233,45 @@
      "text": "Kailan ang last day mo?",
      "face": "neutral",
      "acting": "friendly, businesslike",
-     "to": "dan"
+     "to": "dan",
+     "long": true
     },
     {
      "who": "dan",
      "text": "Pagkatapos po ng go-live.",
      "face": "sad",
-     "acting": "still wounded"
+     "acting": "still wounded",
+     "long": true
     },
     {
      "who": "rico",
      "text": "Ah, sa Biyernes na 'yon!",
      "face": "excited",
-     "acting": "totally confident promise"
+     "acting": "totally confident promise",
+     "long": true
     },
     {
      "who": "jopay",
      "text": "'Yan din po ang sabi n'yo noong Marso.",
      "face": "neutral",
      "acting": "sweet, innocent, deadly",
-     "to": "rico"
+     "to": "rico",
+     "long": true
     },
     {
      "who": "rico",
      "face": "grin",
      "beat": 1.5,
-     "fx": "crickets"
+     "fx": "crickets",
+     "long": true
     },
     {
      "who": "dan",
      "text": "Ay. Matagal pa pala!",
      "face": "happy",
      "acting": "huge relief, suddenly young again",
-     "move": "bounce"
+     "move": "bounce",
+     "long": true
     }
    ]
   },

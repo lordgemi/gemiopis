@@ -30,7 +30,9 @@ BODY REACTIONS: any line or beat may have "move" (the whole body reacts) and "fx
 - "gesture": headgrab (both hands on the head), cheer (arms up), shrug, cross (arms crossed), point, facepalm, sip (dan only).
 FROM EPISODE 021 ON:
 - COLD OPEN: start in the middle of the disaster. The first spoken line is the most absurd sentence of the episode or an accusation, said by a face in close-up. No greetings, no setup.
-- A new surprise at least every eight seconds (twist, reaction, gag, new place). The best joke comes last, and the last line should make the first line funnier when the video loops.
+- THE FIRST 20 SECONDS decide everything (YouTube: most people who leave do so between second 4 and 20). Something new every 2-3 seconds there: a line, cut, face or effect. No interview, no quiet beat over 1.0 second before second 20. The problem must grow, so one joke never feels like the whole video.
+- Mark 3-4 middle scenes with "long": true. Without them the story must still work: that is the 40-second cut for YouTube.
+- Later a new surprise at least every eight seconds (twist, reaction, gag, new place). The best joke comes last, and the last line should make the first line funnier when the video loops.
 - One line per episode that people would want to send to an officemate.
 - Every fifth episode moves the slow Migs and Bea story one small step; the others may have one glance at most.
 - Use viewers' comments as topics when there are any (topics.json, "from": "comment").

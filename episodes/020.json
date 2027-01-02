@@ -36,7 +36,7 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 0.9,
      "move": "jump",
      "fx": "lightning"
     },
@@ -45,7 +45,8 @@
      "text": "Patingin nga!",
      "face": "suspicious",
      "acting": "leaning over, curious",
-     "to": "bea"
+     "to": "bea",
+     "long": true
     },
     {
      "who": "bea",
@@ -53,7 +54,8 @@
      "face": "panic",
      "acting": "covering for him, too loud",
      "to": "rico",
-     "label": "pinagtatakpan pa"
+     "label": "pinagtatakpan pa",
+     "long": true
     },
     {
      "who": "rico",
@@ -91,7 +93,8 @@
      "label": "himala"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
@@ -135,27 +138,31 @@
      "text": "Walang boses? Naka-tatlong birit siya sa videoke!",
      "face": "angry",
      "acting": "reading evidence like a prosecutor",
-     "fx": "steam"
+     "fx": "steam",
+     "long": true
     },
     {
      "who": "dan",
      "text": "Ninety-eight. Sayang.",
      "face": "neutral",
      "acting": "serious judge of singing",
-     "label": "hurado"
+     "label": "hurado",
+     "long": true
     },
     {
      "who": "bea",
      "text": "At sino'ng may hawak ng camera?",
      "face": "suspicious",
      "acting": "suddenly very interested",
-     "shot": "close"
+     "shot": "close",
+     "long": true
     },
     {
      "who": "dan",
      "face": "sideeye",
      "beat": 1.3,
-     "gesture": "sip"
+     "gesture": "sip",
+     "long": true
     },
     {
      "who": "bea",
@@ -163,7 +170,8 @@
      "face": "panic",
      "acting": "caught, talking too fast",
      "to": "dan",
-     "move": "shake"
+     "move": "shake",
+     "long": true
     }
    ]
   },
@@ -319,7 +327,8 @@
      "beat": 1.1
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",

@@ -165,7 +165,9 @@ def git(*a): return subprocess.run(["git","-C",R,*a],check=True,capture_output=T
 def finished():
     """episodes with a script and a finished video on the preview branch"""
     d=E("VIDEOS"); have=os.listdir(d) if d else git("ls-tree","--name-only","origin/preview").decode().split(); return sorted(x[:-4] for x in have if x.endswith(".mp4") and x[:-4].isdigit() and os.path.exists(os.path.join(R,"episodes",x[:-4]+".json")))
-def fetch(n):
+def fetch(n,short=False):
+    """short = the tighter cut (NNN.short.mp4), when this episode has one"""
+    d=E("VIDEOS"); n+=".short" if short and n+".short.mp4" in (os.listdir(d) if d else git("ls-tree","--name-only","origin/preview").decode().split()) else ""
     f=os.path.join(R,"out","post",n+".mp4"); os.makedirs(os.path.dirname(f),exist_ok=True)
     if not os.path.exists(f):
         d=E("VIDEOS"); b=open(os.path.join(d,n+".mp4"),"rb").read() if d else git("show",f"origin/preview:{n}.mp4"); open(f,"wb").write(b)
@@ -175,8 +177,9 @@ def episode(n):
 PF=E("POSTED") or os.path.join(R,"posted.json")
 def load(): return json.load(open(PF,encoding="utf8")) if os.path.exists(PF) else {}
 def queue(name,done,have,today=None):
-    """in order of number; an episode with "on": "2027-01-04" waits for that day and then goes before the others"""
-    today=today or datetime.datetime.now(PH).date().isoformat(); on={n:json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")).get("on","") for n in have}
+    """in order of number; an episode with "on": "2027-01-04" waits for that day and then goes before the others;
+    "hold": true waits until the owner has approved it"""
+    today=today or datetime.datetime.now(PH).date().isoformat(); J={n:json.load(open(os.path.join(R,"episodes",n+".json"),encoding="utf8")) for n in have}; have=[n for n in have if not J[n].get("hold")]; on={n:J[n].get("on","") for n in have}
     return sorted((n for n in have if name not in done.get(n,{}) and on[n]<=today),key=lambda n:(not on[n],on[n],n))
 PH=datetime.timezone(datetime.timedelta(hours=8))
 def due(name,done,cast,now=None):
@@ -219,7 +222,7 @@ def run(what,only="",want="",daily=False):
             if not q: out.append(f"- **{p.name}**: no finished episode left"); print(out[-1]); continue
             n=q[0]
             if what=="post" and p.name in done.get(n,{}): out.append(f"- **{p.name}**: already has episode {n}"); print(out[-1]); continue
-            f,secs=fetch(n); ep=episode(n); print(f"{p.name} ({who}): episode {n}, {secs:.1f} s",flush=True)
+            f,secs=fetch(n,p.name=="YouTube"); ep=episode(n); print(f"{p.name} ({who}): episode {n}, {secs:.1f} s",flush=True)
             def sure():   # from here on the platform may publish it, so write that down first
                 if what=="post": done.setdefault(n,{})[p.name]={"when":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"link":"not confirmed"}; save(done)
             link=p.send(ep,f,secs,what=="test",sure)

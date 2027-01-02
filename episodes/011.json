@@ -37,8 +37,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 2.4,
-     "define": "HANGGANG SWELDO|(pang-abay)|Hindi sinabi kung/kaninong sweldo."
+     "beat": 0.8
     }
    ]
   },
@@ -54,7 +53,7 @@
     {
      "who": "migs",
      "face": "excited",
-     "beat": 2.8,
+     "beat": 2.3,
      "cut": {
       "kind": "chat",
       "with": "rico",
@@ -84,7 +83,7 @@
     {
      "who": "migs",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 0.9,
      "move": "recoil",
      "fx": "lightning"
     },
@@ -152,7 +151,8 @@
      "acting": "a proud father, almost tearful",
      "gesture": "sip"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -176,7 +176,8 @@
      "text": "Sir, ang ganda po ng beach n'yo!",
      "face": "happy",
      "acting": "pure innocent admiration",
-     "to": "rico"
+     "to": "rico",
+     "long": true
     },
     {
      "who": "rico",
@@ -186,20 +187,23 @@
      "cut": {
       "kind": "splash",
       "text": "LATE POST|DAW"
-     }
+     },
+     "long": true
     },
     {
      "who": "jopay",
      "text": "E bakit po may buhangin sa laptop n'yo?",
      "face": "neutral",
      "acting": "honestly curious",
-     "to": "rico"
+     "to": "rico",
+     "long": true
     },
     {
      "who": "rico",
      "face": "cringe",
      "beat": 1.4,
-     "move": "sink"
+     "move": "sink",
+     "long": true
     },
     {
      "who": "migs",
@@ -255,7 +259,8 @@
      "beat": 1.6,
      "fx": "soul"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -330,7 +335,8 @@
      "acting": "slow, guilty little smile",
      "pause": 0.5
     }
-   ]
+   ],
+   "long": true
   }
  ]
 }

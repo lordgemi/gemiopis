@@ -32,7 +32,7 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 0.9,
      "fx": "lightning",
      "label": "PASSWORD|EXPIRED"
     },
@@ -83,27 +83,31 @@
      "who": "jopay",
      "text": "Weak daw po.",
      "face": "sad",
-     "acting": "voice trembling"
+     "acting": "voice trembling",
+     "long": true
     },
     {
      "who": "bea",
      "text": "'Yung password?",
      "face": "neutral",
      "acting": "gentle, checking on her",
-     "to": "jopay"
+     "to": "jopay",
+     "long": true
     },
     {
      "who": "jopay",
      "text": "Pati po yata ako.",
      "face": "sad",
-     "acting": "giving up on life"
+     "acting": "giving up on life",
+     "long": true
     },
     {
      "who": "jopay",
      "face": "sad",
-     "beat": 1.5,
+     "beat": 1.0,
      "move": "slump",
-     "fx": "gloom"
+     "fx": "gloom",
+     "long": true
     },
     {
      "who": "migs",
@@ -141,7 +145,8 @@
      "label": "si Bantay123!"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
@@ -197,7 +202,8 @@
      "beat": 1.5,
      "fx": "steam"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -241,7 +247,8 @@
      "beat": 1.4,
      "fx": "hearts"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -311,7 +318,8 @@
      "gesture": "sip"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "interview",

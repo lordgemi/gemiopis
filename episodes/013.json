@@ -31,15 +31,18 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 2.3,
-     "define": "FOR VISIBILITY|(pananakot)|Para makita ng boss/na kasalanan mo."
+     "beat": 0.8
     },
     {
      "who": "migs",
      "text": "Stapler mo lang 'to! O, ayan na!",
      "face": "worried",
      "acting": "begging her to just take it",
-     "to": "bea"
+     "to": "bea",
+     "cut": {
+      "kind": "splash",
+      "text": "PARA SA|STAPLER?!"
+     }
     },
     {
      "who": "bea",
@@ -88,7 +91,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.4,
+     "beat": 1.0,
      "move": "slump"
     }
    ]
@@ -137,7 +140,8 @@
      "acting": "urgent, trying to save his life",
      "gesture": "headgrab"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -216,7 +220,8 @@
      "pause": 0.5,
      "fx": "gloom"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "meeting",
@@ -289,7 +294,8 @@
      "pause": 0.5,
      "move": "sink"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",

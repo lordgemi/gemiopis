@@ -14,21 +14,6 @@
    ],
    "lines": [
     {
-     "who": "migs",
-     "text": "Alas kuwatro ako gumising para dito.",
-     "face": "sigh",
-     "acting": "barely alive, voice cracking",
-     "shot": "close",
-     "move": "slump"
-    },
-    {
-     "who": "bea",
-     "text": "Tatlong sakay ako. Nakatayo lahat.",
-     "face": "deadpan",
-     "acting": "hollow, survivor's voice",
-     "to": "migs"
-    },
-    {
      "who": "rico",
      "text": "Team! Iba talaga 'pag magkakasama!",
      "face": "excited",
@@ -50,9 +35,24 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.4,
+     "beat": 0.9,
      "move": "stone",
      "fx": "crack"
+    },
+    {
+     "who": "migs",
+     "text": "Alas kuwatro ako gumising para dito.",
+     "face": "sigh",
+     "acting": "barely alive, voice cracking",
+     "shot": "close",
+     "move": "slump"
+    },
+    {
+     "who": "bea",
+     "text": "Tatlong sakay ako. Nakatayo lahat.",
+     "face": "deadpan",
+     "acting": "hollow, survivor's voice",
+     "to": "migs"
     }
    ],
    "light": "day",
@@ -106,29 +106,6 @@
    "card": "9:05 AM"
   },
   {
-   "set": "interview",
-   "cast": [
-    "dan"
-   ],
-   "lines": [
-    {
-     "who": "dan",
-     "text": "Noong araw, sa meeting, nagtitinginan kami.",
-     "face": "deadpan",
-     "acting": "old man telling a ghost story"
-    },
-    {
-     "who": "dan",
-     "text": "Sa mata.",
-     "face": "camera",
-     "acting": "haunted whisper",
-     "pause": 0.6,
-     "fx": "spotlight"
-    }
-   ],
-   "music": "off"
-  },
-  {
    "set": "office",
    "cast": [
     "rico",
@@ -165,7 +142,32 @@
     }
    ],
    "light": "day",
-   "card": "9:20 AM"
+   "card": "9:20 AM",
+   "long": true
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Noong araw, sa meeting, nagtitinginan kami.",
+     "face": "deadpan",
+     "acting": "old man telling a ghost story"
+    },
+    {
+     "who": "dan",
+     "text": "Sa mata.",
+     "face": "camera",
+     "acting": "haunted whisper",
+     "pause": 0.6,
+     "fx": "spotlight"
+    }
+   ],
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -216,7 +218,8 @@
     }
    ],
    "light": "day",
-   "card": "9:40 AM"
+   "card": "9:40 AM",
+   "long": true
   },
   {
    "set": "office",

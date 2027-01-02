@@ -16,30 +16,9 @@
     {
      "who": "rico",
      "face": "excited",
-     "beat": 2.0,
+     "beat": 1.4,
      "mouth": true,
-     "shot": "close",
-     "label": "20 minutes na"
-    },
-    {
-     "who": "migs",
-     "face": "sideeye",
-     "beat": 0.9,
-     "to": "bea"
-    },
-    {
-     "who": "rico",
-     "face": "proud",
-     "beat": 1.7,
-     "mouth": true,
-     "shot": "close",
-     "gesture": "cheer"
-    },
-    {
-     "who": "bea",
-     "face": "camera",
-     "beat": 1.5,
-     "fx": "crickets"
+     "shot": "close"
     },
     {
      "who": "migs",
@@ -50,12 +29,12 @@
     {
      "who": "rico",
      "face": "shocked",
-     "beat": 1.4,
+     "beat": 0.9,
      "move": "stone"
     }
    ],
    "light": "day",
-   "card": "WEEKLY CALL"
+   "card": "20 MINUTES NA"
   },
   {
    "set": "meeting",
@@ -95,18 +74,20 @@
      "text": "Puwede pong summary na lang?",
      "face": "worried",
      "acting": "pleading politely",
-     "to": "rico"
+     "to": "rico",
+     "long": true
     },
     {
      "who": "rico",
      "text": "Puwede! Pagkatapos nito.",
      "face": "happy",
-     "acting": "generous, missing the point"
+     "acting": "generous, missing the point",
+     "long": true
     },
     {
      "who": "migs",
      "face": "sigh",
-     "beat": 1.5,
+     "beat": 1.0,
      "move": "slump"
     }
    ],
@@ -133,7 +114,8 @@
      "label": "best 20 minutes|ng buhay niya"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -173,7 +155,8 @@
     }
    ],
    "light": "day",
-   "card": "10:40 AM"
+   "card": "10:40 AM",
+   "long": true
   },
   {
    "set": "interview",
@@ -200,7 +183,8 @@
      "beat": 1.0
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -290,7 +274,8 @@
      "acting": "defensive mumble"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "interview",
@@ -311,7 +296,8 @@
      "move": "dance"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",

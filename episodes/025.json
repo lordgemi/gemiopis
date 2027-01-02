@@ -1,0 +1,418 @@
+{
+ "id": "025",
+ "hold": true,
+ "title": "Dito sa opisina",
+ "hook": "Dito sa opisina, BAWAL umuwi nang 5 PM 😨",
+ "ask2": "Ano'ng bawal sa inyo?",
+ "caption": "Walang nakasulat na rules, pero alam ng lahat. Ano'ng bawal sa opisina n'yo? #ditosaopisina #inthistown #opisnanaman #officelife #pinoymemes",
+ "scenes": [
+  {
+   "set": "office",
+   "cast": [
+    "dan",
+    "jopay",
+    "rico"
+   ],
+   "light": "day",
+   "card": "5:00 PM",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Dito sa opisina, bawal umuwi nang alas-singko.",
+     "face": "camera",
+     "acting": "ominous low whisper, horror story narrator",
+     "shot": "close",
+     "pause": 0.1
+    },
+    {
+     "who": "jopay",
+     "text": "Uwi na po ako!",
+     "face": "happy",
+     "acting": "bright, cheerful, loud goodbye",
+     "call": true,
+     "to": "rico",
+     "shot": "close",
+     "pause": 0.1
+    },
+    {
+     "who": "rico",
+     "face": "shocked",
+     "beat": 1.0,
+     "to": "jopay",
+     "shot": "close",
+     "fx": "lightning"
+    },
+    {
+     "who": "rico",
+     "text": "Half day ka?",
+     "face": "suspicious",
+     "acting": "slow, offended, disbelieving",
+     "to": "jopay",
+     "cut": {
+      "kind": "splash",
+      "text": "HALF DAY?|5 PM NA!"
+     },
+     "pause": 0.1
+    },
+    {
+     "who": "jopay",
+     "face": "panic",
+     "beat": 0.9,
+     "move": "sink"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "rico",
+    "migs"
+   ],
+   "light": "day",
+   "card": "RULE 2",
+   "music": "tense",
+   "warning": "PARATING ANG PM",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Jopay, busy ka ba?",
+     "face": "grin",
+     "acting": "sweet, suspiciously friendly",
+     "to": "jopay",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "text": "Huwag kang sasagot!",
+     "face": "panic",
+     "acting": "desperate shout, slow motion hero",
+     "call": true,
+     "to": "jopay",
+     "shot": "close",
+     "pause": 0.1
+    },
+    {
+     "who": "jopay",
+     "text": "Hindi naman po.",
+     "face": "happy",
+     "acting": "innocent, cheerful",
+     "to": "rico",
+     "pause": 0.1
+    },
+    {
+     "who": "rico",
+     "text": "Ayun! Sa 'yo na 'tong labindalawang report!",
+     "face": "excited",
+     "acting": "delighted, jackpot winner",
+     "to": "jopay",
+     "fx": "confetti",
+     "cut": {
+      "kind": "splash",
+      "text": "MALING|SAGOT!"
+     },
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "face": "cringe",
+     "beat": 1.0,
+     "gesture": "headgrab"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "migs"
+   ],
+   "music": "off",
+   "long": true,
+   "lines": [
+    {
+     "who": "migs",
+     "text": "May sumagot din ng \"hindi\" noon. Twenty nineteen.",
+     "face": "deadpan",
+     "acting": "grave, telling a ghost story"
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.0
+    },
+    {
+     "who": "migs",
+     "text": "Ako 'yon.",
+     "face": "sad",
+     "acting": "broken, very quiet",
+     "label": "hindi pa|nakakauwi"
+    }
+   ]
+  },
+  {
+   "set": "pantry",
+   "cast": [
+    "bea",
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "RULE 3",
+   "long": true,
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Bawal kunin ang huling donut.",
+     "face": "suspicious",
+     "acting": "strict whisper, sacred law",
+     "to": "jopay",
+     "shot": "close",
+     "pause": 0.1
+    },
+    {
+     "who": "jopay",
+     "text": "Kalahati lang po.",
+     "face": "shy",
+     "acting": "small, negotiating",
+     "to": "bea",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "text": "Kalahati ng kalahati.",
+     "face": "deadpan",
+     "acting": "solemn, taking his turn",
+     "to": "bea",
+     "pause": 0.1
+    },
+    {
+     "who": "bea",
+     "text": "Kalahati ng kalahati ng kalahati.",
+     "face": "smug",
+     "acting": "elegant, proud of her manners",
+     "to": "migs",
+     "pause": 0.1
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.3,
+     "label": "alikabok|na lang"
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "long": true,
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Nandoon pa rin 'yung donut.",
+     "face": "deadpan",
+     "acting": "calm, respectful"
+    },
+    {
+     "who": "bea",
+     "text": "Christmas party pa 'yon. Twenty twenty-three.",
+     "face": "camera",
+     "acting": "dry, seeing nothing wrong",
+     "label": "huwag|galawin"
+    }
+   ]
+  },
+  {
+   "set": "meeting",
+   "cast": [
+    "rico",
+    "jopay",
+    "migs"
+   ],
+   "light": "day",
+   "card": "RULE 4 · 11:59 AM",
+   "music": "tense",
+   "long": true,
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Any questions, bago mag-lunch?",
+     "face": "happy",
+     "acting": "cheerful, wrapping up",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "face": "panic",
+     "beat": 1.0,
+     "move": "shake",
+     "to": "jopay"
+    },
+    {
+     "who": "jopay",
+     "text": "Sir, may tanong po ako.",
+     "face": "happy",
+     "acting": "bright, eager student",
+     "to": "rico",
+     "sfx": "thud",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "face": "deadpan",
+     "beat": 1.3,
+     "fx": "soul"
+    },
+    {
+     "who": "rico",
+     "text": "Good question! Balik tayo sa slide one!",
+     "face": "excited",
+     "acting": "overjoyed, starting all over again",
+     "to": "jopay",
+     "cut": {
+      "kind": "splash",
+      "text": "SLIDE 1|ULIT!"
+     },
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "music": "tense",
+   "long": true,
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Wala naman pong nakasulat na rules.",
+     "face": "worried",
+     "acting": "nervous whisper to the camera"
+    },
+    {
+     "who": "jopay",
+     "text": "Pero nakatingin po sila ngayon.",
+     "face": "worried",
+     "acting": "terrified whisper, eyes moving",
+     "label": "sila|lahat"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "jopay",
+    "rico",
+    "migs"
+   ],
+   "light": "dusk",
+   "card": "5:00 PM ULIT",
+   "music": "tense",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Ayoko na! Uuwi na po ako!",
+     "face": "angry",
+     "acting": "brave, fed up, big hero moment",
+     "call": true,
+     "to": "rico",
+     "fx": "fire",
+     "move": "jump",
+     "shot": "close",
+     "pause": 0.1
+    },
+    {
+     "who": "rico",
+     "text": "Puwede palang umuwi?!",
+     "face": "shocked",
+     "acting": "stunned, sincere, life changing news",
+     "to": "jopay",
+     "fx": "lightning",
+     "pause": 0.15
+    },
+    {
+     "who": "rico",
+     "text": "Hinihintay ko lang kayong mauna!",
+     "face": "sad",
+     "acting": "hurt, confessing after many years",
+     "to": "migs",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "text": "Kami po, hinihintay namin kayo.",
+     "face": "deadpan",
+     "acting": "flat, slowly realizing",
+     "to": "rico",
+     "sfx": "thud",
+     "cut": {
+      "kind": "splash",
+      "text": "SAMPUNG TAON|NAGHINTAYAN"
+     },
+     "pause": 0.1
+    },
+    {
+     "who": "rico",
+     "face": "camera",
+     "beat": 1.1,
+     "move": "stone"
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "cast": [
+    "rico",
+    "migs",
+    "dan"
+   ],
+   "light": "day",
+   "card": "BAGONG RULE",
+   "lines": [
+    {
+     "who": "rico",
+     "text": "Simula ngayon, bawal na ang overtime dito!",
+     "face": "proud",
+     "acting": "grand, heroic announcement",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "face": "excited",
+     "beat": 0.9,
+     "gesture": "cheer",
+     "fx": "confetti"
+    },
+    {
+     "who": "rico",
+     "text": "Sa bahay n'yo na ituloy!",
+     "face": "happy",
+     "acting": "cheerful, sees nothing wrong",
+     "sfx": "thud",
+     "pause": 0.1
+    },
+    {
+     "who": "migs",
+     "face": "camera",
+     "beat": 1.0,
+     "move": "stone",
+     "fx": "crack"
+    },
+    {
+     "who": "dan",
+     "text": "Dito sa opisina...",
+     "face": "camera",
+     "acting": "ominous whisper, exactly like the beginning",
+     "shot": "close",
+     "pause": 0.2
+    }
+   ]
+  }
+ ],
+ "summary": "Kuya Dan tells Jopay the unwritten office rules like a horror story: nobody leaves at five, never say you are not busy, never take the last donut, never ask a question before lunch. When Jopay walks out, it turns out Rico and the team had been waiting for each other to go home first. Rico bans overtime... they can finish at home."
+}

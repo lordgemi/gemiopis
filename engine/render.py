@@ -82,7 +82,7 @@ def plan(ep, cast, clips):
     """timeline: every scene, spoken line and silent beat gets a start and an end"""
     t = 0; scenes = []; i = 0
     for si, sc in enumerate(ep["scenes"]):
-        s0 = t; t += .25 if not si and str(ep.get("id", "")) >= "011" else (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; lines = []
+        s0 = t; t += .25 if not si and str(ep.get("id", "")) >= "008" else (.95 if sc.get("wide") or sc.get("card") and not si else .6) if sc["set"] == "office" else .45 if sc.get("card") or sc.get("note") else .2; t = min(t, s0+.35) if si and s0 < 20 else t; lines = []   # quick scene changes at the start
         for l in sc["lines"]:
             if is_beat(l):
                 d = float(l.get("beat", 1.1)); f = int(d*FPS)+2; q = np.arange(f)/FPS; mv = bool(l.get("mouth")); lines.append(dict(l, gap=0, t0=t, t1=t+d, env=np.abs(np.sin(q*13)*np.sin(q*5+1))*mv, zc=.2+.2*np.sin(q*9), audio=None)); t += d; continue
@@ -192,7 +192,7 @@ class Renderer:
         side = 1 if k % 2 == 0 else -1
         if sc["set"] == "office" and L[0]["t0"]-sc["t0"] > .6: c = wide(side); out.append(dict(t=sc["t0"], a=c, b=push(c, .10, -.35*side), d=1.2, kind="wide", keep=set(sc["cast"])))
         for i, l in enumerate(L):
-            w, f = l["who"], face_of(l); h = heading(l); to = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != w), None); kind = "close" if not i and sc is s.sc[0] and str(s.ep.get("id", "")) >= "011" else l.get("shot"); beat = is_beat(l); c = None; keep = {w}
+            w, f = l["who"], face_of(l); h = heading(l); to = l.get("to") if l.get("to") in sc["cast"] else next((x for x in sc["cast"] if x != w), None); kind = "close" if not i and sc is s.sc[0] and str(s.ep.get("id", "")) >= "008" else l.get("shot"); beat = is_beat(l); c = None; keep = {w}
             hgt, dy, roll = (-.26, .10, .035) if f in HERO else (.34, .13, 0) if f in LOW else (.05, .13, 0)
             if sc["set"] == "interview":
                 a = INT[w][1]; big = (i % 2 == 1) or beat; p = P[w]; dd = 1.42 if big else 1.85; a2 = a*(1.0 if i % 2 == 0 else 1.35); q = (p[0]+math.sin(a2)*dd, p[1]+(.02 if not beat else -.05), p[2]-math.cos(a2)*dd); r = (math.cos(a2), math.sin(a2)); off = (-.10 if a > 0 else .10)*(.45 if big else 1)
@@ -519,7 +519,7 @@ def build(ep, cast_file, out, stills=None):
         w = S.get(voice.line_file(*x, cast_file)); x[2].pop("words", None)
         if w and w["t"] and w["n"] == len(a): x[2]["words"] = w["t"]
     scenes, total = plan(ep, cast, clips); R = Renderer(ep, cast, scenes, total)
-    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = max(1.3, min(2.9, 89.3-total))   # the end card gets shorter before a video passes Facebook's 90 s
+    a, _, b = cast_file["show"].rpartition(" "); R.show = (a, b); END = ep.get("end") or max(1.3, min(2.9, 89.3-total))   # the end card gets shorter before a video passes Facebook's 90 s
     if stills:
         for i, t in enumerate(stills): R.frame(min(t, total+END-.1)).write_to_png(out.replace(".mp4", f"_{i}.png"))
         return total+END

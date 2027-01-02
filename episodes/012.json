@@ -48,38 +48,9 @@
     {
      "who": "dan",
      "face": "shocked",
-     "beat": 1.27,
+     "beat": 0.9,
      "move": "recoil",
      "fx": "lightning"
-    },
-    {
-     "who": "dan",
-     "face": "camera",
-     "beat": 2.3,
-     "define": "BAUNAN|(pangngalan)|Mas mahal ni Mama/kaysa sa 'yo."
-    }
-   ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "jopay"
-   ],
-   "music": "off",
-   "lines": [
-    {
-     "who": "jopay",
-     "text": "Sa ref na 'yon, walang inosente.",
-     "face": "suspicious",
-     "acting": "film noir detective, low and slow",
-     "fx": "bw"
-    },
-    {
-     "who": "jopay",
-     "text": "May yogurt doon, mas senior pa sa akin.",
-     "face": "deadpan",
-     "acting": "hard-boiled, dead serious",
-     "pause": 0.5
     }
    ]
   },
@@ -121,6 +92,30 @@
      "fx": "steam"
     }
    ]
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "Sa ref na 'yon, walang inosente.",
+     "face": "suspicious",
+     "acting": "film noir detective, low and slow",
+     "fx": "bw"
+    },
+    {
+     "who": "jopay",
+     "text": "May yogurt doon, mas senior pa sa akin.",
+     "face": "deadpan",
+     "acting": "hard-boiled, dead serious",
+     "pause": 0.5
+    }
+   ],
+   "long": true
   },
   {
    "set": "pantry",
@@ -209,7 +204,8 @@
      "face": "neutral",
      "acting": "sincere, too tired to question it"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "pantry",
@@ -254,7 +250,8 @@
      "who": "jopay",
      "text": "Heart pa nga 'yung itlog. Kinilig po ako.",
      "face": "shy",
-     "acting": "sweet confession, making it worse"
+     "acting": "sweet confession, making it worse",
+     "long": true
     },
     {
      "who": "migs",
@@ -306,7 +303,8 @@
      "acting": "tiny, knows it is hopeless",
      "pause": 0.5
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -347,7 +345,8 @@
      "beat": 1.27,
      "move": "faint"
     }
-   ]
+   ],
+   "long": true
   }
  ]
 }

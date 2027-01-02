@@ -30,7 +30,7 @@
     {
      "who": "jopay",
      "face": "shocked",
-     "beat": 1.8,
+     "beat": 1.6,
      "cut": {
       "kind": "versus",
       "vs": [
@@ -50,62 +50,6 @@
    ],
    "light": "day",
    "card": "9:00 AM"
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "jopay"
-   ],
-   "lines": [
-    {
-     "who": "jopay",
-     "text": "May jacket po ako. May kumot. May medyas.",
-     "face": "deadpan",
-     "acting": "counting her survival gear",
-     "label": "16 degrees|sa puwesto niya"
-    },
-    {
-     "who": "jopay",
-     "text": "Sa loob po ako ng ref nagpapainit.",
-     "face": "sad",
-     "acting": "sincere, shivering confession"
-    },
-    {
-     "who": "jopay",
-     "face": "camera",
-     "beat": 1.3,
-     "move": "shake"
-    }
-   ],
-   "music": "off"
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "dan"
-   ],
-   "lines": [
-    {
-     "who": "dan",
-     "text": "Dalawa na ang electric fan ko.",
-     "face": "deadpan",
-     "acting": "melting slowly"
-    },
-    {
-     "who": "dan",
-     "text": "'Yung isa, para sa electric fan.",
-     "face": "sigh",
-     "acting": "perfectly serious",
-     "pause": 0.4
-    },
-    {
-     "who": "dan",
-     "face": "camera",
-     "beat": 1.2,
-     "gesture": "sip"
-    }
-   ],
-   "music": "off"
   },
   {
    "set": "office",
@@ -137,7 +81,7 @@
     {
      "who": "jopay",
      "face": "sideeye",
-     "beat": 1.3,
+     "beat": 1.0,
      "label": "hawak|ang remote",
      "move": "sink"
     },
@@ -150,12 +94,70 @@
     {
      "who": "bea",
      "face": "angry",
-     "beat": 1.4,
+     "beat": 0.9,
      "fx": "steam"
     }
    ],
    "light": "day",
    "card": "11:00 AM"
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "jopay"
+   ],
+   "lines": [
+    {
+     "who": "jopay",
+     "text": "May jacket po ako. May kumot. May medyas.",
+     "face": "deadpan",
+     "acting": "counting her survival gear",
+     "label": "16 degrees|sa puwesto niya"
+    },
+    {
+     "who": "jopay",
+     "text": "Sa loob po ako ng ref nagpapainit.",
+     "face": "sad",
+     "acting": "sincere, shivering confession"
+    },
+    {
+     "who": "jopay",
+     "face": "camera",
+     "beat": 1.3,
+     "move": "shake"
+    }
+   ],
+   "music": "off",
+   "long": true
+  },
+  {
+   "set": "interview",
+   "cast": [
+    "dan"
+   ],
+   "lines": [
+    {
+     "who": "dan",
+     "text": "Dalawa na ang electric fan ko.",
+     "face": "deadpan",
+     "acting": "melting slowly"
+    },
+    {
+     "who": "dan",
+     "text": "'Yung isa, para sa electric fan.",
+     "face": "sigh",
+     "acting": "perfectly serious",
+     "pause": 0.4
+    },
+    {
+     "who": "dan",
+     "face": "camera",
+     "beat": 1.2,
+     "gesture": "sip"
+    }
+   ],
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
@@ -215,13 +217,15 @@
      "who": "migs",
      "text": "Kalahati lang ng ilong ko ang may sipon.",
      "face": "deadpan",
-     "acting": "stuffy nose, given up on life"
+     "acting": "stuffy nose, given up on life",
+     "long": true
     },
     {
      "who": "migs",
      "face": "camera",
      "beat": 1.4,
-     "fx": "dizzy"
+     "fx": "dizzy",
+     "long": true
     }
    ],
    "light": "day",
@@ -248,7 +252,8 @@
      "pause": 0.4
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
@@ -346,7 +351,8 @@
      "pause": 0.4
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",

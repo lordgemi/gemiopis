@@ -34,7 +34,7 @@
     {
      "who": "migs",
      "face": "shocked",
-     "beat": 1.2,
+     "beat": 0.9,
      "move": "jump"
     },
     {
@@ -47,7 +47,7 @@
     {
      "who": "dan",
      "face": "suspicious",
-     "beat": 1.4,
+     "beat": 1.0,
      "gesture": "sip",
      "label": "iniisip|pa rin"
     },
@@ -57,28 +57,6 @@
      "face": "deadpan",
      "acting": "giving up, covering it up",
      "to": "jopay"
-    }
-   ]
-  },
-  {
-   "set": "interview",
-   "cast": [
-    "bea"
-   ],
-   "music": "off",
-   "lines": [
-    {
-     "who": "bea",
-     "text": "Two weeks akong walang email.",
-     "face": "happy",
-     "acting": "blissful, dreamy"
-    },
-    {
-     "who": "bea",
-     "text": "Nakalimutan ko nang galit ako.",
-     "face": "camera",
-     "acting": "peaceful, slightly confused",
-     "pause": 0.4
     }
    ]
   },
@@ -95,7 +73,7 @@
     {
      "who": "bea",
      "face": "shocked",
-     "beat": 1.2,
+     "beat": 0.9,
      "move": "jump"
     },
     {
@@ -150,6 +128,29 @@
    ]
   },
   {
+   "set": "interview",
+   "cast": [
+    "bea"
+   ],
+   "music": "off",
+   "lines": [
+    {
+     "who": "bea",
+     "text": "Two weeks akong walang email.",
+     "face": "happy",
+     "acting": "blissful, dreamy"
+    },
+    {
+     "who": "bea",
+     "text": "Nakalimutan ko nang galit ako.",
+     "face": "camera",
+     "acting": "peaceful, slightly confused",
+     "pause": 0.4
+    }
+   ],
+   "long": true
+  },
+  {
    "set": "pantry",
    "cast": [
     "rico",
@@ -185,7 +186,8 @@
      "beat": 1.0,
      "fx": "crickets"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "interview",
@@ -208,7 +210,8 @@
      "pause": 0.4,
      "gesture": "sip"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "meeting",

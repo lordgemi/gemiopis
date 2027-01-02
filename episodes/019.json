@@ -47,7 +47,7 @@
     {
      "who": "migs",
      "face": "camera",
-     "beat": 1.5,
+     "beat": 0.9,
      "move": "slump"
     },
     {
@@ -61,7 +61,7 @@
     {
      "who": "jopay",
      "face": "angry",
-     "beat": 1.5,
+     "beat": 1.0,
      "fx": "fire",
      "label": "petsa de peligro"
     }
@@ -99,10 +99,11 @@
     {
      "who": "bea",
      "face": "eyeroll",
-     "beat": 1.2,
+     "beat": 0.9,
      "gesture": "cross"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "interview",
@@ -125,7 +126,8 @@
      "label": "pinirmahan niya"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "meeting",
@@ -175,7 +177,8 @@
      "move": "recoil",
      "fx": "dizzy"
     }
-   ]
+   ],
+   "long": true
   },
   {
    "set": "office",
@@ -254,7 +257,8 @@
      "fx": "spotlight"
     }
    ],
-   "music": "off"
+   "music": "off",
+   "long": true
   },
   {
    "set": "office",
