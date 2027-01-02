@@ -1,5 +1,3 @@
-009
-019
 024
 batch=5
-# 2 Jan: no sound peaks
+# 2 Jan: no sound peak on the first word
